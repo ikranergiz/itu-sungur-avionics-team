@@ -132,3 +132,62 @@ int main(){
 }
 
 
+#include<stdio.h>
+/* Basic examples - 10 */
+int main(){
+    int x = 0 , y= 0;
+    printf("enter two numbers:");
+    scanf("%d %d" , &x ,&y );
+    if(x == y){
+        printf("0");
+    }
+    else if((100  - x ) < (100 - y)){
+        printf("the number closest to a hundred: %d" , x);
+    }
+    else{
+        printf("the number closest from a hundred : %d" , y);
+    }
+    return 0;
+}
+
+
+#include<stdio.h>
+/*Basic examples - 11*/
+
+int main(){
+    int x=0 , y=0 ;
+    printf("enter two number:");
+    scanf("%d %d ", &x  , &y);
+    if ( 40<= x && x <= 50 && 40 <= y && y <= 50){
+        printf("these numbers are both in the range  40 to 50 inclusive");
+    }
+    else if(50 <= x && x <= 60 && 50 <= y && y <= 60){
+        printf("these numbers are both in the range 50 to 60 inclusive");
+    }
+    else{
+        printf("these numbers are not both in the range 40 to 60 inclusive ");
+    }
+    return 0;
+}
+
+#include<stdio.h>
+/* Basic examples - 12 */
+int main(){
+    int x=0 , y=0 ;
+    printf("enter two numbers: ");
+    scanf("%d %d" , &x , &y);
+    if((20 < x && x<30) || 20 <y && y <30){
+        if(x>y){
+            printf("the largest number is %d" , x);
+        }
+        else{
+            printf("the largest number is %d" , y);
+        }
+    }
+    else{
+        printf("the numbers are not in the range");
+    }
+     return 0;  
+}
+
+
