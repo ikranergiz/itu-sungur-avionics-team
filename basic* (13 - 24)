@@ -1,0 +1,95 @@
+include<stdio.h>
+/* Basic examples - 13 */
+int main(){
+    int x=0;
+    do{
+    printf("pozitif 2 basamaklı bir sayı giriniz:");
+    scanf("%d" , &x);
+     if((x < 10 || x>99)){
+        printf("hatalı giriş yaptınız\n");
+     }
+    }
+    while ((x < 10 || x>99) );
+    if(x/10 == x % 10){
+        printf("the last digits are the same\n");
+    }else{
+        printf("the last digits are not the same\n");
+    }
+    return 0;
+    }
+
+
+#include<stdio.h>
+/* Basic examples - 14 */
+int main(){
+    int n=0 , y = 0 ;
+    printf("Kaç elemanlı bir dizi girmek istiyorsunuz : ");
+    scanf("%d", &n);
+    int array[n];
+    printf("bir sayı dizisi giriniz:");
+    for (int i = 0; i < n; i++){
+        scanf("%d", &array[i]);
+    }
+    for(int i=0 ; i < n-2; i++){
+        if(array[i]==1 && array[i+1] == 2 && array[i+2] == 3){
+            y =1;
+            break;
+        }
+    }
+    if (y == 1){
+        printf("dizi ardısık 1,2,3 elemanlarını içeriyor\n");
+    }else{
+            printf("dizi ardısık 1,2,3 elemanlarını içermiyor\n");
+    }    
+    return 0;
+    }
+
+
+#include<stdio.h>
+/* Basic examples - 15 */
+int main(){
+    int n=0 , y = 0 ;
+    printf("Kaç elemanlı bir dizi girmek istiyorsunuz : ");
+    scanf("%d", &n);
+    int array[n];
+    printf("bir sayı dizisi giriniz:");
+    for (int i = 0; i < n; i++){
+        scanf("%d", &array[i]);
+    }
+    for(int i=0 ; i < n-2; i++){
+        if(array[i]==5 && array[i+1] == 6){
+            y++;
+        }
+    }
+    if(y>0){
+        printf("Bu dizide ardışık 5 ve 6 sayıları %d defa var.\n", y);
+    }else{
+        printf("Bu dizide ardışık 5 ve 6 sayıları yok.\n");
+    }
+    return 0;
+    }
+
+
+#include<stdio.h>
+/* Basic examples - 16 */
+int main(){
+    int n=0 , y = 0 ;
+    printf("Kaç elemanlı bir dizi girmek istiyorsunuz : ");
+    scanf("%d", &n);
+    int array[n];
+    printf("bir sayı dizisi giriniz:");
+    for (int i = 0; i < n; i++){
+        scanf("%d", &array[i]);
+    }
+    for(int i=0 ; i < n-2; i++){
+        if(array[i]==array[i+1] && array[i+1]== array[i+2] ){
+            y=1 ;
+            break;
+        }
+    }
+    printf("%d\n",y);
+    return 0;
+}
+
+
+
