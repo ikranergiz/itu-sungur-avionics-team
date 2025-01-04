@@ -97,44 +97,6 @@ double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {
     }
     //bu blok da medyanı bulmak için
 }
-// int begin = 0,end = 1;
-//     string longest = "",reversed;
-//     while(begin < s.length()- 1){
-//         reversed = s.substr(begin,end);
-//         reverse(reversed.begin(),reversed.end());
-//         if(longest.length() < end && s.substr(begin,end) == reversed){
-//             longest = s.substr(begin,end);
-//         }
-//         if(end == s.length() - begin){
-//             begin++;
-//             end = 1;
-//         }
-//     }
-//     return longest;
-
-/* BAŞARISIZ BİR DENEME*/
-// string longestPalindrome(string s) {
-//     int startIndex = 0,lengthOfsub = 1;
-//     string reversed,longest = "";
-//     while (startIndex <s.length())
-//     {
-//         if(lengthOfsub > (s.length() - startIndex)){
-//             lengthOfsub = 1;
-//             startIndex++;
-//             if(longest.length() > (s.length() - startIndex)){
-//                 break;
-//             }
-//         }
-//         reversed = s.substr(startIndex,lengthOfsub);
-//         reverse(reversed.begin(),reversed.end());
-//         if(reversed == s.substr(startIndex,lengthOfsub) && reversed.length() > longest.length()){
-//             longest = reversed;
-//             cout<<longest<<endl;
-//         }
-//         lengthOfsub++;
-//     }
-//     return longest;
-// }
 
 //5. Longest Palindromic Substring 142 caseden 140 tanesini geçti
 //time limit exceeded hatası veriyor yani galiba algoritma becerimi geliştirmem gerek
@@ -174,8 +136,32 @@ string longestPalindrome(string s) {
     return longest;
 }
 
+
+//6. Zigzag Conversion çalışıyor
+//tek tek satırları topluyorum sonra birleştiriyorum
+string convert(string s, int numRows) {
+    string* rows = new string[numRows];//satırları tutan değişken
+    int period = (2*numRows) - 2;//kaç indexte bir tekrar ediyor onu tutan değişken
+    if(s.length() <= numRows || numRows == 1){//olağandışı testcaseler için uğraşmayalım diye
+        return s;
+    }        
+    for(int i = 0;i < s.length();++i){
+        if(i % period < numRows){//sütun olup olmadığını kontrol eden değişken
+            rows[i % period] += s[i];
+        }
+        else{//çaprazları yerleştiren blok
+            //bu kısım mantıkkı durmuyor ama gerekli mat işlemleri yapıldığında en sade bu çıkıyor
+            rows[period - (i % period)] += s[i]; 
+        }
+    }
+    s = "";//s ile işim bittiği için return için onu kullanıyorum  
+    for(int i = 0;i < numRows; ++i){//satırlar sde birleşiyor
+        s += rows[i];
+    }
+    return s;
+}
+
 int main(){
-    string a = "abcbcbbb";
-    cout<<longestPalindrome(a);
+    
     return 0;
 }
