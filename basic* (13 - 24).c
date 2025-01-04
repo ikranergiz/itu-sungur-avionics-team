@@ -622,7 +622,7 @@ int main(){
 
 
 #include<stdio.h>
-/* Basic examples - 42 */
+/* Basic examples - 43 */
 int main(){
     int n= 0 , y = 0 , x= 0 ;
     printf("Bu dizi kaç elemanlı olsun: ");
@@ -647,3 +647,195 @@ int main(){
     return 0;
 }
     
+
+#include<stdio.h>
+/* Basic examples - 44 */
+int main(){
+    int array[3];
+    printf("Bu dizinin elemanlarını giriniz: ");
+    for(int i=0; i <3 ; i++){
+        scanf("%d", &array[i]);
+    }
+    for(int j=0; j <2 ; j++){
+        if(array[j] == 5 && array[j+1] == 7){
+           array[j+1] = 1;
+        }
+    }
+    for(int k=0; k <3 ; k++){
+        printf("%d ", array[k]);
+    }
+    printf("\n");
+    return 0;
+}
+
+
+#include<stdio.h>
+/* Basic examples - 45 */
+int main(){
+    int array1[3], array2[3], sum1=0 , sum2=0 , i=0;
+    printf("birinci dizinin elemanlarını giriniz: ");
+    for(i=0; i <3 ; i++){
+        scanf("%d", &array1[i]);
+    }
+    printf("ikinci dizinin elemanlarını giriniz: ");
+    for(int k=0; k <3 ; k++){
+        scanf("%d", &array2[k]);
+    }
+    for(int j=0; j <3 ; j++){
+           sum1 += array1[j];
+            sum2 += array2[j];  
+    }
+    if(sum1 > sum2){
+        for(i=0; i <3 ; i++){
+            printf("%d ", array1[i]);
+        }
+    }else if(sum1 == sum2){
+        printf("iki dizinin toplamları eşit");
+    }else{
+        for(i=0; i <3 ; i++){
+            printf("%d ", array2[i]);
+        }
+    }
+    printf("\n");
+    return 0;
+}
+
+
+#include<stdio.h>
+/* Basic examples - 46 */
+int main(){
+    int x = 0, i = 0;
+    do{printf("dizi uzunluğunu giriniz (çift bir sayı giriniz): ");
+    scanf("%d", &x);
+      if(x%2!=0){
+        printf("Lütfen çift bir sayı giriniz.\n");
+      }
+    }while(x%2!=0);
+    int array[x], newarray[2];
+    printf("dizinin elemanlarını giriniz:");
+    for(i=0; i<x; i++){
+        scanf("%d" ,&array[i]); 
+    }
+    newarray[1] = array[x/2];
+    newarray[0] = array[x/2-1];
+    printf("Yeni dizi: %d %d \n" , newarray[0], newarray[1]);
+    return 0;
+}
+
+
+#include<stdio.h>
+/* Basic examples - 47 */
+int main(){
+    int array1[3], array2[3] , newarray[6] , i = 0;
+    printf("birinci dizinin elemanlarını giriniz:");
+    for(i=0 ; i<3; i++){
+        scanf("%d" ,&array1[i]); 
+    }
+    printf("ikinci dizinin elemanlarını giriniz:");
+    for(i=0 ; i<3; i++){
+        scanf("%d" ,&array2[i]); 
+    }
+    for(i=0 ; i < 3 ; i ++){
+            newarray[i] = array1[i];
+            newarray[i+3] = array2[i];
+    }
+    printf("yeni dizi:");
+    for(i= 0; i < 6 ; i++ ){
+         printf(" %d" , newarray[i]);
+    }
+    printf("\n");
+    return 0;
+}
+
+
+#include<stdio.h>
+/* Basic examples - 48 */
+int main(){
+    int x = 0 ;
+    do{
+        printf("dizi uzunluğunu giriniz: ");
+        scanf("%d", &x);
+        if( x < 1 )
+            printf("hatalı giriş yaptınız!\nlütfen 1 veya 1 den büyük bir ");
+    }while( x < 1 );
+    int dizi[x] , yenidizi[x];
+    printf("dizinin elemanlarını giriniz: ");
+    for(int i = 0; i < x; i++){
+        scanf("%d", &dizi[i]);
+    }
+    yenidizi[x-1] = dizi[0];
+    yenidizi[0] = dizi[x-1];
+    for(int i = 1; i < x-1; i++){
+        yenidizi[i] = dizi[i];
+    }
+    printf("yeni dizi: ");
+    for(int i = 0; i < x; i++){
+        printf("%d ", yenidizi[i]);
+    }
+    printf("\n");
+    return 0;
+}
+
+
+#include<stdio.h>
+/* Basic examples - 49 */
+int main(){
+    int x = 0 ;
+    do{
+        printf("dizi uzunluğunu giriniz: ");
+        scanf("%d", &x);
+        if( x < 2 )
+            printf("hatalı giriş yaptınız!\nLütfen 2 veya 2 den büyük bir ");
+    }while( x < 2 );
+    int dizi[x] , yenidizi[3];
+    printf("dizinin elemanlarını giriniz: ");
+    for(int i = 0; i < x; i++){
+        scanf("%d", &dizi[i]);
+    }
+    if(x % 2 == 0){
+        yenidizi[0] = dizi[x/2 - 1];
+        yenidizi[1] = dizi[x/2];
+        yenidizi[2] = dizi[x/2 + 1];
+    }else{
+        yenidizi[0] = dizi[(x-3)/2];
+        yenidizi[1] = dizi[(x - 1)/2];
+        yenidizi[2] = dizi[(x + 1)/2 ];
+    }
+    printf("yeni dizi: ");
+    for(int i = 0; i < 3; i++){
+        printf("%d ", yenidizi[i]);
+    }
+    printf("\n");
+    return 0;
+}
+
+
+#include<stdio.h>
+/* Basic examples - 50 */
+int main(){
+    int x = 0 ;
+    do{
+        printf("dizi uzunlugunu giriniz(Tek sayı): ");
+        scanf("%d", &x);
+        if(x < 2){
+            printf("hatalı giriş yaptınız!\nLütfen uzunlugu 2 den daha büyük bir \n");
+        }
+        else if( x % 2 == 0 ){
+            printf("hatalı giriş yaptınız!\nLütfen uzunlugu tek sayılı bir ");
+        }       
+    }while( x % 2 == 0 || x < 2);
+    int array[x];
+    printf("Dizi elemanlarını giriniz: ");
+    for(int i = 0; i < x; i++){
+        scanf("%d", &array[i]);
+    }
+    if(array[0] > array[(x - 1)/2] && array[0] > array[x - 1])
+        printf("%d\n" , array[0]);
+    else if(array[(x - 1)/2] > array[0] && array[(x - 1)/2] > array[x - 1])
+        printf("%d\n", array[(x - 1)/2]);
+    else
+        printf("%d\n", array[x - 1]);
+    return 0;
+}
+
+
