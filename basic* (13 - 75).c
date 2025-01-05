@@ -839,3 +839,596 @@ int main(){
 }
 
 
+#include<stdio.h>
+/* Basic examples - 51 */
+int main(){
+    int x = 0 , sum = 0;
+    printf("dizi uzunlugunu giriniz: ");
+    scanf("%d", &x);
+    int array[x];
+    printf("Dizi elemanlarını giriniz: ");
+    for(int i = 0; i < x; i++){
+        scanf("%d", &array[i]);
+    }
+    for(int i = 0; i < x; i++){
+       if(array[i] % 2 == 0){
+           sum ++;
+       }
+    }
+    printf("%d\n" , sum);
+    return 0;
+}
+
+
+#include<stdio.h>
+/* Basic examples - 52 */
+int main(){
+    int x = 0 , sum = 0;
+    printf("dizi uzunlugunu giriniz: ");
+    scanf("%d", &x);
+    int array[x];
+    printf("Dizi elemanlarını giriniz: ");
+    for(int i = 0; i < x; i++){
+        scanf("%d", &array[i]);
+    }
+    for(int i = 0; i < x; i++){
+       if(array[i] != 17){
+           sum += array[i];
+       }
+    }
+    printf("\n%d\n" , sum);
+    return 0;
+}
+
+
+#include<stdio.h>
+/* Basic examples - 54 */
+int main(){
+    int x = 0 , sum = 0;
+    printf("dizi uzunlugunu giriniz: ");
+    scanf("%d", &x);
+    int array[x];
+    if (x == 0) {
+        printf("dizi bostur\n");
+    }else{
+    printf("Dizi elemanlarını giriniz: ");
+        for(int i = 0; i < x; i++){
+        scanf("%d", &array[i]);
+        } 
+        for(int i = 0; i < x-1; i++){
+         if(array[i]== 5 && array[i+1] == 5){
+             sum=1;
+         }else{
+             sum=0;
+         }
+        }
+    printf("%d\n" , sum);
+    }
+    return 0;
+}
+
+
+#include<stdio.h>
+/* Basic examples - 55 */
+int main(){
+    int x = 0 , sum = 0, y = 0;
+    printf("dizi uzunlugunu giriniz: ");
+    scanf("%d", &x);
+    int array[x];
+    printf("Dizi elemanlarını giriniz: ");
+    for(int i = 0; i < x; i++){
+    scanf("%d", &array[i]);
+    } 
+    for(int i = 0; i < x; i++){
+    if(array[i]== 5){
+        sum ++;
+    }else if (array[i] == 7){
+        y++;
+     }
+    }
+    if(sum >0 && y > 0){
+        printf("1\n");
+    }else{
+        printf("0\n");
+    } 
+    return 0;
+}
+
+
+#include<stdio.h>
+/* Basic examples - 56 */
+int main(){
+    int x = 0 , sum = 0 ;
+    printf("dizi uzunlugunu giriniz: ");
+    scanf("%d", &x);
+    int array[x];
+    printf("Dizi elemanlarını giriniz: ");
+    for(int i = 0; i < x; i++){
+    scanf("%d", &array[i]);
+    } 
+    for(int i = 0; i < x; i++){
+    if(array[i]== 5){
+        sum ++;
+    }
+    }
+    if(sum == 3){
+        printf("1\n");
+    }else{
+        printf("0\n");
+    } 
+    return 0;
+}
+
+
+#include<stdio.h>
+/* Basic examples - 57 */
+int main(){
+    int x = 0 , sum = 0, y = 0;
+    printf("dizi uzunlugunu giriniz: ");
+    scanf("%d", &x);
+    int array[x];
+    printf("Dizi elemanlarını giriniz: ");
+    for(int i = 0; i < x; i++){
+    scanf("%d", &array[i]);
+    } 
+    for(int i = 0; i < x; i++){
+    if(array[i]== 5){
+        sum ++;
+    }else if(array[i] == 3){
+        y ++;
+    }
+    }
+    if(sum < y){
+        printf("1\n");
+    }else{
+        printf("0\n");
+    } 
+    return 0;
+}
+
+
+#include<stdio.h>
+/* Basic examples - 58 */
+int main(){
+    int x = 0 , sum = 0, y = 0;
+    printf("dizi uzunlugunu giriniz: ");
+    scanf("%d", &x);
+    int array[x];
+    printf("Dizi elemanlarını giriniz: ");
+    for(int i = 0; i < x; i++){
+    scanf("%d", &array[i]);
+    } 
+    for(int i = 0; i < x; i++){
+    if(array[i]== 5){
+        sum ++;
+    }else if(array[i] == 3){
+        y ++;
+    }
+    }
+    if(sum > 0 || y > 0){
+        printf("1\n");
+    }else{
+        printf("0\n");
+    } 
+    return 0;
+}
+
+
+#include<stdio.h>
+/* Basic examples - 59 */
+int main(){
+    int x = 0 , sum = 0, y = 0;
+    printf("dizi uzunlugunu giriniz: ");
+    scanf("%d", &x);
+    int array[x];
+    printf("Dizi elemanlarını giriniz: ");
+    for(int i = 0; i < x; i++){
+    scanf("%d", &array[i]);
+    } 
+    for(int i = 0; i < x; i++){
+    if(array[i]== 5){
+        sum ++;
+    }else if(array[i] == 3){
+        y ++;
+    }
+    }
+    if(sum > 0 || y > 0){
+        printf("0\n");
+    }else{
+        printf("1\n");
+    } 
+    return 0;
+}
+
+
+#include<stdio.h>
+/* Basic examples - 60 */
+int main(){
+    int x = 0 , sum = 0, y = 0;
+    printf("dizi uzunlugunu giriniz: ");
+    scanf("%d", &x);
+    int array[x];
+    printf("Dizi elemanlarını giriniz: ");
+    for(int i = 0; i < x; i++){
+    scanf("%d", &array[i]);
+    } 
+    for(int i = 0; i < x-1; i++){
+    if(array[i]== 3 && array[i+1] == 3){
+        sum ++;
+    }else if(array[i] == 5 && array[i+1] == 5){
+        y ++;
+    }
+    }
+    if(sum > 0 || y > 0){
+        printf("1\n");
+    }else{
+        printf("0\n");
+    } 
+    return 0;
+}
+
+
+#include<stdio.h>
+/* Basic examples - 61 */
+int main(){
+    int x = 0 , sum = 0, y = 0;
+    printf("dizi uzunlugunu giriniz: ");
+    scanf("%d", &x);
+    int array[x];
+    printf("Dizi elemanlarını giriniz: ");
+    for(int i = 0; i < x; i++){
+    scanf("%d", &array[i]);
+    } 
+    for(int i = 0; i < x-1; i++){
+    if(array[i]== 5 && array[i+1] == 5){
+        sum ++;
+    }
+    }
+    for(int i =  0; i < x-2 ; i++){
+        if(array[i] == 5 && array[i+2] == 5){
+            y ++;
+        }
+    }
+    if(sum > 0 || y > 0){
+        printf("1\n");
+    }else{
+        printf("0\n");
+    } 
+    return 0;
+}
+
+
+#include<stdio.h>
+/* Basic examples - 62 */
+int main(){
+    int x = 0 , sum = 0;
+    printf("dizi uzunlugunu giriniz: ");
+    scanf("%d", &x);
+    int array[x];
+    printf("Dizi elemanlarını giriniz: ");
+    for(int i = 0; i < x; i++){
+    scanf("%d", &array[i]);
+    } 
+    for(int i = 0; i < x-1; i++){
+    if(array[i]== 3){
+        for( int j = i+1; j < x; j++){
+            if(array[j] == 5){
+                sum++;
+            }
+        }
+    }
+    }
+    if(sum > 0 ){
+        printf("1\n");
+    }else{
+        printf("0\n");
+    } 
+    return 0;
+}
+
+
+#include<stdio.h>
+/* Basic examples - 63 */
+int main(){
+    int x = 0 , sum = 0;
+    printf("dizi uzunlugunu giriniz: ");
+    scanf("%d", &x);
+    int array[x];
+    printf("Dizi elemanlarını giriniz: ");
+    for(int i = 0; i < x; i++){
+    scanf("%d", &array[i]);
+    } 
+    for(int i = 0; i < x-1; i++){
+    if(array[i] % 2 == 0){
+        if(array[i+1] % 2 == 0){
+        sum ++;
+        }
+    }else if(array[i] % 2 != 0){
+        if(array[i+1] % 2 != 0){
+        sum ++;
+        }
+    }
+    }
+    if(sum > 0 ){
+        printf("1\n");
+    }else{
+        printf("0\n");
+    } 
+    return 0;
+}
+
+
+#include<stdio.h>
+/* Basic examples - 64 */
+int main(){
+    int x = 0 , sum = 0, y = 0;
+    printf("dizi uzunlugunu giriniz: ");
+    scanf("%d", &x);
+    int array[x];
+    printf("Dizi elemanlarını giriniz: ");
+    for(int i = 0; i < x; i++){
+    scanf("%d", &array[i]);
+    } 
+    for(int i = 0; i < x-1; i++){
+    if(array[i]  == 5){
+        if(array[i+1] == 5){
+        sum ++;
+        }
+    }
+    for(int j = 0 ; j < x ; j++){
+        if(array[j] == 5){
+            y++;
+        }
+    }
+
+    }
+    if(sum == 0 && y > 4){
+        printf("1\n");
+    }else{
+        printf("0\n");
+    } 
+    return 0;
+}
+
+
+#include<stdio.h>
+/* Basic examples - 65 */
+int main(){
+    int x = 0 , sum = 0;
+    printf("dizi uzunlugunu giriniz: ");
+    scanf("%d", &x);
+    int array[x];
+    printf("Dizi elemanlarını giriniz: ");
+    for(int i = 0; i < x; i++){
+    scanf("%d", &array[i]);
+    } 
+    for(int i = 0; i < x-1; i++){
+    if(array[i]  == 5){
+        if(array[i+1] == 5){
+        sum ++;
+        }
+    }
+    }
+    if(sum > 0){
+        printf("1\n");
+    }else{
+        printf("0\n");
+    } 
+    return 0;
+}
+
+
+#include<stdio.h>
+/* Basic examples - 66 */
+int main(){
+    int x = 0 , sum = 0;
+    printf("dizi uzunlugunu giriniz: ");
+    scanf("%d", &x);
+    int array[x];
+    printf("Dizi elemanlarını giriniz: ");
+    for(int i = 0; i < x; i++){
+    scanf("%d", &array[i]);
+    } 
+    if(array[0] == array[x-1] ){
+        printf("1\n");
+    }else{
+        printf("0\n");
+    } 
+    return 0;
+}
+
+
+#include<stdio.h>
+/* Basic examples - 67 */
+int main(){
+    int x = 0 , sum = 0;
+    printf("dizi uzunlugunu giriniz: ");
+    scanf("%d", &x);
+    int array[x];
+    printf("Dizi elemanlarını giriniz: ");
+    for(int i = 0; i < x; i++){
+    scanf("%d", &array[i]);
+    }
+    for(int i = 0 ; i < x-2 ; i++){
+        if(array[i] < array[i+1] && array[i+1] < array[i+2]){
+                sum++;
+        }
+    }
+    if(sum > 0 ){
+        printf("1\n");
+    }else{
+        printf("0\n");
+    } 
+    
+    return 0;
+}
+
+
+#include<stdio.h>
+/* Basic examples - 68 */
+int main(){
+    int x = 0 ;
+    printf("dizi uzunlugunu giriniz: ");
+    scanf("%d", &x);
+    int array[x] , newarray[x];
+    printf("Dizi elemanlarını giriniz: ");
+    for(int i = 0; i < x; i++){
+    scanf("%d", &array[i]);
+    }
+    for(int i = 0 ; i < x-1 ; i++){
+        newarray[i] = array[i+1];
+    }
+    newarray[x-1] = array[0];
+    for(int i = 0 ; i < x ; i++){
+        printf("%d ", newarray[i]);
+    }
+    printf("\n");
+    return 0;
+}
+
+
+#include<stdio.h>
+/* Basic examples - 69 */
+int main(){
+    int x = 0 , y = 0;
+    printf("dizi uzunlugunu giriniz: ");
+    scanf("%d", &x);
+    int array[x];
+    printf("Dizi elemanlarını giriniz: ");
+    for(int i = 0; i < x; i++){
+    scanf("%d", &array[i]);
+    }
+    for(int i = 0 ; i < x ; i++){
+       if(array[i] == 5){
+           y = i;
+           break;
+       }
+    }
+    printf("Yeni dizi: ");
+    if(y == 0){
+        for(int i = 0 ; i < x ; i++){
+            printf("%d ", array[i]);
+        }
+    }else{
+        for(int k = 0 ; k < y ; k++){
+            printf("%d ", array[k]);
+        }
+     }
+    printf("\n");
+    return 0;
+}
+
+
+#include<stdio.h>
+/* Basic examples - 70 */
+int main(){
+    int x = 0 , y = 0;
+    printf("dizi uzunlugunu giriniz: ");
+    scanf("%d", &x);
+    int array[x];
+    printf("Dizi elemanlarını giriniz: ");
+    for(int i = 0; i < x; i++){
+    scanf("%d", &array[i]);
+    }
+    for(int i = 0 ; i < x ; i++){
+       if(array[i] == 5){
+           y = i;
+           break;
+       }
+    }
+    printf("Yeni dizi: ");
+    if(y == 0){
+        for(int i = 0 ; i < x ; i++){
+            printf("%d ", array[i]);
+        }
+    }else{
+        for(int i = y + 1 ; i < x ; i++){
+            printf("%d ", array[i]);
+        }
+    }
+    printf("\n");
+    return 0;
+}
+
+
+#include<stdio.h>
+/* Basic examples - 73 */
+int main(){
+    int x = 0 , sumeven = 0 , sumodd = 0;
+    printf("Dizi uzunlugu giriniz: ");
+    scanf("%d" , &x);
+    int array[x], arrayeven[x] , arrayodd[x] ;
+    printf("Dizi elemanlarını giriniz: ");
+    for(int i = 0 ; i < x ; i++){
+        scanf("%d" , &array[i]);
+    }
+    for(int i= 0 ; i < x ; i++){
+        if(array[i] % 2 == 0){
+            arrayeven[sumeven] = array[i];
+            sumeven++;   
+        }else{
+            arrayodd[sumodd] = array[i];
+            sumodd++;
+        }
+    }
+    printf("yeni sıralama : ");
+    for(int a = 0 ; a < sumeven ; a++ ){
+        printf("%d ",arrayeven[a]);
+    }
+    for(int q = 0 ; q < sumodd ; q++){
+        printf("%d " , arrayodd[q]);
+    }
+    printf("\n");
+    return 0;
+}
+
+
+#include<stdio.h>
+/* Basic examples - 74 */
+int main(){
+    int x = 0 , y = 0;
+    printf("Dizi uzunlugu giriniz: ");
+    scanf("%d" , &x);
+    int array[x], arrayeven[x] , arrayodd[x] ;
+    printf("Dizi elemanlarını giriniz: ");
+    for(int i = 0 ; i < x ; i++){
+        scanf("%d" , &array[i]);
+    }
+    for(int i= 0 ; i < (x-1) ; i++){
+        if(array[i] < array[i+1] ){
+            y++;   
+        }
+    }
+    if(y == (x-1))
+        printf("1\n");
+    else{
+        printf("0\n");
+    }
+    return 0;
+}
+
+
+#include<stdio.h>
+/* Basic examples - 75 */
+int main(){
+    int x = 0 , y = 0;
+    printf("Dizi uzunlugu giriniz: ");
+    scanf("%d" , &x);
+    int array[x], arrayeven[x] , arrayodd[x] ;
+    printf("Dizi elemanlarını giriniz: ");
+    for(int i = 0 ; i < x ; i++){
+        scanf("%d" , &array[i]);
+    }
+    for(int i= 0 ; i < (x-1) ; i++){
+        if(array[i] == 15 && array[i+1] ==15 ){
+            y++; 
+            break;  
+        }
+    }
+    if(y > 0)
+        printf("1\n");
+    else{
+        printf("0\n");
+    }
+    return 0;
+}
