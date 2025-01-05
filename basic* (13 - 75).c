@@ -1352,6 +1352,75 @@ int main(){
 
 
 #include<stdio.h>
+/* Basic examples - 71 */
+int main(){
+    int x = 0 , y = 0 , z = 0;
+    printf("Dizi uzunlugu giriniz: ");
+    scanf("%d" , &x);
+    int array[x] ,newarray1[x] ,newarray2[x] ;
+    printf("Dizi elemanlarını giriniz: ");
+    for(int i = 0 ; i < x ; i++){
+        scanf("%d" , &array[i]);
+    }
+    for(int i= 0 ; i < x ; i++){
+        if(array[i] == 0 ){
+            newarray1[y]= array[i] ;
+            y++; 
+        }else{
+            newarray2[z] = array[i];
+            z++;
+        }
+    }
+    printf("yeni dizi : ");
+    for(int a = 0; a < y ; a++){
+        printf("%d " , newarray1[a] );
+    }
+    for(int k = 0 ; k < z; k++){
+        printf("%d " , newarray2[k]);
+    }
+    printf("\n");
+    return 0;
+}
+
+
+#include<stdio.h>
+/* Basic examples - 72 */
+int main(){
+    int x = 0 , y = 0 , z = 0;
+    printf("Dizi uzunlugu giriniz: ");
+    scanf("%d" , &x);
+    int array[x] ,newarray1[x] ,newarray2[x] ;
+    printf("Dizi elemanlarını giriniz: ");
+    for(int i = 0 ; i < x ; i++){
+        scanf("%d" , &array[i]);
+    }
+    for(int i= 0 ; i < x ; i++){
+        if(array[i] == 5 ){
+            array[i] = 0;
+        }
+    }
+    for(int i= 0 ; i < x ; i++){
+        if(array[i] == 0 ){
+            newarray1[y] = array[i] ;
+            y++; 
+        }else{
+            newarray2[z] = array[i];
+            z++;
+        }
+    }
+    printf("yeni dizi : ");
+    for(int k = 0 ; k < z; k++){
+        printf("%d " , newarray2[k]);
+    }
+    for(int a = 0; a < y ; a++){
+        printf("%d " , newarray1[a] );
+    }
+    printf("\n");
+    return 0;
+}
+
+
+#include<stdio.h>
 /* Basic examples - 73 */
 int main(){
     int x = 0 , sumeven = 0 , sumodd = 0;
