@@ -322,4 +322,442 @@ int main(){
     {
         printf("%d ", arr[i]);
     }
+}/* end */
+
+/* exercise 38 */
+
+int main(){
+
+    int arr[] = {10, 20, 30, 40,50};
+    int temp = 0;
+    int size = sizeof(arr)/sizeof(arr[0]);
+
+    for(int i = 0; i < size/2; i++){
+        temp = arr[i];
+        arr[i] = arr[size - i - 1];
+        arr[size - i - 1] = temp;
+    }
+
+    for(int i = 0; i < size; i++){
+        printf("%d ", arr[i]);
+    }
+}/* end */
+
+/* exercise 39 */
+
+int main(){
+    int arr1[] = {10, 20, 30, 40, 50};
+    int arr2[] = {20, 30, 50, 60, 70};
+    
+    int middle[] = {arr1[2], arr2[2]};
+
+    for(int i = 0; i < 2; i++){
+        printf("%d ", middle[i]);
+    } 
+}/* end */
+
+/* exercise 40 */
+
+int main(){
+    int arr[] = {10, 20, 30, 40,50};
+    int size = sizeof(arr)/sizeof(arr[0]);
+
+    printf("Elements of the original array:");
+    print_array(arr, size);
+
+    int first_last[] = {arr[0], arr[size-1]};
+    int size_new = sizeof(first_last)/sizeof(first_last[0]);
+    
+    printf("\nElements of the new array:");
+    print_array(first_last, size_new);
 }
+
+int print_array(int array[], int size){
+    for(int i = 0; i < size; i++){
+        printf("%d ", array[i]);
+    }
+}/* end */
+
+/* exercise 43 */
+
+int main(){
+    int size = 0;
+
+    int arr1[] = {10, 10};
+    size = sizeof(arr1)/sizeof(arr1[0]);
+    printf("%d\n", control(arr1, size));
+
+    int arr2[] = {10, 20};
+    size = sizeof(arr2)/sizeof(arr2[0]);
+    printf("%d\n", control(arr2, size));
+
+    int arr3[] = {10};
+    size = sizeof(arr3)/sizeof(arr3[0]);
+    printf("%d\n", control(arr3, size));
+}
+
+int control(int array[], int size){
+    if(size == 2){
+        return (array[0] == 10 && array[1] == 10) || (array[0] == 20 && array[1] == 20);
+    }
+    else{
+        return 0;
+    }
+}/*end */
+
+/* exercise 44 */
+
+int main(){
+    int arr[] = {1, 5, 7};
+    int size = sizeof(arr)/sizeof(arr[0]);
+
+    for(int i = 0; i < size; i++){
+        if(arr[i] == 5 && arr[i + 1] == 7){
+            arr[i + 1] = 1;
+        }
+    }
+
+    for(int i = 0; i < size; i++){
+        printf("%d ", arr[i]);
+    }
+}/* end */
+
+/* exercise 45 */
+
+int main(){
+    int sum1 = 0;
+    int sum2 = 0;
+
+    int arr[] = {10, 20, 30};
+    int size = sizeof(arr)/sizeof(arr[0]);
+
+    int arr2[] = {10, 50, -20};
+    int size2 = sizeof(arr2)/sizeof(arr2[0]);
+
+    for(int i = 0; i < size; i++){
+        sum1 += arr[i];
+        sum2 += arr2[i];
+    }
+
+    if(sum1 > sum2){
+        for(int i = 0; i < size; i++){
+            printf("The array which has the largest sum %d ", arr[i]);
+        }
+    }
+    else if(sum1 < sum2){
+        for(int i = 0; i < size2; i++){
+            printf("The array which has the largest sum %d ", arr2[i]);
+        }
+    }
+    else{
+        printf("The sums are equal\n");
+    }
+}/* end */
+
+/* exercise 47 */
+
+int main(){
+    int arr1[] = {10, 10};
+    int arr2[] = {10, 20};
+
+    int size1 = sizeof(arr1)/sizeof(arr1[0]);
+    int size2 = sizeof(arr2)/sizeof(arr2[0]);
+
+    int *ptr = (int *)malloc((size1 + size2) * sizeof(int));
+
+    for(int i = 0; i < size1; i++){
+        ptr[i] = arr1[i];
+    }
+
+    for(int i = 0; i < size2; i++){
+        ptr[size1 + i] = arr2[i];
+    }
+
+    printf("Combined array: ");
+
+    for(int i = 0; i < size1 + size2; i++){
+        printf("%d ", ptr[i]);
+    }
+
+    free(ptr);
+}/* end */
+
+/* exercise 48 */
+
+int main(){
+    int array[] = {1, 3, 5, 7, 9, 11, 13};
+    int size = sizeof(array)/sizeof(array[0]);
+
+    int temp = array[0];
+    array[0] = array[size - 1];
+    array[size - 1] = temp;
+
+    printf("Swapped array: ");
+    for(int i = 0; i < size; i++){
+        printf("%d ", array[i]);
+    }
+}/* end */
+
+/* exercise 50 */
+
+int main(){
+    int array[] = {10, 20, 30, 10, 50, 60, 10};
+    int size = sizeof(array) / sizeof(array[0]);
+    
+    int first = array[0];
+    int last = array[size - 1];
+    int middle = array[size / 2];
+    int max = first;
+
+    if(middle > max){
+        max = middle;
+    }
+
+    if(last > max){
+        max = last;
+    }
+
+    printf("Maximum element first, middle, last: %d\n", max);
+}/* end */
+
+/* exercise 51 */
+
+int main(){
+    int array[] = {30, 20, 15, 25, 10};
+    int size = sizeof(array) / sizeof(array[0]);
+    int count = 0;
+
+    for(int i = 0; i < size; i++){
+        if(array[i] % 2 == 0){
+            count++;
+        }
+    }
+
+    printf("The number of even elements in the array: %d\n", count);
+}/*end */
+
+/* exercise 54 */
+
+int main(){
+    int array[] = {1, 2, 3, 4, 5, 7, 8, 6, 5, 8, 7};
+    int size = sizeof(array) / sizeof(array[0]);
+    control(array, size);
+}
+
+int control(int array[], int size){
+    int count = 0;
+
+    for(int i = 0; i < size; i++){
+        if(array[i] == 5){
+            count++;
+        }
+    }
+
+    if(count > 1){
+        printf("Array of integers contains 5 next to a 5 somewhere");
+    }
+    else if(count == 1){
+        printf("Array of integers contains 5 only once");
+    }
+    else{
+        printf("Array of integers does not contain 5");
+    }
+}/* end */
+
+/* exercise 55 */
+
+int main(){
+    int array[] = {1, 2, 3, 4, 5, 7, 8, 6, 8,};
+    int size = sizeof(array) / sizeof(array[0]);
+    int count = 0;
+    
+    for(int i = 0; i < size; i++){
+        if(array[i] == 5 || array[i] == 7){
+            count++;
+        }
+    }
+    if(count > 0){
+        printf("There are 5's or 7's in the array\n");
+    }
+    else{
+        printf("There are no 5's or 7's in the array\n");
+    }
+}/* end */
+
+/* exercise 56 */
+
+int main(){
+    int array[] = {1, 2, 5, 4, 5, 7, 8, 6, 5};
+    int size = sizeof(array) / sizeof(array[0]);
+    int sum = 0;
+
+    for(int i = 0; i < size; i++){
+        if(array[i] == 5){
+            sum += array[i];
+        }
+    }
+
+    if(sum == 15){
+        printf("True\n");
+    }
+    else{
+        printf("False\n");
+    }
+}/* end */
+
+/* exercise 57 */
+
+int main(){
+    int array[] = {1, 3, 5, 4, 5, 7, 8, 6, 5};
+    int size = sizeof(array) / sizeof(array[0]);
+    int count1 = 0;
+    int count2 = 0;
+
+    for(int i = 0; i < size; i++){
+        if(array[i] == 3){
+            count1++;
+        }
+        if(array[i] == 5){
+            count2++;
+        }
+    }
+
+    if(count1 > count2){
+        printf("3 is more than 5\n");
+    }
+    else if(count1 < count2){
+        printf("5 is more than 3\n");
+    }
+    else{
+        printf("3 and 5 are equal\n");
+    }
+}/* end */
+
+/* exercise 60*/
+
+int main(){
+    int array1[] = {1, 5, 5, 5, 1};
+    int size1 = sizeof(array1)/sizeof(array1[0]);
+    printf("%d\n", control(array1, size1));
+
+    int array2[] = {2, 7, 8, 10};
+    int size2 = sizeof(array2)/sizeof(array2[0]);
+    printf("%d\n", control(array2, size2));
+
+    int array3[] = {3, 3, 3, 5, 5, 5};
+    int size3 = sizeof(array3)/sizeof(array3[0]);
+    printf("%d\n", control(array3, size3));
+}
+
+int control(int array[], int size){
+    int cont_five = 0;
+    int cont_three = 0;
+
+    for(int i = 0; i < size - 1; i++){
+        if(array[i] == 5 && array[i+1] == 5){
+            cont_five = 1;
+            break;
+        }
+        else{
+            cont_five = 0;
+        }
+        if(array[i] == 3 && array[i+1] == 3){
+            cont_three = 1;
+            break;
+        }
+        else{
+            cont_three = 0;
+        }
+    }
+
+    return cont_five || cont_three;
+}/* end */
+
+/* exercise 61 */
+
+int main(){
+    int array1[] = {3, 6, 5, 5, 9};
+    int size1 = sizeof(array1)/sizeof(array1[0]);
+    printf("%d\n", control(array1, size1));
+
+    int array2[] = {2, 7, 8, 10};
+    int size2 = sizeof(array2)/sizeof(array2[0]);
+    printf("%d\n", control(array2, size2));
+
+    int array3[] = {3, 5, 8, 5};
+    int size3 = sizeof(array3)/sizeof(array3[0]);
+    printf("%d\n", control(array3, size3));
+}
+
+int control(int array[], int size){
+    int cont_five = 0;
+
+    for(int i = 0; i < size - 1; i++){
+        if(array[i] == 5 && array[i+1] == 5){
+            cont_five = 1;
+            break;
+        }
+        if(i + 2 < size && array[i] == 5 && array[i + 2] == 5)
+        {
+            cont_five = 1;
+            break;
+        }
+    }
+    
+    return cont_five;
+}/* end */
+
+/* exercise 63 */
+
+int main(){
+    int array1[] = {3, 6, 14, 23, 9};
+    int size1 = sizeof(array1)/sizeof(array1[0]);
+    printf("%d\n", control(array1, size1));
+
+    int array2[] = {2, 7, 8, 10};
+    int size2 = sizeof(array2)/sizeof(array2[0]);
+    printf("%d\n", control(array2, size2));
+
+    int array3[] = {3, 8, 7, 6};
+    int size3 = sizeof(array3)/sizeof(array3[0]);
+    printf("%d\n", control(array3, size3));
+}
+
+int control(int array[], int size){
+    int cont1 = 0;
+    int cont2 = 0;
+
+    for(int i = 0; i < size - 1; i++){
+        if(array[i] % 2 == 0 && array[i+1] % 2 == 0){
+            cont1 = 1;
+            break;
+        }
+        if(array[i] % 2 != 0 && array[i+1] % 2 != 0){
+            cont2 = 1;
+            break;
+        } 
+    }
+    return cont1 || cont2;
+}/* end */
+
+/* exercise 64*/
+
+int main(){
+    int array1[] = {5, 2, 5, 4, 5, 4, 5, 8, 9, 5};
+    int size1 = sizeof(array1)/sizeof(array1[0]);
+    int count = 0;
+
+    for(int i = 0; i < size1; i++){
+        if(i + 1 < size1 && array1[i] == 5 && array1[i + 1] == 5){
+            break;
+        }
+        if(array1[i] == 5){
+            count++;
+        }
+    }
+
+    if(count == 5)
+        printf("True\n");
+    else
+        printf("False\n");
+}/* end */
