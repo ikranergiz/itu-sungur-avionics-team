@@ -761,3 +761,212 @@ int main(){
     else
         printf("False\n");
 }/* end */
+
+/* exercise 65 */
+/* Actually I was able to solve this problem specific extent */
+
+int main(){
+    int array1[] = {5, 2, 5, 4, 5};
+    int size1 = sizeof(array1)/sizeof(array1[0]);
+    printf("%d\n", control(array1, size1));
+
+    int array2[] = {3, 2, 7, 8, 5, 5, 5};
+    int size2 = sizeof(array2)/sizeof(array2[0]);
+    printf("%d\n", control(array2, size2));
+
+    int array3[] = {5, 5, 8, 3, 7, 4, 9};
+    int size3 = sizeof(array3)/sizeof(array3[0]);
+    printf("%d\n", control(array3, size3));
+
+}
+
+int control(int array[], int size){
+    int flag = 0;
+
+    for(int i = 0; i < size; i++){
+        if(array[i] == 5){
+            if((i > 0 && array[i-1] == 5) || (i < size - 1 && array[i+1] == 5)){
+                flag = 1;
+            }
+            else if(i == size - 1){
+                return 0;
+            }
+            else{
+                return 0;
+            }
+        }
+    }
+
+    return flag;
+}
+
+/* exercise 66 */
+
+int main(){
+    int array1[] = {7, 4, 5, 5, 5, 8, 9};
+    int size1 = sizeof(array1)/sizeof(array1[0]);
+    printf("%d\n", same_element(array1, size1, 3));
+    
+    int array2[] = {3, 5, 5, 3, 5};
+    int size2 = sizeof(array2)/sizeof(array2[0]);
+    printf("%d\n", same_element(array2, size2, 2));
+
+    int array3[] = {2, 4, 9, 7, 1, 2, 4, 9};
+    int size3 = sizeof(array3)/sizeof(array3[0]);
+    printf("%d\n", same_element(array3, size3, 3));
+}
+
+int same_element(int array[], int size, int length){
+
+    for(int i = 0; i < length; i++){
+        if(array[i] == array[size + i - length]){
+            return 1;
+        }
+        else{
+            return 0;
+        }
+    }
+}/* end */
+
+/* exercise 68 is same with the exercise 37*/
+
+/* exercise 69 */
+
+int main(){
+    int array[] = {1, 2, 3, 7, 5, 9, 7};
+    int size = sizeof(array) / sizeof(array[0]);
+    int unique = 0;
+
+    for(int i = 0; i < size; i++){
+        if(array[i] == 5){
+            unique = i;
+            break;
+        }
+    }
+
+    int *ptr = (int *)malloc(sizeof(int) * unique);
+
+    for(int i = 0; i < unique; i++){
+        ptr[i] = array[i];
+        printf("%d ", ptr[i]);
+    }
+
+}/* end */
+
+/* exercise 70 */
+
+int main(){
+    int array[] = {1, 5, 9, 3, 6, 7};
+    int size = sizeof(array) / sizeof(array[0]);
+    int unique = 0;
+
+    for(int i = 0; i < size; i++){
+        if(array[i] == 5){
+            unique = size - 1 - i;
+            break;
+        }
+    }
+
+    int *ptr = (int *)malloc(sizeof(int) * unique);
+
+    for(int i = 0; i < unique; i++){
+        ptr[i] = array[size - unique + i];
+        printf("%d ", ptr[i]);
+    }
+}/* end */
+
+/* exercise 71 */
+
+int main(){
+    int array[] = {1, 5, 0, 3, 0, 7, 8, 0, 6};
+    int size = sizeof(array) / sizeof(array[0]);
+    int pre = 0;
+
+    for(int i = 0; i < size; i++){
+        if(array[i] == 0){
+            array[i] = array[pre];
+            array[pre] = 0;
+            pre++;
+        }
+    }
+
+    for(int i = 0; i < size; i++){
+        printf("%d ", array[i]);
+    }
+}/* end */
+
+/* exercise 73 */
+
+int main(){
+    int array[] = {1, 2, 5, 3, 5, 4, 6, 9, 11};
+    int size = sizeof(array) / sizeof(array[0]);
+    int pre = 0;
+    int temp = 0;
+
+    for(int i = 0; i < size; i++){
+        if(array[i] % 2 == 0){
+            temp = array[i];
+            array[i] = array[pre];
+            array[pre] = temp;
+            pre++;
+        }
+    }
+
+    for(int i = 0; i < size; i++){
+        printf("%d ", array[i]);
+    }
+}/* end */
+
+/* exercise 74 */
+
+int main(){
+    int array[] = {1, 2, 6, 9, 11, 12};
+    int size = sizeof(array) / sizeof(array[0]);
+    int count = 0;
+    
+    for(int i = 0; i < size - 1; i++){
+        if(array[i + 1] - array[i] >= 0){
+            count++;
+        }
+    }
+
+    if(count == size - 1){
+        printf("True\n");
+    }
+    else{
+        printf("False\n");
+    }
+}/* end */
+
+/* exercise 75 */
+
+int main(){
+    int array1[] = {5, 5, 1, 15, 15};
+    int size1 = sizeof(array1) / sizeof(array1[0]);
+    printf("%d\n", control(array1, size1));
+
+    int array2[] = {15, 2, 3, 4, 15};
+    int size2 = sizeof(array2)/sizeof(array2[0]);
+    printf("%d\n", control(array2, size2));
+
+    int array3[] = {3, 3, 15, 15, 5, 5};
+    int size3 = sizeof(array3)/sizeof(array3[0]);
+    printf("%d\n", control(array3, size3));
+}
+
+int control(int array[], int size){
+    for(int i = 0; i < size; i++){
+        if(array[i] == 15){
+            if((i > 0 && array[i - 1] == 15) || (i < size - 1 && array[i + 1] == 15)){
+                return 1;
+            }
+            else if(i == size - 1){
+                return 0;
+            }
+            else{
+                return 0;
+            }
+        }
+        
+    }
+}/* end */
