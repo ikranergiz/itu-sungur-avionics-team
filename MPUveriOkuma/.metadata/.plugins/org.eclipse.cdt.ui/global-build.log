@@ -1,0 +1,2011 @@
+22:47:24 **** Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_exti.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_exti.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_exti.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_exti.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ramfunc.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ramfunc.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ramfunc.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ramfunc.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c_ex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr_ex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr_ex.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.o"
+arm-none-eabi-gcc "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.d" -MT"Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.o"
+arm-none-eabi-gcc -mcpu=cortex-m4 -g3 -DDEBUG -c -x assembler-with-cpp -MMD -MP -MF"Core/Startup/startup_stm32f407vgtx.d" -MT"Core/Startup/startup_stm32f407vgtx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Startup/startup_stm32f407vgtx.o" "../Core/Startup/startup_stm32f407vgtx.s"
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/stm32f4xx_hal_msp.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/stm32f4xx_hal_msp.d" -MT"Core/Src/stm32f4xx_hal_msp.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/stm32f4xx_hal_msp.o"
+arm-none-eabi-gcc "../Core/Src/stm32f4xx_it.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/stm32f4xx_it.d" -MT"Core/Src/stm32f4xx_it.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/stm32f4xx_it.o"
+arm-none-eabi-gcc "../Core/Src/syscalls.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/syscalls.d" -MT"Core/Src/syscalls.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/syscalls.o"
+arm-none-eabi-gcc "../Core/Src/sysmem.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/sysmem.d" -MT"Core/Src/sysmem.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/sysmem.o"
+arm-none-eabi-gcc "../Core/Src/system_stm32f4xx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/system_stm32f4xx.d" -MT"Core/Src/system_stm32f4xx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/system_stm32f4xx.o"
+arm-none-eabi-gcc "../Core/Src/xxxx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/xxxx.d" -MT"Core/Src/xxxx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/xxxx.o"
+../Core/Src/main.c: In function 'MPU6050_Read_Accel':
+../Core/Src/main.c:153:27: warning: variable 'status' set but not used [-Wunused-but-set-variable]
+  153 |         HAL_StatusTypeDef status;
+      |                           ^~~~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+C:/ST/STM32CubeIDE_1.17.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.1.0.202410251130/tools/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/bin/ld.exe: ./Core/Startup/startup_stm32f407vgtx.o: in function `Reset_Handler':
+C:/MPUveriOkuma/mpuVeri/Debug/../Core/Startup/startup_stm32f407vgtx.s:100: undefined reference to `main'
+collect2.exe: error: ld returned 1 exit status
+make: *** [makefile:64: mpuVeri.elf] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+22:48:15 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/xxxx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/xxxx.d" -MT"Core/Src/xxxx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/xxxx.o"
+../Core/Src/main.c: In function 'dn':
+../Core/Src/main.c:63:27: warning: variable 'status2' set but not used [-Wunused-but-set-variable]
+   63 |         HAL_StatusTypeDef status2;
+      |                           ^~~~~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:114:11: warning: unused variable 'isOK' [-Wunused-variable]
+  114 |   int32_t isOK = dn();
+      |           ^~~~
+../Core/Src/xxxx.c: In function 'MPU6050_Read_Accel':
+../Core/Src/xxxx.c:153:27: warning: variable 'status' set but not used [-Wunused-but-set-variable]
+  153 |         HAL_StatusTypeDef status;
+      |                           ^~~~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11112	     12	   1660	  12784	   31f0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+22:52:24 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'dn':
+../Core/Src/main.c:64:27: warning: variable 'status2' set but not used [-Wunused-but-set-variable]
+   64 |         HAL_StatusTypeDef status2;
+      |                           ^~~~~~~
+../Core/Src/main.c: At top level:
+../Core/Src/main.c:80:6: error: conflicting types for 'MPU6050_Read_Accel'; have 'void(void)'
+   80 | void MPU6050_Read_Accel(void) {
+      |      ^~~~~~~~~~~~~~~~~~
+In file included from ../Core/Src/main.c:24:
+../Core/Inc/xxxx.h:24:6: note: previous declaration of 'MPU6050_Read_Accel' with type 'void(I2C_HandleTypeDef *, float *, float *, float *)'
+   24 | void MPU6050_Read_Accel (I2C_HandleTypeDef* I2C_Handle,float* rawAccx,float* rawAccy, float* rawAccz);
+      |      ^~~~~~~~~~~~~~~~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:124:11: warning: unused variable 'isOK' [-Wunused-variable]
+  124 |   int32_t isOK = dn();
+      |           ^~~~
+make: *** [Core/Src/subdir.mk:37: Core/Src/main.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+22:53:10 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/xxxx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/xxxx.d" -MT"Core/Src/xxxx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/xxxx.o"
+../Core/Src/main.c: In function 'dn':
+../Core/Src/main.c:64:27: warning: variable 'status2' set but not used [-Wunused-but-set-variable]
+   64 |         HAL_StatusTypeDef status2;
+      |                           ^~~~~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:124:11: warning: unused variable 'isOK' [-Wunused-variable]
+  124 |   int32_t isOK = dn();
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11112	     12	   1660	  12784	   31f0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+22:53:32 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11112	     12	   1660	  12784	   31f0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+22:55:25 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'dn':
+../Core/Src/main.c:64:27: warning: variable 'status2' set but not used [-Wunused-but-set-variable]
+   64 |         HAL_StatusTypeDef status2;
+      |                           ^~~~~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:125:11: warning: unused variable 'isOK' [-Wunused-variable]
+  125 |   int32_t isOK = dn();
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11112	     12	   1660	  12784	   31f0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+22:56:17 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'dn':
+../Core/Src/main.c:64:27: warning: variable 'status2' set but not used [-Wunused-but-set-variable]
+   64 |         HAL_StatusTypeDef status2;
+      |                           ^~~~~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:125:11: warning: unused variable 'isOK' [-Wunused-variable]
+  125 |   int32_t isOK = dn();
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11228	     12	   1660	  12900	   3264	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+22:56:20 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11228	     12	   1660	  12900	   3264	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+22:56:55 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11228	     12	   1660	  12900	   3264	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+22:57:31 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11228	     12	   1660	  12900	   3264	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+22:58:00 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'dn':
+../Core/Src/main.c:64:27: warning: variable 'status2' set but not used [-Wunused-but-set-variable]
+   64 |         HAL_StatusTypeDef status2;
+      |                           ^~~~~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:125:11: warning: unused variable 'isOK' [-Wunused-variable]
+  125 |   int32_t isOK = dn();
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11228	     12	   1660	  12900	   3264	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+22:59:31 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'dn':
+../Core/Src/main.c:64:27: warning: variable 'status2' set but not used [-Wunused-but-set-variable]
+   64 |         HAL_StatusTypeDef status2;
+      |                           ^~~~~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:125:11: warning: unused variable 'isOK' [-Wunused-variable]
+  125 |   int32_t isOK = dn();
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11228	     12	   1660	  12900	   3264	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+22:59:49 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11228	     12	   1660	  12900	   3264	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+23:02:20 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'dn':
+../Core/Src/main.c:64:27: warning: variable 'status2' set but not used [-Wunused-but-set-variable]
+   64 |         HAL_StatusTypeDef status2;
+      |                           ^~~~~~~
+../Core/Src/main.c:62:27: warning: unused variable 'buffer' [-Wunused-variable]
+   62 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:125:11: warning: unused variable 'isOK' [-Wunused-variable]
+  125 |   int32_t isOK = dn();
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11032	     12	   1660	  12704	   31a0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+23:15:13 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/xxxx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/xxxx.d" -MT"Core/Src/xxxx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/xxxx.o"
+../Core/Src/xxxx.c:69:17: warning: "/*" within comment [-Wcomment]
+   69 |                 /*******reset device ******
+      |                  
+../Core/Src/xxxx.c:72:17: warning: "/*" within comment [-Wcomment]
+   72 |                 /********** wake up *******
+      |                  
+../Core/Src/xxxx.c:76:17: warning: "/*" within comment [-Wcomment]
+   76 |                 /**********sample rate cfg ******
+      |                  
+../Core/Src/xxxx.c:83:17: warning: "/*" within comment [-Wcomment]
+   83 |                 /*******range config *******
+      |                  
+../Core/Src/xxxx.c: In function 'MPU6050_Init_GPT':
+../Core/Src/xxxx.c:178:24: warning: 'return' with a value, in function returning void [-Wreturn-type]
+  178 |                 return 1;
+      |                        ^
+../Core/Src/xxxx.c:169:6: note: declared here
+  169 | void MPU6050_Init_GPT(I2C_HandleTypeDef* I2C_Handle)
+      |      ^~~~~~~~~~~~~~~~
+../Core/Src/xxxx.c:180:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+  180 |         return 0;
+      |                ^
+../Core/Src/xxxx.c:169:6: note: declared here
+  169 | void MPU6050_Init_GPT(I2C_HandleTypeDef* I2C_Handle)
+      |      ^~~~~~~~~~~~~~~~
+../Core/Src/main.c: In function 'dn':
+../Core/Src/xxxx.c:173:27: warning: variable 'status2' set but not used [-Wunused-but-set-variable]
+  173 |         HAL_StatusTypeDef status2;
+      |                           ^~~~~~~
+../Core/Src/xxxx.c:171:27: warning: unused variable 'buffer' [-Wunused-variable]
+  171 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+../Core/Src/main.c:64:27: warning: variable 'status2' set but not used [-Wunused-but-set-variable]
+   64 |         HAL_StatusTypeDef status2;
+      |                           ^~~~~~~
+../Core/Src/main.c:62:27: warning: unused variable 'buffer' [-Wunused-variable]
+   62 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:119:11: warning: unused variable 'isOK' [-Wunused-variable]
+  119 |   int32_t isOK = dn();
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11032	     12	   1660	  12704	   31a0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+23:16:12 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/xxxx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/xxxx.d" -MT"Core/Src/xxxx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/xxxx.o"
+../Core/Src/xxxx.c:69:17: warning: "/*" within comment [-Wcomment]
+   69 |                 /*******reset device ******
+      |                  
+../Core/Src/xxxx.c:72:17: warning: "/*" within comment [-Wcomment]
+   72 |                 /********** wake up *******
+      |                  
+../Core/Src/xxxx.c:76:17: warning: "/*" within comment [-Wcomment]
+   76 |                 /**********sample rate cfg ******
+      |                  
+../Core/Src/xxxx.c:83:17: warning: "/*" within comment [-Wcomment]
+   83 |                 /*******range config *******
+      |                  
+../Core/Src/xxxx.c: In function 'MPU6050_Init_GPT':
+../Core/Src/xxxx.c:173:27: warning: variable 'status2' set but not used [-Wunused-but-set-variable]
+  173 |         HAL_StatusTypeDef status2;
+      |                           ^~~~~~~
+../Core/Src/xxxx.c:171:27: warning: unused variable 'buffer' [-Wunused-variable]
+  171 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+../Core/Src/main.c: In function 'dn':
+../Core/Src/main.c:64:27: warning: variable 'status2' set but not used [-Wunused-but-set-variable]
+   64 |         HAL_StatusTypeDef status2;
+      |                           ^~~~~~~
+../Core/Src/main.c:62:27: warning: unused variable 'buffer' [-Wunused-variable]
+   62 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:119:11: warning: unused variable 'isOK' [-Wunused-variable]
+  119 |   int32_t isOK = dn();
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11032	     12	   1660	  12704	   31a0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+23:16:29 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:108:18: warning: implicit declaration of function 'dn' [-Wimplicit-function-declaration]
+  108 |   int32_t isOK = dn();
+      |                  ^~
+../Core/Src/main.c:108:11: warning: unused variable 'isOK' [-Wunused-variable]
+  108 |   int32_t isOK = dn();
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+C:/ST/STM32CubeIDE_1.17.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.1.0.202410251130/tools/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/bin/ld.exe: ./Core/Src/main.o: in function `main':
+C:/MPUveriOkuma/mpuVeri/Debug/../Core/Src/main.c:108: undefined reference to `dn'
+collect2.exe: error: ld returned 1 exit status
+make: *** [makefile:64: mpuVeri.elf] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+23:16:42 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:108:11: warning: unused variable 'isOK' [-Wunused-variable]
+  108 |   int32_t isOK = MPU6050_Init_GPT(&hi2c1);
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11032	     12	   1660	  12704	   31a0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+23:16:50 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11032	     12	   1660	  12704	   31a0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+23:17:11 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11032	     12	   1660	  12704	   31a0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+23:19:02 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/xxxx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/xxxx.d" -MT"Core/Src/xxxx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/xxxx.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:108:11: warning: unused variable 'isOK' [-Wunused-variable]
+  108 |   int32_t isOK = MPU6050_Init_GPT(&hi2c1);
+      |           ^~~~
+../Core/Src/xxxx.c:69:17: warning: "/*" within comment [-Wcomment]
+   69 |                 /*******reset device ******
+      |                  
+../Core/Src/xxxx.c:72:17: warning: "/*" within comment [-Wcomment]
+   72 |                 /********** wake up *******
+      |                  
+../Core/Src/xxxx.c:76:17: warning: "/*" within comment [-Wcomment]
+   76 |                 /**********sample rate cfg ******
+      |                  
+../Core/Src/xxxx.c:83:17: warning: "/*" within comment [-Wcomment]
+   83 |                 /*******range config *******
+      |                  
+../Core/Src/xxxx.c: In function 'MPU6050_Init_GPT':
+../Core/Src/xxxx.c:173:27: warning: variable 'status2' set but not used [-Wunused-but-set-variable]
+  173 |         HAL_StatusTypeDef status2;
+      |                           ^~~~~~~
+../Core/Src/xxxx.c:171:27: warning: unused variable 'buffer' [-Wunused-variable]
+  171 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11032	     12	   1660	  12704	   31a0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+23:19:08 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11032	     12	   1660	  12704	   31a0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+23:20:02 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/xxxx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/xxxx.d" -MT"Core/Src/xxxx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/xxxx.o"
+../Core/Src/xxxx.c:69:17: warning: "/*" within comment [-Wcomment]
+   69 |                 /*******reset device ******
+      |                  
+../Core/Src/xxxx.c:72:17: warning: "/*" within comment [-Wcomment]
+   72 |                 /********** wake up *******
+      |                  
+../Core/Src/xxxx.c:76:17: warning: "/*" within comment [-Wcomment]
+   76 |                 /**********sample rate cfg ******
+      |                  
+../Core/Src/xxxx.c:83:17: warning: "/*" within comment [-Wcomment]
+   83 |                 /*******range config *******
+      |                  
+../Core/Src/xxxx.c: In function 'MPU6050_Init_GPT':
+../Core/Src/xxxx.c:173:27: warning: variable 'status2' set but not used [-Wunused-but-set-variable]
+  173 |         HAL_StatusTypeDef status2;
+      |                           ^~~~~~~
+../Core/Src/xxxx.c:171:27: warning: unused variable 'buffer' [-Wunused-variable]
+  171 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11032	     12	   1660	  12704	   31a0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+23:20:05 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11032	     12	   1660	  12704	   31a0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+23:21:06 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/xxxx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/xxxx.d" -MT"Core/Src/xxxx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/xxxx.o"
+../Core/Src/xxxx.c:69:17: warning: "/*" within comment [-Wcomment]
+   69 |                 /*******reset device ******
+      |                  
+../Core/Src/xxxx.c:72:17: warning: "/*" within comment [-Wcomment]
+   72 |                 /********** wake up *******
+      |                  
+../Core/Src/xxxx.c:76:17: warning: "/*" within comment [-Wcomment]
+   76 |                 /**********sample rate cfg ******
+      |                  
+../Core/Src/xxxx.c:83:17: warning: "/*" within comment [-Wcomment]
+   83 |                 /*******range config *******
+      |                  
+../Core/Src/xxxx.c: In function 'MPU6050_Init_GPT':
+../Core/Src/xxxx.c:173:27: warning: variable 'status2' set but not used [-Wunused-but-set-variable]
+  173 |         HAL_StatusTypeDef status2;
+      |                           ^~~~~~~
+../Core/Src/xxxx.c:171:27: warning: unused variable 'buffer' [-Wunused-variable]
+  171 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11032	     12	   1660	  12704	   31a0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+23:22:53 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/xxxx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/xxxx.d" -MT"Core/Src/xxxx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/xxxx.o"
+../Core/Src/main.c: In function 'dn':
+../Core/Src/main.c:64:27: warning: variable 'status2' set but not used [-Wunused-but-set-variable]
+   64 |         HAL_StatusTypeDef status2;
+      |                           ^~~~~~~
+../Core/Src/main.c:62:27: warning: unused variable 'buffer' [-Wunused-variable]
+   62 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:119:11: warning: unused variable 'isOK' [-Wunused-variable]
+  119 |   int32_t isOK = MPU6050_Init_GPT(&hi2c1);
+      |           ^~~~
+../Core/Src/xxxx.c:69:17: warning: "/*" within comment [-Wcomment]
+   69 |                 /*******reset device ******
+      |                  
+../Core/Src/xxxx.c:72:17: warning: "/*" within comment [-Wcomment]
+   72 |                 /********** wake up *******
+      |                  
+../Core/Src/xxxx.c:76:17: warning: "/*" within comment [-Wcomment]
+   76 |                 /**********sample rate cfg ******
+      |                  
+../Core/Src/xxxx.c:83:17: warning: "/*" within comment [-Wcomment]
+   83 |                 /*******range config *******
+      |                  
+../Core/Src/xxxx.c: In function 'MPU6050_Init_GPT':
+../Core/Src/xxxx.c:173:27: warning: variable 'status2' set but not used [-Wunused-but-set-variable]
+  173 |         HAL_StatusTypeDef status2;
+      |                           ^~~~~~~
+../Core/Src/xxxx.c:171:27: warning: unused variable 'buffer' [-Wunused-variable]
+  171 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11064	     12	   1660	  12736	   31c0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+23:23:43 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'dn':
+../Core/Src/main.c:64:27: warning: variable 'status2' set but not used [-Wunused-but-set-variable]
+   64 |         HAL_StatusTypeDef status2;
+      |                           ^~~~~~~
+../Core/Src/main.c:62:27: warning: unused variable 'buffer' [-Wunused-variable]
+   62 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:120:11: warning: unused variable 'isOK' [-Wunused-variable]
+  120 |   int32_t isOK = dn();
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11032	     12	   1660	  12704	   31a0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+23:23:46 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11032	     12	   1660	  12704	   31a0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+23:25:51 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'dn':
+../Core/Src/main.c:64:27: warning: variable 'status2' set but not used [-Wunused-but-set-variable]
+   64 |         HAL_StatusTypeDef status2;
+      |                           ^~~~~~~
+../Core/Src/main.c:62:27: warning: unused variable 'buffer' [-Wunused-variable]
+   62 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:125:11: warning: unused variable 'isOK' [-Wunused-variable]
+  125 |   int32_t isOK = dn();
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11032	     12	   1660	  12704	   31a0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+23:26:04 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11032	     12	   1660	  12704	   31a0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+23:27:39 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11032	     12	   1660	  12704	   31a0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+23:30:09 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:136:18: error: void value not ignored as it ought to be
+  136 |   int32_t isOK = MPU6050_Init();
+      |                  ^~~~~~~~~~~~
+../Core/Src/main.c:136:11: warning: unused variable 'isOK' [-Wunused-variable]
+  136 |   int32_t isOK = MPU6050_Init();
+      |           ^~~~
+make: *** [Core/Src/subdir.mk:37: Core/Src/main.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+23:30:36 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:136:18: error: void value not ignored as it ought to be
+  136 |   int32_t isOK = MPU6050_Init();
+      |                  ^~~~~~~~~~~~
+../Core/Src/main.c:136:11: warning: unused variable 'isOK' [-Wunused-variable]
+  136 |   int32_t isOK = MPU6050_Init();
+      |           ^~~~
+make: *** [Core/Src/subdir.mk:37: Core/Src/main.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+23:30:41 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:136:18: error: void value not ignored as it ought to be
+  136 |   int32_t isOK = MPU6050_Init();
+      |                  ^~~~~~~~~~~~
+../Core/Src/main.c:136:11: warning: unused variable 'isOK' [-Wunused-variable]
+  136 |   int32_t isOK = MPU6050_Init();
+      |           ^~~~
+make: *** [Core/Src/subdir.mk:37: Core/Src/main.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+23:31:08 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:138:11: warning: unused variable 'isOK' [-Wunused-variable]
+  138 |   int32_t isOK = MPU6050_Init();
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11028	     12	   1660	  12700	   319c	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+23:31:12 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11028	     12	   1660	  12700	   319c	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+23:31:41 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11028	     12	   1660	  12700	   319c	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+23:32:39 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:138:11: warning: unused variable 'isOK' [-Wunused-variable]
+  138 |   int32_t isOK = MPU6050_Init();
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11048	     12	   1660	  12720	   31b0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+23:33:26 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:138:11: warning: unused variable 'isOK' [-Wunused-variable]
+  138 |   int32_t isOK = MPU6050_Init();
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11048	     12	   1660	  12720	   31b0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+23:34:34 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11048	     12	   1660	  12720	   31b0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+23:35:33 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:139:11: warning: unused variable 'isOK' [-Wunused-variable]
+  139 |   int32_t isOK = MPU6050_Init();
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11048	     12	   1660	  12720	   31b0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+23:35:47 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:139:11: warning: unused variable 'isOK' [-Wunused-variable]
+  139 |   int32_t isOK = MPU6050_Init();
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11048	     12	   1660	  12720	   31b0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+23:35:50 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11048	     12	   1660	  12720	   31b0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+23:38:22 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'dn':
+../Core/Src/main.c:65:27: warning: variable 'status2' set but not used [-Wunused-but-set-variable]
+   65 |         HAL_StatusTypeDef status2;
+      |                           ^~~~~~~
+../Core/Src/main.c:63:27: warning: unused variable 'buffer' [-Wunused-variable]
+   63 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:139:11: warning: unused variable 'isOK' [-Wunused-variable]
+  139 |   int32_t isOK = dn();
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11032	     12	   1660	  12704	   31a0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+23:38:36 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'dn':
+../Core/Src/main.c:63:27: warning: unused variable 'buffer' [-Wunused-variable]
+   63 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:138:11: warning: unused variable 'isOK' [-Wunused-variable]
+  138 |   int32_t isOK = dn();
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11044	     12	   1660	  12716	   31ac	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+23:38:44 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11044	     12	   1660	  12716	   31ac	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+23:39:48 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11044	     12	   1660	  12716	   31ac	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+23:40:52 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'dn':
+../Core/Src/main.c:63:27: warning: unused variable 'buffer' [-Wunused-variable]
+   63 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:138:11: warning: unused variable 'isOK' [-Wunused-variable]
+  138 |   int32_t isOK = dn();
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11044	     12	   1660	  12716	   31ac	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+23:40:55 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11044	     12	   1660	  12716	   31ac	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+23:41:23 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11044	     12	   1660	  12716	   31ac	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+23:42:27 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'dn':
+../Core/Src/main.c:63:27: warning: unused variable 'buffer' [-Wunused-variable]
+   63 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:138:11: warning: unused variable 'isOK' [-Wunused-variable]
+  138 |   int32_t isOK = dn();
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11044	     12	   1660	  12716	   31ac	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+23:42:30 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11044	     12	   1660	  12716	   31ac	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+23:43:51 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'dn':
+../Core/Src/main.c:63:27: warning: unused variable 'buffer' [-Wunused-variable]
+   63 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:132:11: warning: unused variable 'isOK' [-Wunused-variable]
+  132 |   int32_t isOK = dn();
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11044	     12	   1660	  12716	   31ac	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+23:45:50 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'dn':
+../Core/Src/main.c:63:27: warning: unused variable 'buffer' [-Wunused-variable]
+   63 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:132:11: warning: unused variable 'isOK' [-Wunused-variable]
+  132 |   int32_t isOK = dn();
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11044	     12	   1660	  12716	   31ac	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+23:48:20 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'dn':
+../Core/Src/main.c:63:27: warning: unused variable 'buffer' [-Wunused-variable]
+   63 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:133:18: error: too few arguments to function 'dn'
+  133 |   int32_t isOK = dn();
+      |                  ^~
+../Core/Src/main.c:62:9: note: declared here
+   62 | int32_t dn(I2C_HandleTypeDef* I2C_Handle){
+      |         ^~
+../Core/Src/main.c:133:11: warning: unused variable 'isOK' [-Wunused-variable]
+  133 |   int32_t isOK = dn();
+      |           ^~~~
+make: *** [Core/Src/subdir.mk:37: Core/Src/main.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+23:49:08 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'dn':
+../Core/Src/main.c:63:27: warning: unused variable 'buffer' [-Wunused-variable]
+   63 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:133:11: warning: unused variable 'isOK' [-Wunused-variable]
+  133 |   int32_t isOK = dn(&hi2c1);
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11044	     12	   1660	  12716	   31ac	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+23:49:12 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11044	     12	   1660	  12716	   31ac	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+23:50:56 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/xxxx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/xxxx.d" -MT"Core/Src/xxxx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/xxxx.o"
+../Core/Src/main.c: In function 'dn':
+../Core/Src/main.c:63:27: warning: unused variable 'buffer' [-Wunused-variable]
+   63 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:133:11: warning: unused variable 'isOK' [-Wunused-variable]
+  133 |   int32_t isOK = dn(&hi2c1);
+      |           ^~~~
+../Core/Src/xxxx.c: In function 'dn':
+../Core/Src/xxxx.c:13:9: error: 'status2' undeclared (first use in this function)
+   13 |         status2 = HAL_I2C_Mem_Read(I2C_Handle, (0x68 << 1), 0x75, 1, &tempValue, 1, 100);
+      |         ^~~~~~~
+../Core/Src/xxxx.c:13:9: note: each undeclared identifier is reported only once for each function it appears in
+../Core/Src/xxxx.c:11:27: warning: unused variable 'buffer' [-Wunused-variable]
+   11 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+../Core/Src/xxxx.c: At top level:
+../Core/Src/xxxx.c:83:17: warning: "/*" within comment [-Wcomment]
+   83 |                 /*******reset device ******
+      |                  
+../Core/Src/xxxx.c:86:17: warning: "/*" within comment [-Wcomment]
+   86 |                 /********** wake up *******
+      |                  
+../Core/Src/xxxx.c:90:17: warning: "/*" within comment [-Wcomment]
+   90 |                 /**********sample rate cfg ******
+      |                  
+../Core/Src/xxxx.c:97:17: warning: "/*" within comment [-Wcomment]
+   97 |                 /*******range config *******
+      |                  
+make: *** [Core/Src/subdir.mk:37: Core/Src/xxxx.o] Error 1
+make: *** Waiting for unfinished jobs....
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+23:51:07 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/xxxx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/xxxx.d" -MT"Core/Src/xxxx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/xxxx.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:133:11: warning: unused variable 'isOK' [-Wunused-variable]
+  133 |   int32_t isOK = dn(&hi2c1);
+      |           ^~~~
+../Core/Src/xxxx.c: In function 'dn':
+../Core/Src/xxxx.c:13:9: error: 'status2' undeclared (first use in this function)
+   13 |         status2 = HAL_I2C_Mem_Read(I2C_Handle, (0x68 << 1), 0x75, 1, &tempValue, 1, 100);
+      |         ^~~~~~~
+../Core/Src/xxxx.c:13:9: note: each undeclared identifier is reported only once for each function it appears in
+../Core/Src/xxxx.c:11:27: warning: unused variable 'buffer' [-Wunused-variable]
+   11 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+../Core/Src/xxxx.c: At top level:
+../Core/Src/xxxx.c:83:17: warning: "/*" within comment [-Wcomment]
+   83 |                 /*******reset device ******
+      |                  
+../Core/Src/xxxx.c:86:17: warning: "/*" within comment [-Wcomment]
+   86 |                 /********** wake up *******
+      |                  
+../Core/Src/xxxx.c:90:17: warning: "/*" within comment [-Wcomment]
+   90 |                 /**********sample rate cfg ******
+      |                  
+../Core/Src/xxxx.c:97:17: warning: "/*" within comment [-Wcomment]
+   97 |                 /*******range config *******
+      |                  
+make: *** [Core/Src/subdir.mk:37: Core/Src/xxxx.o] Error 1
+make: *** Waiting for unfinished jobs....
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+23:51:48 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/xxxx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/xxxx.d" -MT"Core/Src/xxxx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/xxxx.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:133:11: warning: unused variable 'isOK' [-Wunused-variable]
+  133 |   int32_t isOK = dn(&hi2c1);
+      |           ^~~~
+../Core/Src/xxxx.c: In function 'dn':
+../Core/Src/xxxx.c:11:27: warning: unused variable 'buffer' [-Wunused-variable]
+   11 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+../Core/Src/xxxx.c: At top level:
+../Core/Src/xxxx.c:83:17: warning: "/*" within comment [-Wcomment]
+   83 |                 /*******reset device ******
+      |                  
+../Core/Src/xxxx.c:86:17: warning: "/*" within comment [-Wcomment]
+   86 |                 /********** wake up *******
+      |                  
+../Core/Src/xxxx.c:90:17: warning: "/*" within comment [-Wcomment]
+   90 |                 /**********sample rate cfg ******
+      |                  
+../Core/Src/xxxx.c:97:17: warning: "/*" within comment [-Wcomment]
+   97 |                 /*******range config *******
+      |                  
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+C:/ST/STM32CubeIDE_1.17.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.1.0.202410251130/tools/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/bin/ld.exe: ./Core/Src/xxxx.o:C:/MPUveriOkuma/mpuVeri/Debug/../Core/Inc/xxxx.h:19: multiple definition of `status2'; ./Core/Src/main.o:C:/MPUveriOkuma/mpuVeri/Debug/../Core/Inc/xxxx.h:19: first defined here
+collect2.exe: error: ld returned 1 exit status
+make: *** [makefile:64: mpuVeri.elf] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+23:52:23 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+C:/ST/STM32CubeIDE_1.17.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.1.0.202410251130/tools/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/bin/ld.exe: ./Core/Src/xxxx.o:C:/MPUveriOkuma/mpuVeri/Debug/../Core/Inc/xxxx.h:19: multiple definition of `status2'; ./Core/Src/main.o:C:/MPUveriOkuma/mpuVeri/Debug/../Core/Inc/xxxx.h:19: first defined here
+collect2.exe: error: ld returned 1 exit status
+make: *** [makefile:64: mpuVeri.elf] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+23:53:03 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+C:/ST/STM32CubeIDE_1.17.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.1.0.202410251130/tools/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/bin/ld.exe: ./Core/Src/xxxx.o:C:/MPUveriOkuma/mpuVeri/Debug/../Core/Inc/xxxx.h:19: multiple definition of `status2'; ./Core/Src/main.o:C:/MPUveriOkuma/mpuVeri/Debug/../Core/Inc/xxxx.h:19: first defined here
+collect2.exe: error: ld returned 1 exit status
+make: *** [makefile:64: mpuVeri.elf] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+23:53:37 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+C:/ST/STM32CubeIDE_1.17.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.1.0.202410251130/tools/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/bin/ld.exe: ./Core/Src/xxxx.o:C:/MPUveriOkuma/mpuVeri/Debug/../Core/Inc/xxxx.h:19: multiple definition of `status2'; ./Core/Src/main.o:C:/MPUveriOkuma/mpuVeri/Debug/../Core/Inc/xxxx.h:19: first defined here
+collect2.exe: error: ld returned 1 exit status
+make: *** [makefile:64: mpuVeri.elf] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+23:54:36 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+C:/ST/STM32CubeIDE_1.17.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.1.0.202410251130/tools/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/bin/ld.exe: ./Core/Src/xxxx.o:C:/MPUveriOkuma/mpuVeri/Debug/../Core/Inc/xxxx.h:19: multiple definition of `status2'; ./Core/Src/main.o:C:/MPUveriOkuma/mpuVeri/Debug/../Core/Inc/xxxx.h:19: first defined here
+collect2.exe: error: ld returned 1 exit status
+make: *** [makefile:64: mpuVeri.elf] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+23:55:17 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/xxxx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/xxxx.d" -MT"Core/Src/xxxx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/xxxx.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:133:11: warning: unused variable 'isOK' [-Wunused-variable]
+  133 |   int32_t isOK = dn(&hi2c1);
+      |           ^~~~
+../Core/Src/xxxx.c: In function 'dn':
+../Core/Src/xxxx.c:12:27: warning: variable 'status2' set but not used [-Wunused-but-set-variable]
+   12 |         HAL_StatusTypeDef status2;
+      |                           ^~~~~~~
+../Core/Src/xxxx.c:11:27: warning: unused variable 'buffer' [-Wunused-variable]
+   11 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+../Core/Src/xxxx.c: At top level:
+../Core/Src/xxxx.c:84:17: warning: "/*" within comment [-Wcomment]
+   84 |                 /*******reset device ******
+      |                  
+../Core/Src/xxxx.c:87:17: warning: "/*" within comment [-Wcomment]
+   87 |                 /********** wake up *******
+      |                  
+../Core/Src/xxxx.c:91:17: warning: "/*" within comment [-Wcomment]
+   91 |                 /**********sample rate cfg ******
+      |                  
+../Core/Src/xxxx.c:98:17: warning: "/*" within comment [-Wcomment]
+   98 |                 /*******range config *******
+      |                  
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11032	     12	   1660	  12704	   31a0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+23:55:22 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11032	     12	   1660	  12704	   31a0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+23:57:29 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/xxxx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/xxxx.d" -MT"Core/Src/xxxx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/xxxx.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:133:11: warning: unused variable 'isOK' [-Wunused-variable]
+  133 |   int32_t isOK = MPU6050_Init_GPT(&hi2c1);
+      |           ^~~~
+../Core/Src/xxxx.c: In function 'MPU6050_Init_GPT':
+../Core/Src/xxxx.c:12:27: warning: variable 'status2' set but not used [-Wunused-but-set-variable]
+   12 |         HAL_StatusTypeDef status2;
+      |                           ^~~~~~~
+../Core/Src/xxxx.c:11:27: warning: unused variable 'buffer' [-Wunused-variable]
+   11 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+../Core/Src/xxxx.c: At top level:
+../Core/Src/xxxx.c:84:17: warning: "/*" within comment [-Wcomment]
+   84 |                 /*******reset device ******
+      |                  
+../Core/Src/xxxx.c:87:17: warning: "/*" within comment [-Wcomment]
+   87 |                 /********** wake up *******
+      |                  
+../Core/Src/xxxx.c:91:17: warning: "/*" within comment [-Wcomment]
+   91 |                 /**********sample rate cfg ******
+      |                  
+../Core/Src/xxxx.c:98:17: warning: "/*" within comment [-Wcomment]
+   98 |                 /*******range config *******
+      |                  
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11032	     12	   1660	  12704	   31a0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+23:57:35 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11032	     12	   1660	  12704	   31a0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+23:57:52 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11032	     12	   1660	  12704	   31a0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+00:00:18 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11032	     12	   1660	  12704	   31a0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+00:01:07 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11032	     12	   1660	  12704	   31a0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+00:03:40 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/xxxx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/xxxx.d" -MT"Core/Src/xxxx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/xxxx.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:133:11: warning: unused variable 'isOK' [-Wunused-variable]
+  133 |   int32_t isOK = dn(&hi2c1);
+      |           ^~~~
+../Core/Src/xxxx.c: In function 'dn':
+../Core/Src/xxxx.c:12:27: warning: variable 'status2' set but not used [-Wunused-but-set-variable]
+   12 |         HAL_StatusTypeDef status2;
+      |                           ^~~~~~~
+../Core/Src/xxxx.c:11:27: warning: unused variable 'buffer' [-Wunused-variable]
+   11 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+../Core/Src/xxxx.c: At top level:
+../Core/Src/xxxx.c:84:17: warning: "/*" within comment [-Wcomment]
+   84 |                 /*******reset device ******
+      |                  
+../Core/Src/xxxx.c:87:17: warning: "/*" within comment [-Wcomment]
+   87 |                 /********** wake up *******
+      |                  
+../Core/Src/xxxx.c:91:17: warning: "/*" within comment [-Wcomment]
+   91 |                 /**********sample rate cfg ******
+      |                  
+../Core/Src/xxxx.c:98:17: warning: "/*" within comment [-Wcomment]
+   98 |                 /*******range config *******
+      |                  
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11032	     12	   1660	  12704	   31a0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+00:03:44 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11032	     12	   1660	  12704	   31a0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+00:04:49 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/xxxx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/xxxx.d" -MT"Core/Src/xxxx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/xxxx.o"
+../Core/Src/main.c: In function 'MPU6050_Init':
+../Core/Src/main.c:78:5: error: 'status2' undeclared (first use in this function); did you mean 'status'?
+   78 |     status2 = HAL_I2C_Mem_Read(&hi2c1, (0x68 << 1), 0x75, 1, &check, 1, 1000);
+      |     ^~~~~~~
+      |     status
+../Core/Src/main.c:78:5: note: each undeclared identifier is reported only once for each function it appears in
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:133:18: warning: implicit declaration of function 'dn' [-Wimplicit-function-declaration]
+  133 |   int32_t isOK = dn(&hi2c1);
+      |                  ^~
+../Core/Src/main.c:133:11: warning: unused variable 'isOK' [-Wunused-variable]
+  133 |   int32_t isOK = dn(&hi2c1);
+      |           ^~~~
+../Core/Src/xxxx.c:84:17: warning: "/*" within comment [-Wcomment]
+   84 |                 /*******reset device ******
+      |                  
+../Core/Src/xxxx.c:87:17: warning: "/*" within comment [-Wcomment]
+   87 |                 /********** wake up *******
+      |                  
+../Core/Src/xxxx.c:91:17: warning: "/*" within comment [-Wcomment]
+   91 |                 /**********sample rate cfg ******
+      |                  
+../Core/Src/xxxx.c:98:17: warning: "/*" within comment [-Wcomment]
+   98 |                 /*******range config *******
+      |                  
+make: *** [Core/Src/subdir.mk:37: Core/Src/main.o] Error 1
+make: *** Waiting for unfinished jobs....
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+00:05:06 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'MPU6050_Init':
+../Core/Src/main.c:76:23: warning: variable 'status2' set but not used [-Wunused-but-set-variable]
+   76 |     HAL_StatusTypeDef status2;
+      |                       ^~~~~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:134:18: warning: implicit declaration of function 'dn' [-Wimplicit-function-declaration]
+  134 |   int32_t isOK = dn(&hi2c1);
+      |                  ^~
+../Core/Src/main.c:134:11: warning: unused variable 'isOK' [-Wunused-variable]
+  134 |   int32_t isOK = dn(&hi2c1);
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+C:/ST/STM32CubeIDE_1.17.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.1.0.202410251130/tools/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/bin/ld.exe: ./Core/Src/main.o: in function `main':
+C:/MPUveriOkuma/mpuVeri/Debug/../Core/Src/main.c:134: undefined reference to `dn'
+collect2.exe: error: ld returned 1 exit status
+make: *** [makefile:64: mpuVeri.elf] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+00:05:22 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'MPU6050_Init':
+../Core/Src/main.c:76:23: warning: variable 'status2' set but not used [-Wunused-but-set-variable]
+   76 |     HAL_StatusTypeDef status2;
+      |                       ^~~~~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:134:18: warning: implicit declaration of function 'dn' [-Wimplicit-function-declaration]
+  134 |   int32_t isOK = dn();
+      |                  ^~
+../Core/Src/main.c:134:11: warning: unused variable 'isOK' [-Wunused-variable]
+  134 |   int32_t isOK = dn();
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+C:/ST/STM32CubeIDE_1.17.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.1.0.202410251130/tools/bin/../lib/gcc/arm-none-eabi/12.3.1/../../../../arm-none-eabi/bin/ld.exe: ./Core/Src/main.o: in function `main':
+C:/MPUveriOkuma/mpuVeri/Debug/../Core/Src/main.c:134: undefined reference to `dn'
+collect2.exe: error: ld returned 1 exit status
+make: *** [makefile:64: mpuVeri.elf] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+00:05:54 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'dn':
+../Core/Src/main.c:64:27: warning: variable 'status2' set but not used [-Wunused-but-set-variable]
+   64 |         HAL_StatusTypeDef status2;
+      |                           ^~~~~~~
+../Core/Src/main.c:63:27: warning: unused variable 'buffer' [-Wunused-variable]
+   63 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:135:11: warning: unused variable 'isOK' [-Wunused-variable]
+  135 |   int32_t isOK = dn(&hi2c1);
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11032	     12	   1660	  12704	   31a0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+00:06:01 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11032	     12	   1660	  12704	   31a0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+09:08:37 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/xxxx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/xxxx.d" -MT"Core/Src/xxxx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/xxxx.o"
+../Core/Src/xxxx.c:84:17: warning: "/*" within comment [-Wcomment]
+   84 |                 /*******reset device ******
+      |                  
+../Core/Src/xxxx.c:87:17: warning: "/*" within comment [-Wcomment]
+   87 |                 /********** wake up *******
+      |                  
+../Core/Src/xxxx.c:91:17: warning: "/*" within comment [-Wcomment]
+   91 |                 /**********sample rate cfg ******
+      |                  
+../Core/Src/xxxx.c:98:17: warning: "/*" within comment [-Wcomment]
+   98 |                 /*******range config *******
+      |                  
+../Core/Src/main.c: In function 'dn':
+../Core/Src/main.c:64:27: warning: variable 'status2' set but not used [-Wunused-but-set-variable]
+   64 |         HAL_StatusTypeDef status2;
+      |                           ^~~~~~~
+../Core/Src/main.c:63:27: warning: unused variable 'buffer' [-Wunused-variable]
+   63 |         uint8_t tempValue,buffer;
+      |                           ^~~~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:135:11: warning: unused variable 'isOK' [-Wunused-variable]
+  135 |   int32_t isOK = dn(&hi2c1);
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11036	     12	   1660	  12708	   31a4	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+09:10:13 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'dn':
+../Core/Src/main.c:64:27: warning: variable 'status2' set but not used [-Wunused-but-set-variable]
+   64 |         HAL_StatusTypeDef status2;
+      |                           ^~~~~~~
+../Core/Src/main.c:63:31: warning: unused variable 'buffer' [-Wunused-variable]
+   63 |         uint8_t tempValue = 0,buffer = 0;
+      |                               ^~~~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:135:11: warning: unused variable 'isOK' [-Wunused-variable]
+  135 |   int32_t isOK = dn(&hi2c1);
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11044	     12	   1660	  12716	   31ac	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+09:37:11 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:132:11: warning: unused variable 'isOK' [-Wunused-variable]
+  132 |   int32_t isOK = dn(&hi2c1);
+      |           ^~~~
+../Core/Src/main.c: In function 'dn':
+../Core/Src/main.c:71:1: warning: control reaches end of non-void function [-Wreturn-type]
+   71 | }
+      | ^
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11048	     12	   1660	  12720	   31b0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+09:37:57 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:134:11: warning: unused variable 'isOK' [-Wunused-variable]
+  134 |   int32_t isOK = dn(&hi2c1);
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11052	     12	   1660	  12724	   31b4	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+09:38:05 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11052	     12	   1660	  12724	   31b4	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+09:39:05 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:135:11: warning: unused variable 'isOK' [-Wunused-variable]
+  135 |   int32_t isOK = dn(&hi2c1);
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11052	     12	   1660	  12724	   31b4	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+09:39:08 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11052	     12	   1660	  12724	   31b4	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+09:39:38 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:135:11: warning: unused variable 'isOK' [-Wunused-variable]
+  135 |   int32_t isOK = dn(&hi2c1);
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11052	     12	   1660	  12724	   31b4	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+09:39:41 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11052	     12	   1660	  12724	   31b4	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+09:40:45 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:135:11: warning: unused variable 'isOK' [-Wunused-variable]
+  135 |   int32_t isOK = dn(&hi2c1);
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11052	     12	   1660	  12724	   31b4	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+09:42:10 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:135:11: warning: unused variable 'isOK' [-Wunused-variable]
+  135 |   int32_t isOK = dn(&hi2c1);
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11048	     12	   1660	  12720	   31b0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+09:43:17 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:135:11: warning: unused variable 'isOK' [-Wunused-variable]
+  135 |   int32_t isOK = dn(&hi2c1);
+      |           ^~~~
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11052	     12	   1660	  12724	   31b4	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+09:44:38 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11052	     12	   1660	  12724	   31b4	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+09:55:49 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11044	     12	   1660	  12716	   31ac	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+09:57:06 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11044	     12	   1660	  12716	   31ac	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+09:57:48 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11040	     12	   1660	  12712	   31a8	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+09:58:44 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11040	     12	   1660	  12712	   31a8	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+10:02:40 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11040	     12	   1660	  12712	   31a8	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+10:03:52 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/xxxx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/xxxx.d" -MT"Core/Src/xxxx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/xxxx.o"
+../Core/Src/xxxx.c: In function 'MPU6050_Init':
+../Core/Src/xxxx.c:14:9: error: 'status' undeclared (first use in this function); did you mean 'ITStatus'?
+   14 |         status = HAL_I2C_Mem_Read(I2C_Handle, (0x69 << 1), 0x75, 1, &check, 1, 1000);
+      |         ^~~~~~
+      |         ITStatus
+../Core/Src/xxxx.c:14:9: note: each undeclared identifier is reported only once for each function it appears in
+../Core/Src/xxxx.c: At top level:
+../Core/Src/xxxx.c:96:17: warning: "/*" within comment [-Wcomment]
+   96 |                 /*******reset device ******
+      |                  
+../Core/Src/xxxx.c:99:17: warning: "/*" within comment [-Wcomment]
+   99 |                 /********** wake up *******
+      |                  
+../Core/Src/xxxx.c:103:17: warning: "/*" within comment [-Wcomment]
+  103 |                 /**********sample rate cfg ******
+      |                  
+../Core/Src/xxxx.c:110:17: warning: "/*" within comment [-Wcomment]
+  110 |                 /*******range config *******
+      |                  
+make: *** [Core/Src/subdir.mk:37: Core/Src/xxxx.o] Error 1
+make: *** Waiting for unfinished jobs....
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+10:04:43 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/xxxx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/xxxx.d" -MT"Core/Src/xxxx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/xxxx.o"
+../Core/Src/xxxx.c:97:17: warning: "/*" within comment [-Wcomment]
+   97 |                 /*******reset device ******
+      |                  
+../Core/Src/xxxx.c:100:17: warning: "/*" within comment [-Wcomment]
+  100 |                 /********** wake up *******
+      |                  
+../Core/Src/xxxx.c:104:17: warning: "/*" within comment [-Wcomment]
+  104 |                 /**********sample rate cfg ******
+      |                  
+../Core/Src/xxxx.c:111:17: warning: "/*" within comment [-Wcomment]
+  111 |                 /*******range config *******
+      |                  
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11040	     12	   1668	  12720	   31b0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+10:04:57 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11040	     12	   1668	  12720	   31b0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+10:06:12 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/xxxx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/xxxx.d" -MT"Core/Src/xxxx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/xxxx.o"
+../Core/Src/xxxx.c:97:17: warning: "/*" within comment [-Wcomment]
+   97 |                 /*******reset device ******
+      |                  
+../Core/Src/xxxx.c:100:17: warning: "/*" within comment [-Wcomment]
+  100 |                 /********** wake up *******
+      |                  
+../Core/Src/xxxx.c:104:17: warning: "/*" within comment [-Wcomment]
+  104 |                 /**********sample rate cfg ******
+      |                  
+../Core/Src/xxxx.c:111:17: warning: "/*" within comment [-Wcomment]
+  111 |                 /*******range config *******
+      |                  
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11040	     12	   1668	  12720	   31b0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+10:06:26 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11040	     12	   1668	  12720	   31b0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+10:07:19 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11040	     12	   1668	  12720	   31b0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+10:52:49 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11040	     12	   1668	  12720	   31b0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+10:57:49 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11040	     12	   1668	  12720	   31b0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+11:00:06 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:123:3: error: 'staus' undeclared (first use in this function); did you mean 'status'?
+  123 |   staus = HAL_I2C_Init(&hi2c1);
+      |   ^~~~~
+      |   status
+../Core/Src/main.c:123:3: note: each undeclared identifier is reported only once for each function it appears in
+make: *** [Core/Src/subdir.mk:37: Core/Src/main.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+11:00:18 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11808	     12	   1668	  13488	   34b0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+11:03:00 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/xxxx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/xxxx.d" -MT"Core/Src/xxxx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/xxxx.o"
+../Core/Src/xxxx.c:96:17: warning: "/*" within comment [-Wcomment]
+   96 |                 /*******reset device ******
+      |                  
+../Core/Src/xxxx.c:100:17: warning: "/*" within comment [-Wcomment]
+  100 |                 /********** wake up *******
+      |                  
+../Core/Src/xxxx.c:104:17: warning: "/*" within comment [-Wcomment]
+  104 |                 /**********sample rate cfg ******
+      |                  
+../Core/Src/xxxx.c:111:17: warning: "/*" within comment [-Wcomment]
+  111 |                 /*******range config *******
+      |                  
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:125:3: error: 'tempValue' undeclared (first use in this function)
+  125 |   tempValue = 0x80;
+      |   ^~~~~~~~~
+../Core/Src/main.c:125:3: note: each undeclared identifier is reported only once for each function it appears in
+../Core/Src/main.c:126:30: error: 'I2C_Handle' undeclared (first use in this function)
+  126 |   status = HAL_I2C_Mem_Write(I2C_Handle, MPU6050_ADDR, PWR_MGMT_1, 1, &tempValue, 1, 6000);
+      |                              ^~~~~~~~~~
+make: *** [Core/Src/subdir.mk:37: Core/Src/main.o] Error 1
+make: *** Waiting for unfinished jobs....
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+11:04:02 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11848	     12	   1668	  13528	   34d8	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+11:04:06 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11848	     12	   1668	  13528	   34d8	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+11:04:22 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11848	     12	   1668	  13528	   34d8	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+11:07:51 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/stm32f4xx_hal_msp.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/stm32f4xx_hal_msp.d" -MT"Core/Src/stm32f4xx_hal_msp.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/stm32f4xx_hal_msp.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:119:3: error: 'status' undeclared (first use in this function); did you mean 'ITStatus'?
+  119 |   status = HAL_I2C_Init(&hi2c1);
+      |   ^~~~~~
+      |   ITStatus
+../Core/Src/main.c:119:3: note: each undeclared identifier is reported only once for each function it appears in
+make: *** [Core/Src/subdir.mk:37: Core/Src/main.o] Error 1
+make: *** Waiting for unfinished jobs....
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+11:08:32 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11848	     12	   1660	  13520	   34d0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+11:08:35 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11848	     12	   1660	  13520	   34d0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+10:07:38 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/xxxx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/xxxx.d" -MT"Core/Src/xxxx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/xxxx.o"
+../Core/Src/xxxx.c:87:17: warning: "/*" within comment [-Wcomment]
+   87 |                 /*******reset device ******
+      |                  
+../Core/Src/xxxx.c:91:17: warning: "/*" within comment [-Wcomment]
+   91 |                 /********** wake up *******
+      |                  
+../Core/Src/xxxx.c:95:17: warning: "/*" within comment [-Wcomment]
+   95 |                 /**********sample rate cfg ******
+      |                  
+../Core/Src/xxxx.c:102:17: warning: "/*" within comment [-Wcomment]
+  102 |                 /*******range config *******
+      |                  
+../Core/Src/main.c: In function 'MPU6050_Init':
+../Core/Src/main.c:69:9: error: 'sts' undeclared (first use in this function)
+   69 |         sts = HAL_I2C_Mem_Read(I2C_Handle, MPU6050_ADDR, 0x75, 1, &check, 1, 1000);
+      |         ^~~
+../Core/Src/main.c:69:9: note: each undeclared identifier is reported only once for each function it appears in
+make: *** [Core/Src/subdir.mk:37: Core/Src/main.o] Error 1
+make: *** Waiting for unfinished jobs....
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+10:08:24 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11848	     12	   1660	  13520	   34d0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+10:15:17 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11040	     12	   1660	  12712	   31a8	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+10:15:28 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-size  mpuVeri.elf 
+   text	   data	    bss	    dec	    hex	filename
+  11040	     12	   1660	  12712	   31a8	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+10:23:06 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/xxxx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/xxxx.d" -MT"Core/Src/xxxx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/xxxx.o"
+../Core/Src/xxxx.c:87:17: warning: "/*" within comment [-Wcomment]
+   87 |                 /*******reset device ******
+      |                  
+../Core/Src/xxxx.c:91:17: warning: "/*" within comment [-Wcomment]
+   91 |                 /********** wake up *******
+      |                  
+../Core/Src/xxxx.c:95:17: warning: "/*" within comment [-Wcomment]
+   95 |                 /**********sample rate cfg ******
+      |                  
+../Core/Src/xxxx.c:102:17: warning: "/*" within comment [-Wcomment]
+  102 |                 /*******range config *******
+      |                  
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11040	     12	   1660	  12712	   31a8	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 
+10:24:51 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'MPU6050_Init':
+../Core/Src/main.c:69:35: error: 'I2C_' undeclared (first use in this function); did you mean 'I2C1'?
+   69 |         status = HAL_I2C_Mem_Read(I2C_&Handle, MPU6050_ADDR, 0x75, 1, &check, 1, 1000);
+      |                                   ^~~~
+      |                                   I2C1
+../Core/Src/main.c:69:35: note: each undeclared identifier is reported only once for each function it appears in
+../Core/Src/main.c:69:40: error: 'Handle' undeclared (first use in this function); did you mean 'I2C_Handle'?
+   69 |         status = HAL_I2C_Mem_Read(I2C_&Handle, MPU6050_ADDR, 0x75, 1, &check, 1, 1000);
+      |                                        ^~~~~~
+      |                                        I2C_Handle
+make: *** [Core/Src/subdir.mk:37: Core/Src/main.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+10:24:57 **** Incremental Build of configuration Debug for project mpuVeri ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "mpuVeri.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\MPUveriOkuma\mpuVeri\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mpuVeri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: mpuVeri.elf
+ 
+arm-none-eabi-size  mpuVeri.elf 
+arm-none-eabi-objdump -h -S mpuVeri.elf  > "mpuVeri.list"
+   text	   data	    bss	    dec	    hex	filename
+  11048	     12	   1660	  12720	   31b0	mpuVeri.elf
+Finished building: default.size.stdout
+ 
+Finished building: mpuVeri.list
+ 

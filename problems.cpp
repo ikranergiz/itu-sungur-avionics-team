@@ -2,6 +2,7 @@
 #include<vector>
 #include<string>
 #include <algorithm>
+#include <math.h>
 
 using namespace std;
 //problem 1. Two Sum
@@ -161,7 +162,30 @@ string convert(string s, int numRows) {
     return s;
 }
 
+int reverse(int x) {
+    int busra = 0;
+    bool isPos = true;
+    if(x < 0){
+        isPos = false;
+        x *= -1;
+    }
+    if(x > 2147483648){
+        return NULL;
+    }
+    for(int i = pow(10,to_string(x).length() - 1); x != 0; i /= 10){
+        cout<<i<<endl;
+        busra += i*(x % 10);
+        x /= 10;
+    }
+
+    if(!isPos){
+        busra *= -1;
+    }
+    return busra; 
+}
+
 int main(){
+    cout<<reverse(1534236469);
     
     return 0;
 }
