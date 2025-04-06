@@ -1,0 +1,25 @@
+from machine import Pin
+from utime import sleep
+
+motor_pin1 = Pin(1 , Pin.OUT)
+motor_pin2 = Pin(2 , Pin.OUT)
+çalışma_sayısı = 0
+
+while True:
+    if (çalışma_sayısı < 5):
+        motor_pin1.value(1)
+        motor_pin2.value(0)
+        print("motor sağa dönüyor")
+        sleep(2)
+        motor_pin1.value(0)
+        motor_pin2.value(1)
+        print("motor sola dönüyor")
+        sleep(2)
+        motor_pin1.value(0)
+        motor_pin2.value(0)
+        print("motor durmaktadır")
+        sleep(2)
+        çalışma_sayısı += 1
+    else :
+        print("program 5 defa çalıştırıldı.")
+        break
