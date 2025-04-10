@@ -64,7 +64,7 @@ class ESCControl:
         print("ESC kalibrasyonu tamamlandı.")
 
 
-# ESC'leri kontrol etmek için dört farklı pin kullanacağınızı varsayalım
+# ESC'leri kontrol etmek için dört farklı pin kullanacağınız
 esc_pins = [1, 2, 3, 4]  # ESC'lerin bağlandığı GPIO pinleri
 
 # ESC nesneleri oluşturuluyor
