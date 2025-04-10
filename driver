@@ -1,0 +1,85 @@
+import pigpio
+import time
+
+class ESCControl:
+    def __init__(self, esc_pin, pi=None):
+        #esc_pin: ESC'nin bağladıgı Raspberry Pi GPIO pin numarası
+        #pi: pigpio nesnesi, eğer None ise yeni bir tane oluşturulacak
+        if pi is None:
+            self.pi = pigpio.pi() #Yeni bir pigpio nesnesi oluşturularak gpio pinlerini kontrol etmek için kullanılır
+            if not self.pi.connected:
+                raise RuntimeError("bağlantı hatası: pigpio daemon çalışmıyor veya bağlantı kurulamadı.")
+        else:
+            self.pi = pi
+
+        self.esc_pin = esc_pin
+        self.min_pulse_width = 1000 #escye gönderilicek minimum çalışma sinyali mikrosaniye cinsinden
+        self.max_pulse_width = 2000  # escye gönderilicek maksimum çalışma sinyali mikrosaniye cinsinden
+        self.stop_pulse_width = 1500  # durma sinyali mikrosaniye cinsinden
+        self.startup_delay = 2  # escnin başlatılması için bekleme süresi (saniye cinsinden)
+        """
+        Bu değerler ESC’ye gönderilecek PWM darbe sürelerini belirler:
+        1000 µs: minimum (geri ya da sıfır gaz) mikrosaniye cinsinde
+        1500 µs: motor durur
+        2000 µs: maksimum gaz"""
+
+    def start(self):
+        
+        print("ESC başlatılıyor...")
+        self.pi.set_servo_pulsewidth(self.esc_pin, self.stop_pulse_width)
+        time.sleep(self.startup_delay)  # esc nin başlatılması için bekleme süresi
+    
+    def set_speed(self, speed):
+        if speed < -1.0 or speed > 1.0:
+            # escnin hızını belirlemek için -1.0 ile 1.0 arasında bir değer bekleniyor
+            # speed: -1.0 tam geri, 0.0 durdurma, 1.0 tam ileri
+            raise ValueError("hız -1.0 ve 1.0 arasında olmalıdır.")
+
+        if speed == 0.0:
+            pulse_width = self.stop_pulse_width
+        elif speed < 0.0:
+            pulse_width = int(self.stop_pulse_width + (self.min_pulse_width - self.stop_pulse_width) * abs(speed))
+            # ESCnin geri gitmesi için durma sinyalinden minimum çalışma sinyaline kadar bir değer hesaplanır
+            # bu değer negatif hızla oranlıdır abs pozitif değer döndürmek için 
+        else:
+            pulse_width = int(self.stop_pulse_width + (self.max_pulse_width - self.stop_pulse_width) * speed)
+
+        print(f"ESC hızı ayarlanıyor: {speed:.2f} ({pulse_width} mikro saniye)")
+        self.pi.set_servo_pulsewidth(self.esc_pin, pulse_width)
+
+    def stop(self):
+        print("ESC duruyor...")
+        self.pi.set_servo_pulse(self.esc_pin, 0) # ESC'yi durdurmak için sinyali sıfır yapıyoruz
+        #0 µs sinyali, ESC sinyal almayı durdurur anlamına gelir. Bu genellikle güvenli kapatma için kullanılır.
+    
+    #ESC ilk defa çalıştırıldığında kalibrasyon yapılması gerekebilir
+    def calibrate(self):
+        print("ESC kalibrasyonu başlatılıyor...")
+        self.pi.set_servo_pulsewidth(self.esc_pin, self.max_pulse_width)
+        time.sleep(2)
+        self.pi.set_servo_pulsewidth(self.esc_pin, self.min_pulse_width)   
+        time.sleep(2)
+        self.pi.set_servo_pulsewidth(self.esc_pin, self.stop_pulse_width)
+        time.sleep(2)
+        print("ESC kalibrasyonu tamamlandı.")
+
+
+# ESC'leri kontrol etmek için dört farklı pin kullanacağınızı varsayalım
+esc_pins = [1, 2, 3, 4]  # ESC'lerin bağlandığı GPIO pinleri
+
+# ESC nesneleri oluşturuluyor
+escs = [ESCControl(pin) for pin in esc_pins]
+
+# ESC'leri kalibre etme
+for esc in escs:
+    esc.calibrate()
+
+# Motorları başlatma
+for esc in escs:
+    esc.start()
+
+# Hız ayarlama
+esc_pins[0].set_speed(-0.9)  # Birinci ESC'yi %90 geri hızda çalıştır
+esc_pins[1].set_speed(0.9)  # İkinci ESC'yi %90 hızda çalıştır
+esc_pins[2].set_speed(-0.9)  # Üçüncü ESC'yi %90 geri hızda çalıştır
+esc_pins[3].set_speed(0.9)  # Dördüncü ESC'yi %90 hızda çalıştır
