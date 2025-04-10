@@ -64,7 +64,7 @@ class ESCControl:
         print("ESC kalibrasyonu tamamlandı.")
 
 
-# ESC'leri kontrol etmek için dört farklı pin kullanacağınız
+# ESC'leri kontrol etmek için dört farklı pin kullanacağınızı varsayalım
 esc_pins = [1, 2, 3, 4]  # ESC'lerin bağlandığı GPIO pinleri
 
 # ESC nesneleri oluşturuluyor
@@ -78,8 +78,71 @@ for esc in escs:
 for esc in escs:
     esc.start()
 
+"""geri hızı saat yönünün tersine kabul edicem"""
 # Hız ayarlama
-esc_pins[0].set_speed(-0.9)  # Birinci ESC'yi %90 geri hızda çalıştır
-esc_pins[1].set_speed(0.9)  # İkinci ESC'yi %90 hızda çalıştır
-esc_pins[2].set_speed(-0.9)  # Üçüncü ESC'yi %90 geri hızda çalıştır
-esc_pins[3].set_speed(0.9)  # Dördüncü ESC'yi %90 hızda çalıştır
+esc_pins[0].set_speed(0.9)  # Birinci ESC'yi %90  hızda çalıştır 
+esc_pins[1].set_speed(-0.9)  # İkinci ESC'yi %90 geri hızda çalıştır
+esc_pins[2].set_speed(0.9)  # Üçüncü ESC'yi %90  hızda çalıştır
+esc_pins[3].set_speed(-0.9)  # Dördüncü ESC'yi %90 geri hızda çalıştır
+
+
+
+# Sistemi arkaya doğru döndürme
+def arka_dön():
+    for i in range(1,1000):
+        escs[1].set_speed(0.001*i)  # 1.esc hızı artıyordu
+        escs[2].set_speed(-0.001*i)  # 2.esc hızı artıyordu
+        escs[3].set_speed(0.001*(999-i)) # 3.esc hızı azalıyordu
+        escs[0].set_speed(-0.001*(999-i)) # 4.esc hızı azalıyordu
+        time.sleep(0.0001)  # Her adım arasında bekleme süresi
+
+# Sistemi öne doğru döndürme
+def ön_dön():
+    for i in range(1,1000):
+        escs[1].set_speed(0.001*(999-i))  # 1.esc hızı azalıyordu
+        escs[2].set_speed(-0.001*(999-i))  # 2.esc hızı azalıyordu
+        escs[3].set_speed(0.001*i) # 3.esc hızı artıyordu
+        escs[0].set_speed(-0.001*i) # 4.esc hızı artıyordu
+        time.sleep(0.0001)  # Her adım arasında bekleme süresi
+
+# Sistemi sağa döndürme
+def sağ_dön():
+    for i in range(1,1000):
+        escs[1].set_speed(0.001*(999-i))  # 1.esc hızı azalıyordu
+        escs[2].set_speed(-0.001*i)  # 2.esc hızı artıyordu
+        escs[3].set_speed(0.001*i)  # 3.esc hızı artıyordu
+        escs[0].set_speed(-0.001*(999-i))  # 4.esc hızı azalıyordu
+        time.sleep(0.0001)        # Her adım arasında bekleme süresi
+
+# Sistemi sola döndürme
+def sol_dön():
+    for i in range(1,1000):
+        escs[1].set_speed(0.001*i)  # 1.esc hızı artıyordu
+        escs[2].set_speed(-0.001*(999-i))  # 2.esc hızı azalıyordu
+        escs[3].set_speed(0.001*(999-i))  # 3.esc hızı azalıyordu
+        escs[0].set_speed(-0.001*i)  # 4.esc hızı artıyordu
+        time.sleep(0.0001)  # Her adım arasında bekleme süresi 
+
+# saat yönünde döndürme
+def saat_yönünde_dön():
+    for i in range(1,1000):
+        escs[1].set_speed(0.001*i)  # 1.esc hızı artıyordu
+        escs[2].set_speed(-0.001*(999-i))  # 2.esc hızı azalıyordu
+        escs[3].set_speed(0.001*i) # 3.esc hızı artıyordu
+        escs[0].set_speed(-0.001*(999-i)) # 4.esc hızı azalıyordu
+        time.sleep(0.0001)  # Her adım arasında bekleme süresi
+
+# saat yönünün tersine döndürme
+def saat_yönünün_tersine_dön():
+    for i in range(1,1000):
+        escs[1].set_speed(0.001*(999-i))  # 1.esc hızı azalıyordu
+        escs[2].set_speed(-0.001*i)  # 2.esc hızı artıyordu
+        escs[3].set_speed(0.001*(999-i))  # 3.esc hızı azalıyordu
+        escs[0].set_speed(-0.001*i)  # 4.esc hızı artıyordu
+        time.sleep(0.0001)  # Her adım arasında bekleme süresi
+
+# Sistemi durdurma
+def dur():
+    for esc in escs:
+        esc.stop()  # ESC'yi durdur
+    print("Sistem durduruldu.")
