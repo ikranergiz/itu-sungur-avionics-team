@@ -1,7 +1,8 @@
-../Core/Src/main.c:65:6:MPU6050_Init	2
-../Core/Src/main.c:76:6:MPU6050_Read_Accel	1
-../Core/Src/main.c:91:5:main	1
-../Core/Src/main.c:147:6:SystemClock_Config	3
-../Core/Src/main.c:194:13:MX_I2C1_Init	2
-../Core/Src/main.c:228:13:MX_GPIO_Init	1
-../Core/Src/main.c:260:6:Error_Handler	1
+../Core/Src/main.c:81:5:main	1
+../Core/Src/main.c:179:6:SystemClock_Config	3
+../Core/Src/main.c:226:13:MX_I2C1_Init	2
+../Core/Src/main.c:260:13:MX_TIM2_Init	4
+../Core/Src/main.c:305:13:MX_GPIO_Init	1
+../Core/Src/main.c:332:6:I2C_ClearBusyFlagErratum	1
+../Core/Src/main.c:386:6:I2C_ClearBus	2
+../Core/Src/main.c:438:6:Error_Handler	1
