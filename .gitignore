@@ -1,20 +1,24 @@
-# STM32CubeIDE specific files
+# STM32CubeIDE and Eclipse files
+/.settings/
 /.cproject
 /.project
-/.settings/
-/bin/
+
+# Build and Debug folders
 /Debug/
 /Release/
-/.DS_Store
-*.log
-*.swp
-*.swo
+/bin/
 
-# Eclipse specific files
-*.launch
-*.prefs
-
-# STM32CubeMX generated files
+# STM32CubeMX files
 *.ioc
-*.ioc.bak
 *.mxproj
+*.mxproject
+
+
+# System files
+.DS_Store
+
+# Remove unnecessary files
+Middlewares/
+USB_HOST/
+*.ld
+*.launch
