@@ -1,0 +1,20 @@
+# STM32CubeIDE specific files
+/.cproject
+/.project
+/.settings/
+/bin/
+/Debug/
+/Release/
+/.DS_Store
+*.log
+*.swp
+*.swo
+
+# Eclipse specific files
+*.launch
+*.prefs
+
+# STM32CubeMX generated files
+*.ioc
+*.ioc.bak
+*.mxproj
