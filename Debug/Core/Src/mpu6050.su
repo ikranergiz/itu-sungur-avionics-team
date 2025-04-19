@@ -1,5 +1,0 @@
-../Core/Src/mpu6050.c:17:13:Check_Status	16	static
-../Core/Src/mpu6050.c:24:9:ReadDeviceId	32	static
-../Core/Src/mpu6050.c:34:6:MPU6050_Init	32	static
-../Core/Src/mpu6050.c:76:12:ReadAccelData	88	static
-../Core/Src/mpu6050.c:94:11:ReadGyroData	80	static
