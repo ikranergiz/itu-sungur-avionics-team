@@ -19,12 +19,17 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "usb_host.h"
+#include <math.h>
 #include <stdio.h>
 #include "mpu6050.h"
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846
 #endif
+
+#define RAD_TO_DEG 		57.2957795131f
+#define G_MPS2 			 9.81000000000f //Meters Per Second^2
+#define delta_t 		0.01f // should be checked again
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -122,23 +127,56 @@ int main(void) {
 		Accel_Data accel_data = ReadAccelData();
 		Gyro_Data gyro_data = ReadGyroData();
 
-		float Ax = accel_data.Ax;
-		float Ay = accel_data.Ay;
-		float Az = accel_data.Az;
+		/*
+		 *
+		 * Roll, pitch and yaw estimate using accelerometer
+		 *
+		 */
+		//Meters per second square (m/s^2)
+		float Ax_mps2 = accel_data.Ax;
+		float Ay_mps2 = accel_data.Ay;
+		float Az_mps2 = accel_data.Az;
 
-		float Gx = gyro_data.Gx;
-		float Gy = gyro_data.Gy;
-		float Gz = gyro_data.Gz;
+		//Radians per second (rad/s)
+		float Gx_rps = gyro_data.Gx;
+		float Gy_rps = gyro_data.Gy;
+		float Gz_rps = gyro_data.Gz;
 
-		printf("X: %.2f g, Y: %.2f g, Z: %.2f g\n", Ax, Ay, Az);
-		printf("X: %.2f g, Y: %.2f g, Z: %.2f g\n", Gx, Gy, Gz);
+		float phiHat_acc_rad = atanf(Ay_mps2 / Az_mps2);
+		float thetaHat_acc_rad = asinf(Ax_mps2 / G_MPS2);
 
-		/*double roll = atan2(-1 * Ay, sqrt((Ax, Ax) + (Az, Az)));
+		float phiHat_acc_deg = phiHat_acc_rad * RAD_TO_DEG;
+		float thetaHat_acc_deg = thetaHat_acc_rad * RAD_TO_DEG;
 
-		double roll_deg = roll / (180.0 / M_PI);
+		/*
+		 *
+		 * Roll, pitch and yaw estimate using gyroscope
+		 *
+		 */
+		float phiHat_rad = 0.0f;
+		float thetaHat_rad = 0.0f;
 
-		printf("roll (radyan): %f\n", roll);
-		printf("roll (degree): %f\n", roll_deg);*/
+		float phiDot_gyro_rad = Gx_rps
+				+ (Gy_rps * (sin(phiHat_rad) * tan(thetaHat_rad)))
+				+ (Gz_rps * cos(phiHat_rad) * tan(thetaHat_rad));
+
+		float thetaDot_gyro_rad = 0 + (Gy_rps * (cos(thetaHat_rad)))
+				+ (Gz_rps * -1 * sin(thetaHat_rad));
+
+		phiHat_rad = phiHat_rad + phiDot_gyro_rad * delta_t;
+		thetaHat_rad = thetaHat_rad + thetaDot_gyro_rad * delta_t;
+
+		float phiHat_gyro_deg = phiHat_rad * RAD_TO_DEG;
+		float thetaHat_gyro_deg = thetaHat_rad * RAD_TO_DEG;
+
+		printf("phiHat_acc_deg: %f\tthetaHat_acc_deg: %f\n", phiHat_acc_deg,
+				thetaHat_acc_deg);
+		printf("phiHat_gyro_deg: %f\tthetaHat_gyro_deg: %f\n", phiHat_gyro_deg,
+				thetaHat_gyro_deg);
+
+		//printf("x: %.2f g, Y: %.2f g, Z: %.2f g\n", Ax, Ay, Az);
+		//printf("X: %.2f g, Y: %.2f g, Z: %.2f g\n", Gx, Gy, Gz);
+
 	}
 	/* USER CODE END 3 */
 }
