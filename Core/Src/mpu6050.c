@@ -54,8 +54,8 @@ void MPU6050_Init(void) {
 	printf("HAL_I2C_Mem_Read CONFIG %u\n", buffer);
 
 	// Set DATA RATE of 8KHz by writing SMPLRT_DIV register
-	buffer = 0x07; // activate DLPF
-	buffer = 0x0; // deactivate DLPF
+	buffer = 0x01; // activate DLPF
+	//buffer = 0x0; // deactivate DLPF
 	status = HAL_I2C_Mem_Write(&hi2c1, MPU6050_DEV_ADDR, SMPRT_DIV, 1, &buffer,
 			1, 1000);
 	Check_Status(status, "SMPRT_DIV");
@@ -108,4 +108,6 @@ Gyro_Data ReadGyroData(void) {
 
 	return data;
 }
+
+
 
