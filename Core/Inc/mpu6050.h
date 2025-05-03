@@ -8,6 +8,16 @@
 
 #ifndef INC_MPU6050_H_
 #define INC_MPU6050_H_
+
+extern float Gx_offset;
+extern float Gy_offset;
+extern float Gz_offset;
+
+extern float Ax_offset;
+extern float Ay_offset;
+extern float Az_offset;
+
+
 typedef struct {
 	float Ax;
 	float Ay;
@@ -23,6 +33,9 @@ typedef struct {
 void MPU6050_Init(void);
 Accel_Data ReadAccelData(void);
 Gyro_Data ReadGyroData(void);
+void MPU6050_SelfTest(void);
+void Calibrate_Gyro(void);
+void Calibrate_Accel(void);
 
 #define MPU6050_DEV_ADDR 		(0x68 << 1)
 #define GYRO_CONFIG_ADRR 		(0x1B) //27
@@ -36,9 +49,14 @@ Gyro_Data ReadGyroData(void);
 #define ACCEL_CONFIG 			(0x1C)
 #define ACCEL_XOUT_H 			(0x3B)
 #define GYRO_XOUT_H 			(0x43)
-#define LSB_ACCEL 				16384
-#define LSB_GYRO 				131
+#define LSB_ACCEL 				2048.0f
+#define LSB_GYRO 				16.4f
 
 #define MPU6050_WHO_AM_I_EXPECTED  0x68
+#define G_MPS2 			 9.81000000000f
+#define RAD_TO_DEG 		57.2957795131f
+#define DELTA_T 		0.01f
+#define M_PI 3.14159265358979323846
+
 
 #endif /* INC_MPU6050_H_ */
