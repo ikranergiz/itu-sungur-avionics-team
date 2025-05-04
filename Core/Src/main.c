@@ -46,9 +46,9 @@
 
 #define RAD_TO_DEG 				57.2957795131f
 #define G_MPS2 					9.81000000000f //Meters Per Second^2
-#define DELTA_T 				0.001f
-#define ALPHA 					0.988f // should be checked again
-
+#define DELTA_T 				0.0001f
+#define ALPHA 					0.05f // should be checked again
+#define SAMPLE_TIME_MS_USB		1
 /* USER CODE END PM */
 
 /* Private variables ---------------------------------------------------------*/
@@ -68,10 +68,9 @@ float Gx = 0.0f, Gy = 0.0f, Gz = 0.0f;
 float phiHat_acc_rad = 0.0f, thetaHat_acc_rad = 0.0f;
 float phiHat_acc_deg = 0.0f, thetaHat_acc_deg = 0.0f;
 
-float phiHat_gyro_rad = 0.0f, thetaHat_gyro_rad = 0.0f;
-float phiDot_gyro_rad = 0.0f, thetaDot_gyro_rad = 0.0f;
-
 float phiHat_rad = 0.0f, thetaHat_rad = 0.0f;
+float phiDot_rad = 0.0f, thetaDot_rad = 0.0f;
+
 float phiHat_deg = 0.0f, thetaHat_deg = 0.0f;
 
 /* USER CODE END PV */
@@ -131,6 +130,7 @@ int main(void) {
 	Calibrate_Accel();
 
 	//MPU6050_SelfTest();
+	uint32_t timerUSB = 0;
 
 	/* USER CODE END 2 */
 
@@ -142,67 +142,70 @@ int main(void) {
 		MX_USB_HOST_Process();
 
 		/* USER CODE BEGIN 3 */
+		if (HAL_GetTick() - timerUSB >= (SAMPLE_TIME_MS_USB)) {
+			Accel_Data AccelData = ReadAccelData();
+			Gyro_Data GyroData = ReadGyroData();
 
-		Accel_Data AccelData = ReadAccelData();
-		Gyro_Data GyroData = ReadGyroData();
+			GetIMUData(&AccelData, &GyroData);
 
-		GetIMUData(&AccelData, &GyroData);
+			/*printf("Accelerometer\n");
+			 printf("X: %.3f, Y: %.3f, Z: %.3f\n", AccelData.Ax, AccelData.Ay, AccelData.Az);
+			 printf("Gyroscope\n");
+			 printf("X: %.3f, Y: %.3f, Z: %.3f\n", GyroData.Gx, GyroData.Gy, GyroData.Gz);*/
 
-		/*printf("Accelerometer\n");
-		 printf("X: %.3f, Y: %.3f, Z: %.3f\n", AccelData.Ax, AccelData.Ay, AccelData.Az);
-		 printf("Gyroscope\n");
-		 printf("X: %.3f, Y: %.3f, Z: %.3f\n", GyroData.Gx, GyroData.Gy, GyroData.Gz);*/
+			/*
+			 *
+			 * Roll, pitch and yaw estimate using accelerometer
+			 *
+			 */
 
-		/*
-		 *
-		 * Roll, pitch and yaw estimate using accelerometer
-		 *
-		 */
+			phiHat_acc_rad = atan2f(AccelData.Ay, AccelData.Az); // ROLL (ϕ)
+			thetaHat_acc_rad = atan2f(-AccelData.Ax,
+					sqrtf(
+							AccelData.Ay * AccelData.Ay
+									+ AccelData.Az * AccelData.Az)); // PITCH (θ)
 
-		phiHat_acc_rad = atan2f(AccelData.Ay, AccelData.Az); // ROLL (ϕ)
-		thetaHat_acc_rad = atan2f(-AccelData.Ax,
-				sqrtf(
-						AccelData.Ay * AccelData.Ay
-								+ AccelData.Az * AccelData.Az)); // PITCH (θ)
+			/*phiHat_acc_deg = phiHat_acc_rad * RAD_TO_DEG;
+			 thetaHat_acc_deg = thetaHat_acc_rad * RAD_TO_DEG;
 
-		phiHat_acc_deg = phiHat_acc_rad * RAD_TO_DEG;
-		thetaHat_acc_deg = thetaHat_acc_rad * RAD_TO_DEG;
+			 printf("roll: %.2f, pitch: %.2f\n", phiHat_acc_deg, thetaHat_acc_deg);*/
 
-		printf("roll: %.2f, pitch: %.2f\n", phiHat_acc_deg, thetaHat_acc_deg);
+			/*
+			 *
+			 * Roll, pitch and yaw estimate using gyroscope
+			 *
+			 */
 
-		/*
-		 *
-		 * Roll, pitch and yaw estimate using gyroscope
-		 *
-		 */
+			phiDot_rad = GyroData.Gx
+					+ GyroData.Gy * sinf(phiHat_rad)
+							* tanf(thetaHat_rad)
+					+ GyroData.Gz * cosf(phiHat_rad)
+							* tanf(thetaHat_rad);
 
-		phiDot_gyro_rad = GyroData.Gx
-				+ GyroData.Gy * sinf(phiHat_gyro_rad) * tanf(thetaHat_gyro_rad)
-				+ GyroData.Gz * cosf(phiHat_gyro_rad) * tanf(thetaHat_gyro_rad);
+			thetaDot_rad = GyroData.Gy * cosf(phiHat_rad)
+					- GyroData.Gz * sinf(phiHat_rad);
 
-		thetaDot_gyro_rad = GyroData.Gy * cosf(phiHat_gyro_rad)
-				- GyroData.Gz * sinf(phiHat_gyro_rad);
+			phiHat_rad = ALPHA * phiHat_acc_rad +
+					(1.0f - ALPHA) * (phiHat_rad + phiDot_rad * (SAMPLE_TIME_MS_USB / 1000.0f));
 
-		phiHat_gyro_rad += phiDot_gyro_rad * DELTA_T;
-		thetaHat_gyro_rad += thetaDot_gyro_rad * DELTA_T;
+			thetaHat_rad = ALPHA * thetaHat_acc_rad +
+					(1.0f - ALPHA) * (thetaHat_rad + thetaDot_rad * (SAMPLE_TIME_MS_USB / 1000.0f));
 
-		/*
-		 *
-		 * Complementary Filter
-		 *
-		 *
-		 * */
+			/*
+			 *
+			 * Complementary Filter
+			 *
+			 * */
 
-		phiHat_rad = (phiHat_gyro_rad * ALPHA)
-				+ (1.0f - ALPHA) * (phiHat_acc_rad);
+			phiHat_deg = phiHat_rad * RAD_TO_DEG;
+			thetaHat_deg = thetaHat_rad * RAD_TO_DEG;
 
-		thetaHat_rad = (thetaHat_gyro_rad * ALPHA)
-				+ (1.0f - ALPHA) * (thetaHat_acc_rad);
+			printf("roll: %.2f, pitch: %.2f\n", phiHat_deg, thetaHat_deg);
 
-		phiHat_deg = phiHat_rad * RAD_TO_DEG;
-		thetaHat_deg = thetaHat_rad * RAD_TO_DEG;
+			timerUSB = HAL_GetTick();
 
-		printf("roll: %.2f, pitch: %.2f\n", phiHat_deg, thetaHat_deg);
+		}
+
 	}
 	/* USER CODE END 3 */
 }
