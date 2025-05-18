@@ -10,14 +10,13 @@
 #include <stdio.h>
 #include <math.h>
 
-
 // extern - defined in another file.
 
 extern I2C_HandleTypeDef hi2c1;
-Accel_Data AccelOffset;
-Gyro_Data GyroOffset;
+AccelData AccelOffset;
+GyroData GyroOffset;
 
-static void Check_Status(HAL_StatusTypeDef status, const char *msg) {
+static void CheckStatus(HAL_StatusTypeDef status, const char *msg) {
 	if (status == HAL_OK) {
 		printf("%s: HAL_OK\n", msg);
 	} else {
@@ -32,21 +31,21 @@ uint8_t ReadDeviceId() {
 
 	status = HAL_I2C_Mem_Read(&hi2c1, MPU6050_DEV_ADDR, WHO_AM_I, 1, &id, 1,
 			1000);
-	Check_Status(status, "ReadDeviceId");
+	CheckStatus(status, "ReadDeviceId");
 	return id;
 }
 
-void MPU6050_Init(void) {
+void MPU6050Init(void) {
 	HAL_StatusTypeDef status;
 	uint8_t buffer = 0;
 	uint8_t id = 0;
 
 	status = HAL_I2C_IsDeviceReady(&hi2c1, MPU6050_DEV_ADDR, 1, 1000);
-	Check_Status(status, "IsDeviceReady");
+	CheckStatus(status, "IsDeviceReady");
 
 	status = HAL_I2C_Mem_Write(&hi2c1, MPU6050_DEV_ADDR, PWR_MNGMT_1, 1,
 			&buffer, 1, 1000);
-	Check_Status(status, "PWR_MNGMT_1");
+	CheckStatus(status, "PWR_MNGMT_1");
 
 	id = ReadDeviceId();
 
@@ -56,40 +55,40 @@ void MPU6050_Init(void) {
 		printf("WHO_AM_I failed \n");
 	}
 
+	buffer = (0x1); 			// activate DLPF 	1 kHz 	band width 184-188 Hz
+	//buffer = 0x0; 			// deactivate DLPF 	8 kHz 	band width 260-266 Hz
+
+	HAL_I2C_Mem_Write(&hi2c1, MPU6050_DEV_ADDR, CONFIG, 1, &buffer, 1, 1000);
+	CheckStatus(status, "CONFIG");
+
 	// Sample Rate = Gyroscope Output Rate / (1 + SMPLRT_DIV)
 	/* Gyroscope Output Rate = 8kHz when the DLPF is disabled (DLPF_CFG = 0) */
 	buffer = 0x0;
 	status = HAL_I2C_Mem_Write(&hi2c1, MPU6050_DEV_ADDR, SMPRT_DIV, 1, &buffer,
 			1, 1000);
-	Check_Status(status, "SMPRT_DIV");
+	//CheckStatus(status, "SMPRT_DIV");
 	/* (DLPF_CFG = 0) Gyroscope Output Rate = 8kHz accel 260 Hz, gyro 266 Hz
 	 * (DLPF_CFG = 1) Gyroscope Output Rate = 1kHz accel 184 Hz, gyro 188 Hz */
-
-	//buffer = (0x1 << 1); 	// activate DLPF 	1 kHz 	band width 184-188 Hz
-	buffer = 0x0; 			// deactivate DLPF 	8 kHz 	band width 260-266 Hz
-
-	HAL_I2C_Mem_Write(&hi2c1, MPU6050_DEV_ADDR, CONFIG, 1, &buffer, 1, 1000);
-	Check_Status(status, "CONFIG");
 
 	// Set the sensitivity ±16g and ± 2000 °/s
 	buffer = (0x1 << 3) | (0x1 << 4);
 
 	status = HAL_I2C_Mem_Write(&hi2c1, MPU6050_DEV_ADDR, ACCEL_CONFIG, 1,
 			&buffer, 1, 1000);
-	Check_Status(status, "ACCEL_CONFIG");
+	CheckStatus(status, "ACCEL_CONFIG");
 
 	status = HAL_I2C_Mem_Write(&hi2c1, MPU6050_DEV_ADDR, GYRO_CONFIG, 1,
 			&buffer, 1, 1000);
-	Check_Status(status, "GYRO_CONFIG");
+	CheckStatus(status, "GYRO_CONFIG");
 
 	printf("MPU6050 Initialized Successfully\n");
 
 }
 
-void Calibrate_Gyro(void) {
+void CalibrateGyro(void) {
 	int samples = 2000;
 
-	Gyro_Data gyro_data;
+	GyroData GyroData;
 
 	GyroOffset.Gx = 0.0f;
 	GyroOffset.Gy = 0.0f;
@@ -97,11 +96,11 @@ void Calibrate_Gyro(void) {
 
 	for (int i = 0; i < samples; i++) {
 
-		gyro_data = ReadGyroData();
+		ReadGyroData(&GyroData);
 
-		GyroOffset.Gx += gyro_data.Gx;
-		GyroOffset.Gy += gyro_data.Gy;
-		GyroOffset.Gz += gyro_data.Gz;
+		GyroOffset.Gx += GyroData.Gx;
+		GyroOffset.Gy += GyroData.Gy;
+		GyroOffset.Gz += GyroData.Gz;
 
 		HAL_Delay(1);
 	}
@@ -114,10 +113,10 @@ void Calibrate_Gyro(void) {
 			GyroOffset.Gy, GyroOffset.Gz);
 }
 
-void Calibrate_Accel(void) {
+void CalibrateAccel(void) {
 	int samples = 2000;
 
-	Accel_Data accel_data;
+	AccelData AccelData;
 
 	AccelOffset.Ax = 0.0f;
 	AccelOffset.Ay = 0.0f;
@@ -125,11 +124,11 @@ void Calibrate_Accel(void) {
 
 	for (int i = 0; i < samples; i++) {
 
-		accel_data = ReadAccelData();
+		ReadAccelData(&AccelData);
 
-		AccelOffset.Ax += accel_data.Ax;
-		AccelOffset.Ay += accel_data.Ay;
-		AccelOffset.Az += (accel_data.Az - 1.0f);
+		AccelOffset.Ax += AccelData.Ax;
+		AccelOffset.Ay += AccelData.Ay;
+		AccelOffset.Az += (AccelData.Az - 1.0f);
 
 		HAL_Delay(1);
 	}
@@ -142,10 +141,10 @@ void Calibrate_Accel(void) {
 			AccelOffset.Ay, AccelOffset.Az);
 }
 
-void MPU6050_SelfTest(void) {
+void MPU6050SelfTest(void) {
 
-	Calibrate_Gyro();
-	Calibrate_Accel();
+	CalibrateGyro();
+	CalibrateAccel();
 
 	uint8_t selfTestData[6];
 	HAL_I2C_Mem_Read(&hi2c1, MPU6050_DEV_ADDR, ACCEL_XOUT_H, 1, selfTestData, 6,
@@ -214,52 +213,82 @@ void MPU6050_SelfTest(void) {
 
 }
 
+void ReadAccelData(AccelData *AccelData) {
 
-Accel_Data ReadAccelData(void) {
-
-	uint8_t AccelData[6];
-	Accel_Data data;
-	HAL_I2C_Mem_Read(&hi2c1, MPU6050_DEV_ADDR, ACCEL_XOUT_H, 1, AccelData, 6,
+	uint8_t buffer[6];
+	HAL_I2C_Mem_Read(&hi2c1, MPU6050_DEV_ADDR, ACCEL_XOUT_H, 1, buffer, 6,
 			1000);
 
-	int16_t Accel_X_RAW = (int16_t) (AccelData[0] << 8 | AccelData[1]);
-	int16_t Accel_Y_RAW = (int16_t) (AccelData[2] << 8 | AccelData[3]);
-	int16_t Accel_Z_RAW = (int16_t) (AccelData[4] << 8 | AccelData[5]);
+	int16_t Accel_X_RAW = (int16_t) (buffer[0] << 8 | buffer[1]);
+	int16_t Accel_Y_RAW = (int16_t) (buffer[2] << 8 | buffer[3]);
+	int16_t Accel_Z_RAW = (int16_t) (buffer[4] << 8 | buffer[5]);
 
-	data.Ax = (float) Accel_X_RAW / LSB_ACCEL;
-	data.Ay = (float) Accel_Y_RAW / LSB_ACCEL;
-	data.Az = (float) Accel_Z_RAW / LSB_ACCEL;
-
-	return data;
+	AccelData->Ax = (float) Accel_X_RAW / LSB_ACCEL;
+	AccelData->Ay = (float) Accel_Y_RAW / LSB_ACCEL;
+	AccelData->Az = (float) Accel_Z_RAW / LSB_ACCEL;
 }
 
+void ReadGyroData(GyroData *GyroData) {
 
-Gyro_Data ReadGyroData(void) {
+	uint8_t buffer[6];
 
-	uint8_t GyroData[6];
-	Gyro_Data data;
-	HAL_I2C_Mem_Read(&hi2c1, MPU6050_DEV_ADDR, GYRO_XOUT_H, 1, GyroData, 6,
-			1000);
+	HAL_I2C_Mem_Read(&hi2c1, MPU6050_DEV_ADDR, GYRO_XOUT_H, 1, buffer, 6, 1000);
 
-	int16_t Gyro_X_RAW = (int16_t) (GyroData[0] << 8 | GyroData[1]);
-	int16_t Gyro_Y_RAW = (int16_t) (GyroData[2] << 8 | GyroData[3]);
-	int16_t Gyro_Z_RAW = (int16_t) (GyroData[4] << 8 | GyroData[5]);
+	int16_t Gyro_X_RAW = (int16_t) (buffer[0] << 8 | buffer[1]);
+	int16_t Gyro_Y_RAW = (int16_t) (buffer[2] << 8 | buffer[3]);
+	int16_t Gyro_Z_RAW = (int16_t) (buffer[4] << 8 | buffer[5]);
 
-	data.Gx = (float) Gyro_X_RAW / LSB_GYRO;
-	data.Gy = (float) Gyro_Y_RAW / LSB_GYRO;
-	data.Gz = (float) Gyro_Z_RAW / LSB_GYRO;
+	GyroData->Gx = (float) Gyro_X_RAW / LSB_GYRO;
+	GyroData->Gy = (float) Gyro_Y_RAW / LSB_GYRO;
+	GyroData->Gz = (float) Gyro_Z_RAW / LSB_GYRO;
 
-	return data;
 }
 
+void GetIMUData(AccelData *AccelData, GyroData *GyroData) {
+	AccelData->Ax -= AccelOffset.Ax;
+	AccelData->Ay -= AccelOffset.Ay;
+	AccelData->Az -= AccelOffset.Az;
 
-void GetIMUData(Accel_Data *AccelData, Gyro_Data *GyroData) {
-    AccelData->Ax -= AccelOffset.Ax;
-    AccelData->Ay -= AccelOffset.Ay;
-    AccelData->Az -= AccelOffset.Az;
+	GyroData->Gx -= GyroOffset.Gx;
+	GyroData->Gy -= GyroOffset.Gy;
+	GyroData->Gz -= GyroOffset.Gz;
+}
 
-    GyroData->Gx -= GyroOffset.Gx;
-    GyroData->Gy -= GyroOffset.Gy;
-    GyroData->Gz -= GyroOffset.Gz;
+void GetAccelAngles(AccelData *AccelData, float *PhiHatAccRad,
+		float *ThetaHatAccRad) {
+	*PhiHatAccRad = atan2f(AccelData->Ay, AccelData->Az); // ROLL (ϕ)
+	*ThetaHatAccRad = atan2f(-AccelData->Ax,
+			sqrtf(
+					AccelData->Ay * AccelData->Ay
+							+ AccelData->Az * AccelData->Az)); // PITCH (θ)
+}
+
+void RadToDeg(float *RadAngle, float *DegAngle) {
+	*DegAngle = *RadAngle * RAD_TO_DEG;
+}
+
+void GetGyroAngles(GyroData *GyroData, float *PhiHatRad, float *ThetaHatRad,
+		float *PhiDotRad, float *ThetaDotRad) {
+	*PhiDotRad = GyroData->Gx
+			+ tanf(*ThetaHatRad)
+					* (GyroData->Gy * sinf(*PhiHatRad)
+							+ GyroData->Gz * cosf(*PhiHatRad));
+
+	*ThetaDotRad = GyroData->Gy * cosf(*PhiHatRad)
+			- GyroData->Gz * sinf(*PhiHatRad);
+}
+
+void ComplementaryFilter(float *PhiHatRad, float *ThetaHatRad,
+		float *PhiHatAccRad, float *ThetaHatAccRad, float *PhiDotRad,
+		float *ThetaDotRad) {
+
+	*PhiHatRad =
+	ALPHA * (*PhiHatAccRad)
+			+ (1.0f - ALPHA) * (*PhiHatRad + *PhiDotRad * (SAMPLE_TIME_MS_USB / 1000.0f));
+
+	*ThetaHatRad = ALPHA * (*ThetaHatAccRad)
+			+ (1.0f - ALPHA)
+					* (*ThetaHatRad + *ThetaDotRad * (SAMPLE_TIME_MS_USB / 1000.0f));
+
 }
 

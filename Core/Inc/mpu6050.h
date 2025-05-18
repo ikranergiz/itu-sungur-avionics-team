@@ -22,20 +22,26 @@ typedef struct {
 	float Ax;
 	float Ay;
 	float Az;
-} Accel_Data;
+} AccelData;
 
 typedef struct {
 	float Gx;
 	float Gy;
 	float Gz;
-} Gyro_Data;
+} GyroData;
 
-void MPU6050_Init(void);
-Accel_Data ReadAccelData(void);
-Gyro_Data ReadGyroData(void);
-void MPU6050_SelfTest(void);
-void Calibrate_Gyro(void);
-void Calibrate_Accel(void);
+void MPU6050Init(void);
+void ReadAccelData(AccelData *AccelData);
+void ReadGyroData(GyroData *GyroData);
+void MPU6050SelfTest(void);
+void CalibrateGyro(void);
+void CalibrateAccel(void);
+void GetAccelAngles(AccelData *AccelData, float *PhiHatAccRad, float *ThetaHatAccRad);
+void RadToDeg(float *RadAngle, float *DegAngle);
+void GetGyroAngles(GyroData *GyroData, float *PhiHatRad, float *ThetaHatRad, float *PhiDotRad, float *ThetaDotRad);
+void GetIMUData(AccelData *AccelData, GyroData *GyroData);
+void ComplementaryFilter(float *PhiHatRad, float *ThetaHatRad, float *PhiHatAccRad, float *ThetaHatAccRad,
+						float *PhiDotRad, float *ThetaDotRad);
 
 #define MPU6050_DEV_ADDR 		(0x68 << 1)
 #define GYRO_CONFIG_ADRR 		(0x1B) //27
@@ -52,11 +58,12 @@ void Calibrate_Accel(void);
 #define LSB_ACCEL 				2048.0f
 #define LSB_GYRO 				16.4f
 
-#define MPU6050_WHO_AM_I_EXPECTED  0x68
-#define G_MPS2 			 9.81000000000f
-#define RAD_TO_DEG 		57.2957795131f
-#define DELTA_T 		0.01f
-#define M_PI 3.14159265358979323846
-
+#define MPU6050_WHO_AM_I_EXPECTED  		0x68
+#define G_MPS2 							 9.81000000000f
+#define RAD_TO_DEG 						57.2957795131f
+#define M_PI 							3.14159265358979323846
+#define ALPHA 							0.05f // should be checked again
+#define DELTA_T							1000
+#define SAMPLE_TIME_MS_USB 				20
 
 #endif /* INC_MPU6050_H_ */
