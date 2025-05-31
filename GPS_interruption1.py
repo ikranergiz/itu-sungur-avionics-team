@@ -1,146 +1,203 @@
 import time
 from pymavlink import mavutil
-import sys
-
-# GPS kesintisi simülasyonu
-def send_fake_gps(master):
-    master.mav.gps_raw_int_send(
-        time_usec=int(time.time() * 1e6),
-        fix_type=0,  # No fix
-        lat=0,
-        lon=0,
-        alt=0,
-        eph=9999,
-        epv=9999,
-        vel=0,
-        cog=0,
-        satellites_visible=0
-    )
-    print("!!! FAKE (KESİLMİŞ) GPS VERİSİ GÖNDERİLDİ !!!")
 
 # MAVLink bağlantısı
 master = mavutil.mavlink_connection("udp:127.0.0.1:14550")
 master.wait_heartbeat()
 print("Connected to vehicle")
 
-# Uçuş modu: GUIDED
+# Uçuş modu GUIDED olarak ayarlanıyor
 mode = 'GUIDED'
 if mode not in master.mode_mapping():
-    print(f'Unknown mode: {mode}')
-    sys.exit(1)
+    print('Unknown mode : {}'.format(mode))
+    print('Try:', list(master.mode_mapping().keys()))
+    exit(1)
+
 mode_id = master.mode_mapping()[mode]
-master.mav.set_mode_send(master.target_system, mavutil.mavlink.MAV_MODE_FLAG_CUSTOM_MODE_ENABLED, mode_id)
+master.mav.set_mode_send(
+    master.target_system,
+    mavutil.mavlink.MAV_MODE_FLAG_CUSTOM_MODE_ENABLED,
+    mode_id)
 
-# ARM
-master.mav.command_long_send(
-    master.target_system, master.target_component,
-    mavutil.mavlink.MAV_CMD_COMPONENT_ARM_DISARM,
-    0, 1, 0, 0, 0, 0, 0, 0)
-print("Waiting for vehicle to arm...")
-master.motors_armed_wait()
-print("Armed")
+# Drone'u arm etme fonksiyonu
+def arm_drone():
+    print("Drone arm ediliyor...")
+    master.mav.command_long_send(
+        master.target_system,
+        master.target_component,
+        mavutil.mavlink.MAV_CMD_COMPONENT_ARM_DISARM,
+        0,
+        1, 0, 0, 0, 0, 0, 0
+    )
+    
+    print("Waiting for the vehicle to arm")
+    master.motors_armed_wait()
+    print("Armed!")
+    return True
 
-# Kalkış (30 metre)
+# GPS kontrol fonksiyonları
+def disable_gps():
+    master.mav.param_set_send(
+        master.target_system,
+        master.target_component,
+        b"SIM_GPS_DISABLE",
+        float(1),
+        mavutil.mavlink.MAV_PARAM_TYPE_INT32
+    )
+    print("\n!!! GPS KAPALI - KONUM BİLGİSİ YOK !!!")
+
+def enable_gps():
+    master.mav.param_set_send(
+        master.target_system,
+        master.target_component,
+        b"SIM_GPS_DISABLE",
+        float(0),
+        mavutil.mavlink.MAV_PARAM_TYPE_INT32
+    )
+    print("\n>>> GPS AÇIK - KONUM BİLGİSİ ALINABİLİR <<<")
+
+# Hedef koordinatlar (-35, 150, 0)
+target_x, target_y, target_z = -35, 150, 0
+
+# 1. Drone'u arm et
+if not arm_drone():
+    print("Arm işlemi başarısız oldu, program sonlandırılıyor")
+    exit(1)
+
+# 2. Kalkış (30 metreye çıkış)
+print("\n--- Kalkış Başladı (30 metreye) ---")
 target_altitude = 30
-master.mav.command_long_send(
-    master.target_system, master.target_component,
-    mavutil.mavlink.MAV_CMD_NAV_TAKEOFF,
-    0, 0, 0, 0, 0, 0, 0, target_altitude)
 
-print("\n--- Takeoff Monitoring ---")
+# Kalkış komutu
+master.mav.command_long_send(
+    master.target_system,
+    master.target_component,
+    mavutil.mavlink.MAV_CMD_NAV_TAKEOFF,
+    0,
+    0, 0, 0, 0, 0, 0, target_altitude)
+
+print("\n--- Takeoff Monitoring (Sadece Yükseklik) ---")
 altitude = 0
 while altitude <= (target_altitude - 1.0):
     msg = master.recv_match(type="GLOBAL_POSITION_INT", blocking=True)
     if msg:
         altitude = msg.relative_alt / 1000.0
-        print(f"Altitude: {altitude:.2f} m")
+        print(f"Yükseklik: {altitude:.2f} m")
     time.sleep(1)
 
-print("\n--- Target Altitude Reached. Beginning Flight to Target ---")
+print("\n--- 30 Metreye Ulaşıldı. Hedefe Uçuş Başlıyor ---")
 
-# Hedefe yönelme
-target_x, target_y, target_z = -36, 150, 0
+# 3. Hedefe yönelme ve GPS kontrolü
+distance_threshold = 1.0  # Hedefe ulaşma mesafe eşiği (metre)
+target_reached = False
+gps_disabled = False
 
-# GPS sabitlik kontrolü için
-last_lat = None
-last_lon = None
+while not target_reached:
+    # Mevcut pozisyonu al
+    pos_msg = master.recv_match(type='LOCAL_POSITION_NED', blocking=True)
+    if pos_msg:
+        current_x = pos_msg.x
+        current_y = pos_msg.y
+        current_z = pos_msg.z
+        altitude = -current_z  # z negatiftir, irtifa pozitiftir
+        
+        # GPS kontrolü (15-25m arasında GPS'i devre dışı bırak)
+        if 15 <= altitude <= 25 and not gps_disabled:
+            disable_gps()
+            gps_disabled = True
+        elif (altitude < 15 or altitude > 25) and gps_disabled:
+            enable_gps()
+            gps_disabled = False
+        
+        # Bilgileri göster
+        if not gps_disabled:
+            # GPS açıkken tüm bilgileri göster
+            distance = ((target_x - current_x)**2 + (target_y - current_y)**2 + (target_z - current_z)**2)**0.5
+            print(f"\nHedefe uzaklık: {distance:.2f} m")
+            print(f"Konum -> X: {current_x:.2f}, Y: {current_y:.2f}")
+            print(f"Yükseklik: {altitude:.2f} m")
+            
+            # Hedef kontrolü sadece GPS açıkken yap
+            if distance < distance_threshold:
+                target_reached = True
+                print("\n--- Hedefe Ulaşıldı ---")
+                break
+        else:
+            # GPS kapalıyken sadece yükseklik, hız ve ivme
+            print(f"\nYükseklik: {altitude:.2f} m")
+            print("!!! GPS KAPALI - KONUM VE HEDEF MESAFESİ OKUNAMADI !!!")
 
-while True:
-    # Pozisyon gönderimi (Local NED)
+    # Hız ve ivme bilgileri (her zaman göster)
+    vfr_msg = master.recv_match(type="VFR_HUD", blocking=False)
+    if vfr_msg:
+        print(f"Hız -> Yer: {vfr_msg.groundspeed:.2f} m/s, Hava: {vfr_msg.airspeed:.2f} m/s")
+
+    imu_msg = master.recv_match(type="SCALED_IMU", blocking=False)
+    if imu_msg:
+        print(f"İvme -> X: {imu_msg.xacc/100:.2f}, Y: {imu_msg.yacc/100:.2f}, Z: {imu_msg.zacc/100:.2f} m/s²")
+
+    # Hedefe yönel (pozisyon kontrolü)
     master.mav.set_position_target_local_ned_send(
         0, master.target_system, master.target_component,
         mavutil.mavlink.MAV_FRAME_LOCAL_NED,
-        int(0b110111111000),
+        int(0b110111111000),  # position only
         target_x, target_y, -target_z,
         0, 0, 0,
         0, 0, 0,
         0, 0
     )
 
-    # Mesaj alımı
-    msg = master.recv_match(blocking=True)
+    time.sleep(0.5)
 
-    if not msg:
-        continue
-
-    # Pozisyon verisi
-    if msg.get_type() == "LOCAL_POSITION_NED":
-        current_x = msg.x
-        current_y = msg.y
-        current_z = msg.z
-        altitude = -current_z
-
-        print(f"\nPosition -> X: {current_x:.2f}, Y: {current_y:.2f}, Altitude: {altitude:.2f} m")
-
-        # GPS kesintisi simülasyonu
-        if 15 <= altitude <= 25:
-            send_fake_gps(master)
-        else:
-            gps_msg = master.recv_match(type="GPS_RAW_INT", blocking=False)
-            if gps_msg:
-                lat = gps_msg.lat
-                lon = gps_msg.lon
-                print(f"GPS -> Lat: {lat / 1e7:.7f}, Lon: {lon / 1e7:.7f}, Sat: {gps_msg.satellites_visible}, Fix: {gps_msg.fix_type}")
-
-                if last_lat == lat and last_lon == lon:
-                    print("!!! GPS VERİSİ SABİT: Konum güncellenmiyor, olası GPS sorunu !!!")
-
-                last_lat = lat
-                last_lon = lon
-
-        # Hedefe varış
-        if abs(current_x - target_x) < 1.0 and abs(current_y - target_y) < 1.0 and abs(current_z - target_z) < 1.0:
-            print("\n--- Target Reached ---")
-            break
-
-    # Hız verisi
-    elif msg.get_type() == "VFR_HUD":
-        print(f"Speed -> Ground: {msg.groundspeed:.2f} m/s, Air: {msg.airspeed:.2f} m/s")
-
-    # İvme verisi
-    elif msg.get_type() == "SCALED_IMU":
-        print(f"Accel -> X: {msg.xacc / 100.0:.2f}, Y: {msg.yacc / 100.0:.2f}, Z: {msg.zacc / 100.0:.2f} m/s²")
-
-    time.sleep(0.1)
-
-# LAND
-print("\n--- Initiating Landing ---")
+# LAND moduna geç
+print("\n--- İniş Başlatılıyor ---")
 mode = 'LAND'
-mode_id = master.mode_mapping()[mode]
-master.mav.set_mode_send(master.target_system, mavutil.mavlink.MAV_MODE_FLAG_CUSTOM_MODE_ENABLED, mode_id)
+if mode not in master.mode_mapping():
+    print('Unknown mode : {}'.format(mode))
+    exit(1)
 
-# İniş izleme
+mode_id = master.mode_mapping()[mode]
+master.mav.set_mode_send(
+    master.target_system,
+    mavutil.mavlink.MAV_MODE_FLAG_CUSTOM_MODE_ENABLED,
+    mode_id)
+
+# İniş sırasında telemetri
 while altitude >= 0.5:
     msg = master.recv_match(type="GLOBAL_POSITION_INT", blocking=True)
     if msg:
         altitude = msg.relative_alt / 1000.0
-        print(f"Altitude: {altitude:.2f} m")
+        
+        # GPS kontrolü
+        if 15 <= altitude <= 25 and not gps_disabled:
+            disable_gps()
+            gps_disabled = True
+        elif (altitude < 15 or altitude > 25) and gps_disabled:
+            enable_gps()
+            gps_disabled = False
+        
+        # Bilgileri göster
+        if gps_disabled:
+            print(f"\nYükseklik: {altitude:.2f} m")
+            print("!!! GPS KAPALI - KONUM BİLGİSİ YOK !!!")
+        else:
+            print(f"\nYükseklik: {altitude:.2f} m")
+        
+        vfr_msg = master.recv_match(type="VFR_HUD", blocking=False)
+        if vfr_msg:
+            print(f"Hız -> Yer: {vfr_msg.groundspeed:.2f} m/s, Hava: {vfr_msg.airspeed:.2f} m/s")
+
+        imu_msg = master.recv_match(type="SCALED_IMU", blocking=False)
+        if imu_msg:
+            print(f"İvme -> X: {imu_msg.xacc/100:.2f}, Y: {imu_msg.yacc/100:.2f}, Z: {imu_msg.zacc/100:.2f} m/s²")
     time.sleep(1)
 
 # Disarm
 print("Landing completed. Disarming...")
 master.mav.command_long_send(
-    master.target_system, master.target_component,
+    master.target_system,
+    master.target_component,
     mavutil.mavlink.MAV_CMD_COMPONENT_ARM_DISARM,
-    0, 0, 0, 0, 0, 0, 0, 0)
-print("Disarmed.")
+    0,
+    0, 0, 0, 0, 0, 0, 0)
+print("Disarm completed.")
