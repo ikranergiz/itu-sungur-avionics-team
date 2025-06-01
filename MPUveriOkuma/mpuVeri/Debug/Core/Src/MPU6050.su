@@ -1,7 +1,0 @@
-../Core/Src/MPU6050.c:12:6:MPU6050_Init	40	static
-../Core/Src/MPU6050.c:33:6:MPU6050_Read_Accel	40	static
-../Core/Src/MPU6050.c:45:6:MPU6050_Read_Gyro	40	static
-../Core/Src/MPU6050.c:55:6:MPU6050_Kalman_1D	48	static
-../Core/Src/MPU6050.c:97:6:EKF_Init	24	static
-../Core/Src/MPU6050.c:117:6:EKF_Predict	112	static
-../Core/Src/MPU6050.c:153:6:EKF_Update	288	static
