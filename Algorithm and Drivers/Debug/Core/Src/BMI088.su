@@ -1,0 +1,4 @@
+../Core/Src/BMI088.c:21:6:BMI088_Init	32	static
+../Core/Src/BMI088.c:61:6:BMI088_Accel_ReadRawData	40	static
+../Core/Src/BMI088.c:78:6:BMI088_Gyro_ReadRawData	40	static
+../Core/Src/BMI088.c:97:6:GetData	16	static
