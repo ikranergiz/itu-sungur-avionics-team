@@ -8,6 +8,12 @@
 
 int16_t GyroOffset[3];
 int16_t AccelOffset[3];
+
+/*
+ * @brief calculating offset of gyroscope
+ *
+ * @retval none
+ * */
 void Calibrate_Gyro(void) {
 	int samples = 2000;
 
@@ -36,6 +42,11 @@ void Calibrate_Gyro(void) {
 	//		GyroOffset.Gy, GyroOffset.Gz);
 }
 
+/*
+ * @brief calculating offset of accelerometer
+ *
+ * @retval none
+ * */
 void Calibrate_Accel(void) {
 	int samples = 2000;
 
@@ -64,6 +75,15 @@ void Calibrate_Accel(void) {
 	//		AccelOffset.Ay, AccelOffset.Az);
 }
 
+/*
+ * @brief substracts offset value from raw data
+ *
+ * @param cGyro raw gyro data
+ *
+ * @param cAccel raw Accelero Data
+ *
+ * @retval none
+ * */
 void GetIMU(int16_t *cGyro, int16_t *cAccel) {
 	*cGyro -= GyroOffset[0];
 	cGyro++;
@@ -80,12 +100,16 @@ void GetIMU(int16_t *cGyro, int16_t *cAccel) {
 	cAccel++;
 }
 
-//https://arduino.stackexchange.com/questions/85054/mpu6050-calibrating-accelerometer
-//bu adamın yaptığı kalibrasyon baya mantıklı geldi bunu bi dene
-void ImprovedAccel(void) {
 
-}
-
+/*
+ * @brief changes body frame to world frame
+ *
+ * @param input angles in body frame
+ *
+ * @param pqr gyro rates
+ *
+ * @retval none
+ * */
 void BodyF_to_WorldF(euler_angles *input, data *pqr) {
 	euler_angles temp;
 	temp.phi = pqr->x + pqr->y * sinf(input->phi) * tanf(input->theta)

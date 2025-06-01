@@ -132,17 +132,11 @@ int main(void) {
 		Accel_mps2.y = rawAccel[1] * G / Accel_LSB;
 		Accel_mps2.z = rawAccel[2] * G / Accel_LSB;
 
-		//g birimiyle çalışıyo ama mps2 birimiyle de çalışacak mı bunu test edeceğiz
-		roll = atan2f(-Accel_mps2.y,
-				sqrt(
-						Accel_mps2.x * Accel_mps2.x
-								+ Accel_mps2.z * Accel_mps2.z));
-		pitch = atan2f(-Accel_mps2.x,
-				sqrt(
-						Accel_mps2.y * Accel_mps2.y
-								+ Accel_mps2.z * Accel_mps2.z));
+
+		roll = atan2f(-Accel_mps2.y,sqrt(Accel_mps2.x * Accel_mps2.x+ Accel_mps2.z * Accel_mps2.z));
+		pitch = atan2f(-Accel_mps2.x,sqrt(Accel_mps2.y * Accel_mps2.y+ Accel_mps2.z * Accel_mps2.z));
 		//printf("roll: %.4f,pitch: %.4f\n", roll * 180 / M_PI, pitch * 180 / M_PI);
-		//bu formülün thetası çalışıyor ama phi açısı çok garip değerler veriyor.
+		//theta formula works properly but phi formula gives very strange values
 		//accel_rad.phi   = tan(Accel_mps2.y / Accel_mps2.z);
 		//accel_rad.theta = tan(Accel_mps2.x / G);
 		//printf("phi of accel: %.4f ,theta of accel: %.4f\n", accel_rad.phi * 180 / M_PI,accel_rad.theta * 180 / M_PI);
@@ -152,16 +146,16 @@ int main(void) {
 		Gyro_rps.y = (rawGyro[1] / Gyro_LSB) * M_PI / 180;
 		Gyro_rps.z = (rawGyro[0] / Gyro_LSB) * M_PI / 180;
 
-		WFDots_rps.phi = Gyro_rps.x	+ Gyro_rps.y * sinf(compRates_rad.phi)* tanf(compRates_rad.theta)+ Gyro_rps.z * cosf(compRates_rad.phi)	* tanf(compRates_rad.theta);
-		WFDots_rps.theta = Gyro_rps.y * cosf(compRates_rad.phi)	- Gyro_rps.z * sinf(compRates_rad.theta);
+		BodyF_to_WorldF(&compRates_rad, &Gyro_rps);
 
+		//calculates "dt" value for formula
 		CurrentTime = HAL_GetTick();
 		dt = (CurrentTime - PreviousTime) / 1000.0f;
 		PreviousTime = HAL_GetTick();
 		//printf("%.4f\n",dt);
 
-		gyro_rad.phi += WFDots_rps.phi * dt * 2;
-		gyro_rad.theta += WFDots_rps.theta * dt * 2;
+		gyro_rad.phi += compRates_rad.phi * dt * 2;
+		gyro_rad.theta += compRates_rad.theta * dt * 2;
 
 		printf("phi by gyro: %.4f, theta by gyro %.4f dt: %.5f\n",
 				gyro_rad.phi * 180 / M_PI, gyro_rad.theta * 180 / M_PI, dt);

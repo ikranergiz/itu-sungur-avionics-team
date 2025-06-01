@@ -9,6 +9,11 @@
 
 extern I2C_HandleTypeDef hi2c1;
 
+/*
+ * @brief MPU6050 Initialization
+ *
+ * @retval none
+ * */
 void MPU6050_Init() {
 	uint8_t check = 0, data = 0;
 	HAL_StatusTypeDef sts;
@@ -36,6 +41,14 @@ void MPU6050_Init() {
 	}
 }
 
+
+/*
+ * @brief reads raw accel values from MPU6050
+ *
+ * @param accel the array that keeps raw accel data
+ *
+ * @retval none
+ * */
 void Read_Accel(int16_t *accel) {
 	uint8_t Rec_Data[6] = { };
 	HAL_I2C_Mem_Read(&hi2c1, MPU6050_ADDR, ACCEL_XOUT, 1, Rec_Data, 6, 1000);
@@ -47,6 +60,13 @@ void Read_Accel(int16_t *accel) {
 	*accel = ((Rec_Data[4] << 8) | Rec_Data[5]);
 }
 
+/*
+ * @brief reads raw gyro values from MPU6050
+ *
+ * @param gyro the array that keeps raw gyro data
+ *
+ * @retval none
+ * */
 void Read_Gyro(int16_t *gyro) {
 	uint8_t RecData[6] = { };
 	HAL_I2C_Mem_Read(&hi2c1, MPU6050_ADDR, GYRO_XOUT, 1, RecData, 6, 100);
