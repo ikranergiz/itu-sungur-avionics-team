@@ -1,0 +1,18 @@
+# STM32CubeIDE and Eclipse files
+**/.settings/
+**/.cproject
+**/.project
+
+# Build and Debug folders
+**/Debug/
+**/Release/
+**/bin/
+
+# STM32CubeMX files
+**/*.ioc
+**/*.mxproj
+**/*.mxproject
+
+# Remove unnecessary files
+**/*.ld
+**/*.launch
