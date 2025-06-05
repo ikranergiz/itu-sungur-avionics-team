@@ -7,6 +7,7 @@
 #include "BMI088.h"
 
 extern I2C_HandleTypeDef hi2c1;
+
 /*
  * @brief Initialization of BMI088
  *
@@ -14,11 +15,11 @@ extern I2C_HandleTypeDef hi2c1;
  *
  * @param acc_odr output data rate of accelerometer
  *
- * @param gyro_bwodr low pass filter bandwisth and output data rate of gyroscope
+ * @param gyro_bwodr low pass filter bandwidth and output data rate of gyroscope
  *
  * @retval none
  * */
-void BMI088_Init() {
+void BMI088_Init(BMI088_TypeDef *BMI) {
 	uint8_t temp;
 	/*********Accelerometer Settings*********/
 	//turns accelerometer on
@@ -30,24 +31,24 @@ void BMI088_Init() {
 	HAL_I2C_Mem_Write(&hi2c1, BMI088_ACC_ADDR, BMI088_ACC_PWR_CFG_R, 1, &temp,1, 100);
 
 	//range scale is +-24g
-	temp = 0x03;
+	temp = BMI->AccRange;
 	HAL_I2C_Mem_Write(&hi2c1, BMI088_ACC_ADDR, BMI088_ACC_RANGE_R, 1, &temp, 1,100);
 
 	//arranges low pass filter bandwidth and output data rate
-	temp = ACC_CFG_BWP_NORMAL | ACC_CFG_ODR_100;
+	temp = BMI->AccBandwidth | BMI->AccODR;
 	HAL_I2C_Mem_Write(&hi2c1, BMI088_ACC_ADDR, BMI088_ACC_CFG_R, 1, &temp, 1,100);
 
 	/*********Gyroscope Settings*********/
 	//range is +-125 degree per second(dps)
-	temp = 0x04;
+	temp = BMI->GyroRange;
 	HAL_I2C_Mem_Write(&hi2c1, BMI088_GYRO_ADDR, BMI088_GYRO_RANGE_R, 1, &temp,1, 100);
 
 	//arranges low pass filter bandwidth and output data rate
-	temp = GYRO_BWODR_100_32;
+	temp = BMI->GyroBandwithODR;
 	HAL_I2C_Mem_Write(&hi2c1, BMI088_GYRO_ADDR, BMI088_GYRO_BANDWIDTH_R, 1,&temp, 1, 100);
 
 	//power mode is normal
-	temp = 0x00;
+	temp = BMI->GyroPowerMode;
 	HAL_I2C_Mem_Write(&hi2c1, BMI088_GYRO_ADDR, BMI088_GYRO_LPM1, 1, &temp, 1,100);
 }
 
@@ -77,13 +78,12 @@ void BMI088_Accel_ReadRawData(uint16_t *rawAccelData) {
  * */
 void BMI088_Gyro_ReadRawData(uint16_t *rawGyroData) {
 	uint8_t recData[6] = { };
-	HAL_I2C_Mem_Read(&hi2c1, BMI088_GYRO_ADDR, BMI088_GYRO_DATA_R, 1, recData, 1, 100);
+	HAL_I2C_Mem_Read(&hi2c1, BMI088_GYRO_ADDR, BMI088_GYRO_DATA_R, 1, recData, 6, 100);
 	*rawGyroData = (recData[1] << 8) | recData[0];
 	rawGyroData++;
 	*rawGyroData = (recData[3] << 8) | recData[2];
 	rawGyroData++;
 	*rawGyroData = (recData[5] << 8) | recData[4];
-
 }
 
 

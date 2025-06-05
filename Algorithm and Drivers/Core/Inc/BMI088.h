@@ -35,12 +35,12 @@
 #define BMI088_GYRO_SOFTRESET 	   0x14/*Software reset register*/
 
 
-//accelerometer config register low-pass filter bandwidth
+//@defgroup Accel_Bandwidth_P accelerometer config register low-pass filter bandwidth
 #define ACC_CFG_BWP_OSR4           0x80/*4-fold Oversampling*/
 #define ACC_CFG_BWP_OSR2           0x90/*2-fold Oversampling*/
 #define ACC_CFG_BWP_NORMAL         0xA0/*Normal*/
 
-//accelerometer config register output data rate
+//@defgroup Accel_ODR accelerometer_P config register output data rate
 #define ACC_CFG_ODR_12_5           0x05/*12.5 Hz output data read*/
 #define ACC_CFG_ODR_25             0x06/*25   Hz output data read*/
 #define ACC_CFG_ODR_50             0x07/*50   Hz output data read*/
@@ -50,6 +50,7 @@
 #define ACC_CFG_ODR_800            0x0B/*800  Hz output data read*/
 #define ACC_CFG_ODR_1600           0x0C/*1600 Hz output data read*/
 
+//@defgroup Gyro_Bandwidth_ODR_P bandwidth of low pass filter and output data rate
 #define GYRO_BWODR_2000_532        0x00
 #define GYRO_BWODR_2000_230        0x01
 #define GYRO_BWODR_1000_116        0x02
@@ -59,9 +60,47 @@
 #define GYRO_BWODR_200_64          0x06
 #define GYRO_BWODR_100_32          0x07
 
+//@defgroup Accel_ON_OFF_P accelerometer on off
+#define ACC_ON           0x00/*Accelerometer on       */
+#define ACC_OFF          0x04/*Accelerometer off      */
+
+//@defgroup Accel_Power_Mode_P power mode of accelerometer register
+#define ACC_POWERM_SLEEP_MODE        0x03/*Accelerometer power mode is sleep mode */
+#define ACC_POWERM_ACTIVE_MODE       0x00/*Accelerometer power mode is active mode*/
+
+//@defgroup Accel_Range_P measurement range of accelerometer
+#define ACC_RANGE_3           0x00/*Accelerometer measurement range 3g */
+#define ACC_RANGE_6           0x01/*Accelerometer measurement range 6g */
+#define ACC_RANGE_12          0x02/*Accelerometer measurement range 12g*/
+#define ACC_RANGE_24          0x03/*Accelerometer measurement range 24g*/
+
+//@def group Gyro_Range_P
+#define GYRO_RANGE_2000       0x00/*Gyroscope measurement range is 2000 dps 16.384LSB*/
+#define GYRO_RANGE_1000       0x01/*Gyroscope measurement range is 1000 dps 32.768LSB*/
+#define GYRO_RANGE_500        0x02/*Gyroscope measurement range is 500  dps 65.536LSB*/
+#define GYRO_RANGE_250        0x03/*Gyroscope measurement range is 250  dps 131.072LSB*/
+#define GYRO_RANGE_125        0x04/*Gyroscope measurement range is 125  dps 262.144LSB*/
+
+//@defgroup Accel_Power_Mode_P power mode of gyroscope
+#define GYRO_POWERM_NORMAL_MODE 0x00
+#define GYRO_POWERM_SUSPEND_MODE 0x80
+#define GYRO_POWERM_DEEP_SUSPEND_MODE 0x20
+
+typedef struct{
+	uint8_t AccPowerControl;/*@defgroup Accel_ON_OFF_P      */
+	uint8_t AccPowerConfig; /*@defgroup Accel_Power_Mode_P  */
+	uint8_t AccRange;       /*@defgroup Accel_Range_P       */
+	uint8_t AccBandwidth;   /*@defgroup Accel_Bandwidth_P   */
+	uint8_t AccODR;         /*@defgroup Accel_ODR_P         */
+
+	uint8_t GyroRange;      /*@defgroup Gyro_Range_P         */
+	uint8_t GyroBandwithODR;/*@defgroup Gyro_Bandwidth_ODR_P */
+	uint8_t GyroPowerMode;  /*@defgroup Accel_Power_Mode_P   */
+
+}BMI088_TypeDef;
 
 
-void BMI088_Init();
+void BMI088_Init(BMI088_TypeDef *BMI);
 void BMI088_Accel_ReadRawData(uint16_t* rawAccelData);
 void BMI088_Gyro_ReadRawData(uint16_t* rawGyroData);
 void GetData(uint16_t* Accel,uint16_t* Gyro);

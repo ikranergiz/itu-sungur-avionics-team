@@ -95,7 +95,7 @@ int main(void) {
 	MX_I2C2_Init();
 	/* USER CODE BEGIN 2 */
 
-	BMI088_Init();
+	//BMI088_Init();
 	/* USER CODE END 2 */
 
 	/* Infinite loop */
@@ -104,9 +104,11 @@ int main(void) {
 		/* USER CODE END WHILE */
 
 		/* USER CODE BEGIN 3 */
+		//gets raw gyro and acceleration data
 		BMI088_Accel_ReadRawData(Accel);
 		BMI088_Gyro_ReadRawData(Gyro);
 
+		//converts raw data to dps and milig
 		GetData(Accel, Gyro);
 
 
