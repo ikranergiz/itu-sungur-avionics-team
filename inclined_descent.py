@@ -152,94 +152,89 @@ while current_waypoint < len(waypoints):
             
             # Son waypoint'e ulaştıysak eğik iniş yap
             if current_waypoint == len(waypoints):
-                print("\n--- Initiating Sloped Landing ---")
+                print("\n--- Initiating 30 Degree Sloped Landing ---")
                 
-                # Son pozisyon ve hız bilgilerini al
-                vfr_msg = master.recv_match(type="VFR_HUD", blocking=True)
-                current_speed = vfr_msg.groundspeed
-                
-                # Eğik iniş parametreleri
+                # İniş parametreleri
                 descent_angle = 30  # derece cinsinden iniş açısı
                 descent_rate = -1.0  # m/s cinsinden dikey iniş hızı
                 
-                # Hesaplanan iniş mesafesi (basit bir model)
-                # İniş mesafesi = (yükseklik / tan(açı)) + (hız * düzeltme faktörü)
-                landing_distance = (altitude / math.tan(math.radians(descent_angle))) + (current_speed * 2.0)
+                # Başlangıç pozisyonu
+                start_x = current_x
+                start_y = current_y
+                start_altitude = altitude
+                
+                # İniş mesafesi hesapla (basit trigonometri)
+                landing_distance = altitude / math.tan(math.radians(descent_angle))
                 
                 # İniş hedef noktası (-Y yönünde)
-                landing_target_y = current_y - landing_distance
-                landing_target_x = current_x  # X pozisyonu aynı kalacak
+                landing_target_y = start_y - landing_distance
+                landing_target_x = start_x  # X pozisyonu aynı kalacak
                 
-                print(f"\nCalculated landing distance: {landing_distance:.2f} m")
+                print(f"Starting sloped landing from: X: {start_x:.2f}, Y: {start_y:.2f}, Alt: {start_altitude:.2f} m")
                 print(f"Landing target: X: {landing_target_x:.2f}, Y: {landing_target_y:.2f}")
+                print(f"Calculated landing distance: {landing_distance:.2f} m")
                 
-                # Eğik iniş için waypointler oluştur
-                num_steps = int(altitude / 1.0)  # Her 1 metrede bir adım
-                for step in range(1, num_steps + 1):
-                    step_altitude = altitude - step
-                    if step_altitude < 0:
-                        step_altitude = 0
+                # Eğik iniş için döngü
+                while altitude > 0.5:  # 0.5 metre yüksekliğe kadar
+                    # Mevcut pozisyonu al
+                    msg = master.recv_match(type="LOCAL_POSITION_NED", blocking=True)
+                    current_x = msg.x
+                    current_y = msg.y
+                    current_z = msg.z
+                    altitude = -current_z
                     
-                    # Y pozisyonunu lineer olarak güncelle
-                    step_y = current_y - (landing_distance * (step / num_steps))
+                    # Hız bilgilerini al
+                    vfr_msg = master.recv_match(type="VFR_HUD", blocking=False)
                     
-                    # Pozisyon gönderimi
+                    # İniş progresini hesapla (0-1 arası)
+                    progress = 1 - (altitude / start_altitude)
+                    if progress > 1:
+                        progress = 1
+                    
+                    # Hedef Y pozisyonunu hesapla
+                    target_y = start_y - (landing_distance * progress)
+                    
+                    # Pozisyon komutu gönder (sadece Y ve Z eksenlerinde)
                     master.mav.set_position_target_local_ned_send(
                         0, master.target_system, master.target_component,
                         mavutil.mavlink.MAV_FRAME_LOCAL_NED,
-                        int(0b110111111000),
-                        landing_target_x, step_y, -step_altitude,
+                        int(0b110111111000),  # Pozisyon kontrolü
+                        landing_target_x, target_y, -altitude,
                         0, 0, descent_rate,  # Dikey iniş hızı
                         0, 0, 0,
                         0, 0
                     )
                     
-                    # Verileri oku ve kaydet
-                    while True:
-                        msg = master.recv_match(type=["LOCAL_POSITION_NED", "VFR_HUD"], blocking=True)
-                        
-                        if msg.get_type() == "LOCAL_POSITION_NED":
-                            current_x = msg.x
-                            current_y = msg.y
-                            current_z = msg.z
-                            current_altitude = -current_z
-                            
-                            vfr_msg = master.recv_match(type="VFR_HUD", blocking=False)
-                            
-                            # Veri kaydı
-                            log_entry = {
-                                'phase': 'sloped_landing',
-                                'altitude': round(current_altitude, 2),
-                                'x': round(current_x, 2),
-                                'y': round(current_y, 2),
-                                'z': round(current_altitude, 2),
-                                'target_y': round(step_y, 2),
-                                'target_altitude': round(step_altitude, 2),
-                                'timestamp': datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f"),
-                                'elapsed_time': round(time.time() - logger.start_time, 2)
-                            }
-                            
-                            if vfr_msg:
-                                log_entry.update({
-                                    'ground_speed': round(vfr_msg.groundspeed, 2),
-                                    'air_speed': round(vfr_msg.airspeed, 2),
-                                    'vertical_speed': round(vfr_msg.climb, 2),
-                                    'heading': vfr_msg.heading
-                                })
-                            
-                            logger.add_data(log_entry)
-                            
-                            # Hedef yüksekliğe ulaşıldı mı?
-                            if abs(current_altitude - step_altitude) < 0.5 and abs(current_y - step_y) < 1.0:
-                                break
-                            
-                        time.sleep(0.1)
+                    # Veri kaydı
+                    log_entry = {
+                        'phase': 'sloped_landing',
+                        'altitude': round(altitude, 2),
+                        'x': round(current_x, 2),
+                        'y': round(current_y, 2),
+                        'z': round(altitude, 2),
+                        'target_y': round(target_y, 2),
+                        'progress': round(progress, 2),
+                        'descent_rate': descent_rate,
+                        'timestamp': datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f"),
+                        'elapsed_time': round(time.time() - logger.start_time, 2)
+                    }
                     
-                    # Son adımda döngüden çık
-                    if step_altitude <= 0.5:
-                        break
+                    if vfr_msg:
+                        log_entry.update({
+                            'ground_speed': round(vfr_msg.groundspeed, 2),
+                            'air_speed': round(vfr_msg.airspeed, 2),
+                            'vertical_speed': round(vfr_msg.climb, 2),
+                            'heading': vfr_msg.heading
+                        })
+                    
+                    logger.add_data(log_entry)
+                    
+                    print(f"Landing Progress: {progress*100:.1f}% | Alt: {altitude:.2f} m | Y: {current_y:.2f} m | Target Y: {target_y:.2f} m")
+                    
+                    time.sleep(0.1)
                 
                 # İniş tamamlandı
+                print("\n--- Landing Completed ---")
                 break
 
     time.sleep(0.1)
