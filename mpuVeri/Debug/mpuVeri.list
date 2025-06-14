@@ -39,11 +39,11 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   CONTENTS, READONLY, DEBUGGING, OCTETS
  17 .debug_macro  000224c5  00000000  00000000  0001941e  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 18 .debug_line   00011846  00000000  00000000  0003b8e3  2**0
+ 18 .debug_line   00011844  00000000  00000000  0003b8e3  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 19 .debug_str    000cdb28  00000000  00000000  0004d129  2**0
+ 19 .debug_str    000cdb28  00000000  00000000  0004d127  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 20 .comment      00000043  00000000  00000000  0011ac51  2**0
+ 20 .comment      00000043  00000000  00000000  0011ac4f  2**0
                   CONTENTS, READONLY
  21 .debug_frame  00004ae8  00000000  00000000  0011ac94  2**2
                   CONTENTS, READONLY, DEBUGGING, OCTETS
@@ -1277,11 +1277,11 @@ Disassembly of section .text:
  8000f72:	bf00      	nop
 
 08000f74 <get_IMU>:
-	//printf("Accel Offsets - Ax: %.2f, Ay: %.2f, Az: %.2f\n", AccelOffset.Ax,
-	//		AccelOffset.Ay, AccelOffset.Az);
-
-}
-
+ *
+ * @param cAccel raw Accelero Data
+ *
+ * @retval none
+ * */
 void get_IMU(int16_t *gyro, int16_t *accel) {
  8000f74:	b480      	push	{r7}
  8000f76:	b083      	sub	sp, #12
@@ -1634,40 +1634,40 @@ __STATIC_INLINE uint32_t ITM_SendChar (uint32_t ch)
 	...
 
 080011e8 <main>:
+
 /**
-  * @brief  The application entry point.
-  * @retval int
-  */
-int main(void)
-{
+ * @brief  The application entry point.
+ * @retval int
+ */
+int main(void) {
  80011e8:	b5b0      	push	{r4, r5, r7, lr}
  80011ea:	af00      	add	r7, sp, #0
-  /* USER CODE END 1 */
+	/* USER CODE END 1 */
 
-  /* MCU Configuration--------------------------------------------------------*/
+	/* MCU Configuration--------------------------------------------------------*/
 
-  /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
-  HAL_Init();
+	/* Reset of all peripherals, Initializes the Flash interface and the Systick. */
+	HAL_Init();
  80011ec:	f000 fc56 	bl	8001a9c <HAL_Init>
-  /* USER CODE BEGIN Init */
+	/* USER CODE BEGIN Init */
 
-  /* USER CODE END Init */
+	/* USER CODE END Init */
 
-  /* Configure the system clock */
-  SystemClock_Config();
+	/* Configure the system clock */
+	SystemClock_Config();
  80011f0:	f000 f990 	bl	8001514 <SystemClock_Config>
-  /* USER CODE BEGIN SysInit */
+	/* USER CODE BEGIN SysInit */
 
-  /* USER CODE END SysInit */
+	/* USER CODE END SysInit */
 
-  /* Initialize all configured peripherals */
-  MX_GPIO_Init();
+	/* Initialize all configured peripherals */
+	MX_GPIO_Init();
  80011f4:	f000 fa70 	bl	80016d8 <MX_GPIO_Init>
-  MX_I2C1_Init();
+	MX_I2C1_Init();
  80011f8:	f000 f9f4 	bl	80015e4 <MX_I2C1_Init>
-  MX_TIM2_Init();
+	MX_TIM2_Init();
  80011fc:	f000 fa20 	bl	8001640 <MX_TIM2_Init>
-  /* USER CODE BEGIN 2 */
+	/* USER CODE BEGIN 2 */
 	HAL_Delay(500);
  8001200:	f44f 70fa 	mov.w	r0, #500	@ 0x1f4
  8001204:	f000 fcbc 	bl	8001b80 <HAL_Delay>
@@ -1690,11 +1690,11 @@ int main(void)
 	HAL_TIM_Base_Start(&htim2);
  8001222:	48af      	ldr	r0, [pc, #700]	@ (80014e0 <main+0x2f8>)
  8001224:	f002 fd78 	bl	8003d18 <HAL_TIM_Base_Start>
-  /* USER CODE BEGIN WHILE */
+	/* USER CODE BEGIN WHILE */
 	while (1) {
-    /* USER CODE END WHILE */
+		/* USER CODE END WHILE */
 
-    /* USER CODE BEGIN 3 */
+		/* USER CODE BEGIN 3 */
 		CurrentTime = __HAL_TIM_GET_COUNTER(&htim2);
  8001228:	4bad      	ldr	r3, [pc, #692]	@ (80014e0 <main+0x2f8>)
  800122a:	681b      	ldr	r3, [r3, #0]
@@ -1731,6 +1731,7 @@ int main(void)
  800126e:	48a1      	ldr	r0, [pc, #644]	@ (80014f4 <main+0x30c>)
  8001270:	f7ff ff54 	bl	800111c <MPU6050_Read_Gyro>
 
+		//substracts offset value from raw data
 		get_IMU(RawAcc, RawGyro);
  8001274:	499f      	ldr	r1, [pc, #636]	@ (80014f4 <main+0x30c>)
  8001276:	489e      	ldr	r0, [pc, #632]	@ (80014f0 <main+0x308>)
@@ -1969,22 +1970,22 @@ int main(void)
  8001510:	200002e8 	.word	0x200002e8
 
 08001514 <SystemClock_Config>:
+
 /**
-  * @brief System Clock Configuration
-  * @retval None
-  */
-void SystemClock_Config(void)
-{
+ * @brief System Clock Configuration
+ * @retval None
+ */
+void SystemClock_Config(void) {
  8001514:	b580      	push	{r7, lr}
  8001516:	b094      	sub	sp, #80	@ 0x50
  8001518:	af00      	add	r7, sp, #0
-  RCC_OscInitTypeDef RCC_OscInitStruct = {0};
+	RCC_OscInitTypeDef RCC_OscInitStruct = { 0 };
  800151a:	f107 0320 	add.w	r3, r7, #32
  800151e:	2230      	movs	r2, #48	@ 0x30
  8001520:	2100      	movs	r1, #0
  8001522:	4618      	mov	r0, r3
  8001524:	f003 fc3f 	bl	8004da6 <memset>
-  RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+	RCC_ClkInitTypeDef RCC_ClkInitStruct = { 0 };
  8001528:	f107 030c 	add.w	r3, r7, #12
  800152c:	2200      	movs	r2, #0
  800152e:	601a      	str	r2, [r3, #0]
@@ -1993,9 +1994,9 @@ void SystemClock_Config(void)
  8001534:	60da      	str	r2, [r3, #12]
  8001536:	611a      	str	r2, [r3, #16]
 
-  /** Configure the main internal regulator output voltage
-  */
-  __HAL_RCC_PWR_CLK_ENABLE();
+	/** Configure the main internal regulator output voltage
+	 */
+	__HAL_RCC_PWR_CLK_ENABLE();
  8001538:	2300      	movs	r3, #0
  800153a:	60bb      	str	r3, [r7, #8]
  800153c:	4b27      	ldr	r3, [pc, #156]	@ (80015dc <SystemClock_Config+0xc8>)
@@ -2008,7 +2009,7 @@ void SystemClock_Config(void)
  800154c:	f003 5380 	and.w	r3, r3, #268435456	@ 0x10000000
  8001550:	60bb      	str	r3, [r7, #8]
  8001552:	68bb      	ldr	r3, [r7, #8]
-  __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
+	__HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
  8001554:	2300      	movs	r3, #0
  8001556:	607b      	str	r3, [r7, #4]
  8001558:	4b21      	ldr	r3, [pc, #132]	@ (80015e0 <SystemClock_Config+0xcc>)
@@ -2022,68 +2023,67 @@ void SystemClock_Config(void)
  800156c:	607b      	str	r3, [r7, #4]
  800156e:	687b      	ldr	r3, [r7, #4]
 
-  /** Initializes the RCC Oscillators according to the specified parameters
-  * in the RCC_OscInitTypeDef structure.
-  */
-  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI;
+	/** Initializes the RCC Oscillators according to the specified parameters
+	 * in the RCC_OscInitTypeDef structure.
+	 */
+	RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI;
  8001570:	2302      	movs	r3, #2
  8001572:	623b      	str	r3, [r7, #32]
-  RCC_OscInitStruct.HSIState = RCC_HSI_ON;
+	RCC_OscInitStruct.HSIState = RCC_HSI_ON;
  8001574:	2301      	movs	r3, #1
  8001576:	62fb      	str	r3, [r7, #44]	@ 0x2c
-  RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
+	RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
  8001578:	2310      	movs	r3, #16
  800157a:	633b      	str	r3, [r7, #48]	@ 0x30
-  RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
+	RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
  800157c:	2302      	movs	r3, #2
  800157e:	63bb      	str	r3, [r7, #56]	@ 0x38
-  RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSI;
+	RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSI;
  8001580:	2300      	movs	r3, #0
  8001582:	63fb      	str	r3, [r7, #60]	@ 0x3c
-  RCC_OscInitStruct.PLL.PLLM = 8;
+	RCC_OscInitStruct.PLL.PLLM = 8;
  8001584:	2308      	movs	r3, #8
  8001586:	643b      	str	r3, [r7, #64]	@ 0x40
-  RCC_OscInitStruct.PLL.PLLN = 50;
+	RCC_OscInitStruct.PLL.PLLN = 50;
  8001588:	2332      	movs	r3, #50	@ 0x32
  800158a:	647b      	str	r3, [r7, #68]	@ 0x44
-  RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV2;
+	RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV2;
  800158c:	2302      	movs	r3, #2
  800158e:	64bb      	str	r3, [r7, #72]	@ 0x48
-  RCC_OscInitStruct.PLL.PLLQ = 7;
+	RCC_OscInitStruct.PLL.PLLQ = 7;
  8001590:	2307      	movs	r3, #7
  8001592:	64fb      	str	r3, [r7, #76]	@ 0x4c
-  if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
+	if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK) {
  8001594:	f107 0320 	add.w	r3, r7, #32
  8001598:	4618      	mov	r0, r3
  800159a:	f001 fee9 	bl	8003370 <HAL_RCC_OscConfig>
  800159e:	4603      	mov	r3, r0
  80015a0:	2b00      	cmp	r3, #0
  80015a2:	d001      	beq.n	80015a8 <SystemClock_Config+0x94>
-  {
-    Error_Handler();
+		Error_Handler();
  80015a4:	f000 f8ce 	bl	8001744 <Error_Handler>
-  }
+	}
 
-  /** Initializes the CPU, AHB and APB buses clocks
-  */
-  RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
+	/** Initializes the CPU, AHB and APB buses clocks
+	 */
+	RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK
  80015a8:	230f      	movs	r3, #15
  80015aa:	60fb      	str	r3, [r7, #12]
-                              |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
-  RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
+			| RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2;
+	RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
  80015ac:	2302      	movs	r3, #2
  80015ae:	613b      	str	r3, [r7, #16]
-  RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
+	RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
  80015b0:	2300      	movs	r3, #0
  80015b2:	617b      	str	r3, [r7, #20]
-  RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV2;
+	RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV2;
  80015b4:	f44f 5380 	mov.w	r3, #4096	@ 0x1000
  80015b8:	61bb      	str	r3, [r7, #24]
-  RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
+	RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
  80015ba:	2300      	movs	r3, #0
  80015bc:	61fb      	str	r3, [r7, #28]
 
-  if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_1) != HAL_OK)
+	if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_1) != HAL_OK) {
  80015be:	f107 030c 	add.w	r3, r7, #12
  80015c2:	2101      	movs	r1, #1
  80015c4:	4618      	mov	r0, r3
@@ -2091,10 +2091,9 @@ void SystemClock_Config(void)
  80015ca:	4603      	mov	r3, r0
  80015cc:	2b00      	cmp	r3, #0
  80015ce:	d001      	beq.n	80015d4 <SystemClock_Config+0xc0>
-  {
-    Error_Handler();
+		Error_Handler();
  80015d0:	f000 f8b8 	bl	8001744 <Error_Handler>
-  }
+	}
 }
  80015d4:	bf00      	nop
  80015d6:	3750      	adds	r7, #80	@ 0x50
@@ -2104,68 +2103,67 @@ void SystemClock_Config(void)
  80015e0:	40007000 	.word	0x40007000
 
 080015e4 <MX_I2C1_Init>:
-  * @brief I2C1 Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_I2C1_Init(void)
-{
+/**
+ * @brief I2C1 Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_I2C1_Init(void) {
  80015e4:	b580      	push	{r7, lr}
  80015e6:	af00      	add	r7, sp, #0
-  /* USER CODE END I2C1_Init 0 */
+	/* USER CODE END I2C1_Init 0 */
 
-  /* USER CODE BEGIN I2C1_Init 1 */
+	/* USER CODE BEGIN I2C1_Init 1 */
 
-  /* USER CODE END I2C1_Init 1 */
-  hi2c1.Instance = I2C1;
+	/* USER CODE END I2C1_Init 1 */
+	hi2c1.Instance = I2C1;
  80015e8:	4b12      	ldr	r3, [pc, #72]	@ (8001634 <MX_I2C1_Init+0x50>)
  80015ea:	4a13      	ldr	r2, [pc, #76]	@ (8001638 <MX_I2C1_Init+0x54>)
  80015ec:	601a      	str	r2, [r3, #0]
-  hi2c1.Init.ClockSpeed = 100000;
+	hi2c1.Init.ClockSpeed = 100000;
  80015ee:	4b11      	ldr	r3, [pc, #68]	@ (8001634 <MX_I2C1_Init+0x50>)
  80015f0:	4a12      	ldr	r2, [pc, #72]	@ (800163c <MX_I2C1_Init+0x58>)
  80015f2:	605a      	str	r2, [r3, #4]
-  hi2c1.Init.DutyCycle = I2C_DUTYCYCLE_2;
+	hi2c1.Init.DutyCycle = I2C_DUTYCYCLE_2;
  80015f4:	4b0f      	ldr	r3, [pc, #60]	@ (8001634 <MX_I2C1_Init+0x50>)
  80015f6:	2200      	movs	r2, #0
  80015f8:	609a      	str	r2, [r3, #8]
-  hi2c1.Init.OwnAddress1 = 0;
+	hi2c1.Init.OwnAddress1 = 0;
  80015fa:	4b0e      	ldr	r3, [pc, #56]	@ (8001634 <MX_I2C1_Init+0x50>)
  80015fc:	2200      	movs	r2, #0
  80015fe:	60da      	str	r2, [r3, #12]
-  hi2c1.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
+	hi2c1.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
  8001600:	4b0c      	ldr	r3, [pc, #48]	@ (8001634 <MX_I2C1_Init+0x50>)
  8001602:	f44f 4280 	mov.w	r2, #16384	@ 0x4000
  8001606:	611a      	str	r2, [r3, #16]
-  hi2c1.Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
+	hi2c1.Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
  8001608:	4b0a      	ldr	r3, [pc, #40]	@ (8001634 <MX_I2C1_Init+0x50>)
  800160a:	2200      	movs	r2, #0
  800160c:	615a      	str	r2, [r3, #20]
-  hi2c1.Init.OwnAddress2 = 0;
+	hi2c1.Init.OwnAddress2 = 0;
  800160e:	4b09      	ldr	r3, [pc, #36]	@ (8001634 <MX_I2C1_Init+0x50>)
  8001610:	2200      	movs	r2, #0
  8001612:	619a      	str	r2, [r3, #24]
-  hi2c1.Init.GeneralCallMode = I2C_GENERALCALL_DISABLE;
+	hi2c1.Init.GeneralCallMode = I2C_GENERALCALL_DISABLE;
  8001614:	4b07      	ldr	r3, [pc, #28]	@ (8001634 <MX_I2C1_Init+0x50>)
  8001616:	2200      	movs	r2, #0
  8001618:	61da      	str	r2, [r3, #28]
-  hi2c1.Init.NoStretchMode = I2C_NOSTRETCH_DISABLE;
+	hi2c1.Init.NoStretchMode = I2C_NOSTRETCH_DISABLE;
  800161a:	4b06      	ldr	r3, [pc, #24]	@ (8001634 <MX_I2C1_Init+0x50>)
  800161c:	2200      	movs	r2, #0
  800161e:	621a      	str	r2, [r3, #32]
-  if (HAL_I2C_Init(&hi2c1) != HAL_OK)
+	if (HAL_I2C_Init(&hi2c1) != HAL_OK) {
  8001620:	4804      	ldr	r0, [pc, #16]	@ (8001634 <MX_I2C1_Init+0x50>)
  8001622:	f000 fd53 	bl	80020cc <HAL_I2C_Init>
  8001626:	4603      	mov	r3, r0
  8001628:	2b00      	cmp	r3, #0
  800162a:	d001      	beq.n	8001630 <MX_I2C1_Init+0x4c>
-  {
-    Error_Handler();
+		Error_Handler();
  800162c:	f000 f88a 	bl	8001744 <Error_Handler>
-  }
-  /* USER CODE BEGIN I2C1_Init 2 */
+	}
+	/* USER CODE BEGIN I2C1_Init 2 */
 
-  /* USER CODE END I2C1_Init 2 */
+	/* USER CODE END I2C1_Init 2 */
 
 }
  8001630:	bf00      	nop
@@ -2175,74 +2173,73 @@ static void MX_I2C1_Init(void)
  800163c:	000186a0 	.word	0x000186a0
 
 08001640 <MX_TIM2_Init>:
-  * @brief TIM2 Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_TIM2_Init(void)
-{
+/**
+ * @brief TIM2 Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_TIM2_Init(void) {
  8001640:	b580      	push	{r7, lr}
  8001642:	b086      	sub	sp, #24
  8001644:	af00      	add	r7, sp, #0
 
-  /* USER CODE BEGIN TIM2_Init 0 */
+	/* USER CODE BEGIN TIM2_Init 0 */
 
-  /* USER CODE END TIM2_Init 0 */
+	/* USER CODE END TIM2_Init 0 */
 
-  TIM_ClockConfigTypeDef sClockSourceConfig = {0};
+	TIM_ClockConfigTypeDef sClockSourceConfig = { 0 };
  8001646:	f107 0308 	add.w	r3, r7, #8
  800164a:	2200      	movs	r2, #0
  800164c:	601a      	str	r2, [r3, #0]
  800164e:	605a      	str	r2, [r3, #4]
  8001650:	609a      	str	r2, [r3, #8]
  8001652:	60da      	str	r2, [r3, #12]
-  TIM_MasterConfigTypeDef sMasterConfig = {0};
+	TIM_MasterConfigTypeDef sMasterConfig = { 0 };
  8001654:	463b      	mov	r3, r7
  8001656:	2200      	movs	r2, #0
  8001658:	601a      	str	r2, [r3, #0]
  800165a:	605a      	str	r2, [r3, #4]
 
-  /* USER CODE BEGIN TIM2_Init 1 */
+	/* USER CODE BEGIN TIM2_Init 1 */
 
-  /* USER CODE END TIM2_Init 1 */
-  htim2.Instance = TIM2;
+	/* USER CODE END TIM2_Init 1 */
+	htim2.Instance = TIM2;
  800165c:	4b1d      	ldr	r3, [pc, #116]	@ (80016d4 <MX_TIM2_Init+0x94>)
  800165e:	f04f 4280 	mov.w	r2, #1073741824	@ 0x40000000
  8001662:	601a      	str	r2, [r3, #0]
-  htim2.Init.Prescaler = 49;
+	htim2.Init.Prescaler = 49;
  8001664:	4b1b      	ldr	r3, [pc, #108]	@ (80016d4 <MX_TIM2_Init+0x94>)
  8001666:	2231      	movs	r2, #49	@ 0x31
  8001668:	605a      	str	r2, [r3, #4]
-  htim2.Init.CounterMode = TIM_COUNTERMODE_UP;
+	htim2.Init.CounterMode = TIM_COUNTERMODE_UP;
  800166a:	4b1a      	ldr	r3, [pc, #104]	@ (80016d4 <MX_TIM2_Init+0x94>)
  800166c:	2200      	movs	r2, #0
  800166e:	609a      	str	r2, [r3, #8]
-  htim2.Init.Period = 0xFFFFFFFF;
+	htim2.Init.Period = 0xFFFFFFFF;
  8001670:	4b18      	ldr	r3, [pc, #96]	@ (80016d4 <MX_TIM2_Init+0x94>)
  8001672:	f04f 32ff 	mov.w	r2, #4294967295
  8001676:	60da      	str	r2, [r3, #12]
-  htim2.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+	htim2.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
  8001678:	4b16      	ldr	r3, [pc, #88]	@ (80016d4 <MX_TIM2_Init+0x94>)
  800167a:	2200      	movs	r2, #0
  800167c:	611a      	str	r2, [r3, #16]
-  htim2.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+	htim2.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
  800167e:	4b15      	ldr	r3, [pc, #84]	@ (80016d4 <MX_TIM2_Init+0x94>)
  8001680:	2200      	movs	r2, #0
  8001682:	619a      	str	r2, [r3, #24]
-  if (HAL_TIM_Base_Init(&htim2) != HAL_OK)
+	if (HAL_TIM_Base_Init(&htim2) != HAL_OK) {
  8001684:	4813      	ldr	r0, [pc, #76]	@ (80016d4 <MX_TIM2_Init+0x94>)
  8001686:	f002 faf7 	bl	8003c78 <HAL_TIM_Base_Init>
  800168a:	4603      	mov	r3, r0
  800168c:	2b00      	cmp	r3, #0
  800168e:	d001      	beq.n	8001694 <MX_TIM2_Init+0x54>
-  {
-    Error_Handler();
+		Error_Handler();
  8001690:	f000 f858 	bl	8001744 <Error_Handler>
-  }
-  sClockSourceConfig.ClockSource = TIM_CLOCKSOURCE_INTERNAL;
+	}
+	sClockSourceConfig.ClockSource = TIM_CLOCKSOURCE_INTERNAL;
  8001694:	f44f 5380 	mov.w	r3, #4096	@ 0x1000
  8001698:	60bb      	str	r3, [r7, #8]
-  if (HAL_TIM_ConfigClockSource(&htim2, &sClockSourceConfig) != HAL_OK)
+	if (HAL_TIM_ConfigClockSource(&htim2, &sClockSourceConfig) != HAL_OK) {
  800169a:	f107 0308 	add.w	r3, r7, #8
  800169e:	4619      	mov	r1, r3
  80016a0:	480c      	ldr	r0, [pc, #48]	@ (80016d4 <MX_TIM2_Init+0x94>)
@@ -2250,17 +2247,16 @@ static void MX_TIM2_Init(void)
  80016a6:	4603      	mov	r3, r0
  80016a8:	2b00      	cmp	r3, #0
  80016aa:	d001      	beq.n	80016b0 <MX_TIM2_Init+0x70>
-  {
-    Error_Handler();
+		Error_Handler();
  80016ac:	f000 f84a 	bl	8001744 <Error_Handler>
-  }
-  sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+	}
+	sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
  80016b0:	2300      	movs	r3, #0
  80016b2:	603b      	str	r3, [r7, #0]
-  sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+	sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
  80016b4:	2300      	movs	r3, #0
  80016b6:	607b      	str	r3, [r7, #4]
-  if (HAL_TIMEx_MasterConfigSynchronization(&htim2, &sMasterConfig) != HAL_OK)
+	if (HAL_TIMEx_MasterConfigSynchronization(&htim2, &sMasterConfig)
  80016b8:	463b      	mov	r3, r7
  80016ba:	4619      	mov	r1, r3
  80016bc:	4805      	ldr	r0, [pc, #20]	@ (80016d4 <MX_TIM2_Init+0x94>)
@@ -2268,13 +2264,13 @@ static void MX_TIM2_Init(void)
  80016c2:	4603      	mov	r3, r0
  80016c4:	2b00      	cmp	r3, #0
  80016c6:	d001      	beq.n	80016cc <MX_TIM2_Init+0x8c>
-  {
-    Error_Handler();
+			!= HAL_OK) {
+		Error_Handler();
  80016c8:	f000 f83c 	bl	8001744 <Error_Handler>
-  }
-  /* USER CODE BEGIN TIM2_Init 2 */
+	}
+	/* USER CODE BEGIN TIM2_Init 2 */
 
-  /* USER CODE END TIM2_Init 2 */
+	/* USER CODE END TIM2_Init 2 */
 
 }
  80016cc:	bf00      	nop
@@ -2284,20 +2280,20 @@ static void MX_TIM2_Init(void)
  80016d4:	20000258 	.word	0x20000258
 
 080016d8 <MX_GPIO_Init>:
-  * @brief GPIO Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_GPIO_Init(void)
-{
+/**
+ * @brief GPIO Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_GPIO_Init(void) {
  80016d8:	b480      	push	{r7}
  80016da:	b083      	sub	sp, #12
  80016dc:	af00      	add	r7, sp, #0
-  /* USER CODE BEGIN MX_GPIO_Init_1 */
-  /* USER CODE END MX_GPIO_Init_1 */
+	/* USER CODE BEGIN MX_GPIO_Init_1 */
+	/* USER CODE END MX_GPIO_Init_1 */
 
-  /* GPIO Ports Clock Enable */
-  __HAL_RCC_GPIOB_CLK_ENABLE();
+	/* GPIO Ports Clock Enable */
+	__HAL_RCC_GPIOB_CLK_ENABLE();
  80016de:	2300      	movs	r3, #0
  80016e0:	607b      	str	r3, [r7, #4]
  80016e2:	4b09      	ldr	r3, [pc, #36]	@ (8001708 <MX_GPIO_Init+0x30>)
@@ -2311,8 +2307,8 @@ static void MX_GPIO_Init(void)
  80016f6:	607b      	str	r3, [r7, #4]
  80016f8:	687b      	ldr	r3, [r7, #4]
 
-  /* USER CODE BEGIN MX_GPIO_Init_2 */
-  /* USER CODE END MX_GPIO_Init_2 */
+	/* USER CODE BEGIN MX_GPIO_Init_2 */
+	/* USER CODE END MX_GPIO_Init_2 */
 }
  80016fa:	bf00      	nop
  80016fc:	370c      	adds	r7, #12
@@ -2365,12 +2361,12 @@ int _write(int file, char *ptr, int len) {
  8001742:	bd80      	pop	{r7, pc}
 
 08001744 <Error_Handler>:
+
 /**
-  * @brief  This function is executed in case of error occurrence.
-  * @retval None
-  */
-void Error_Handler(void)
-{
+ * @brief  This function is executed in case of error occurrence.
+ * @retval None
+ */
+void Error_Handler(void) {
  8001744:	b480      	push	{r7}
  8001746:	af00      	add	r7, sp, #0
   \details Disables IRQ interrupts by setting special-purpose register PRIMASK.
@@ -2382,7 +2378,7 @@ __STATIC_FORCEINLINE void __disable_irq(void)
  8001748:	b672      	cpsid	i
 }
  800174a:	bf00      	nop
-  /* USER CODE BEGIN Error_Handler_Debug */
+	/* USER CODE BEGIN Error_Handler_Debug */
 	/* User can add his own implementation to report the HAL error return state */
 	__disable_irq();
 	while (1) {

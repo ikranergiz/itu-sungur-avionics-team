@@ -9,7 +9,7 @@
 #define INC_MPU6050_H_
 
 #include "main.h"
-#include "math.h"
+
 
 #define MPU6050_ADDR          (0x68 << 1)
 #define WHO_AM_I              (0X75)
@@ -25,8 +25,6 @@
 #define Gyro_LSB 131.0
 
 #define G 9.80665
-
-
 
 
 

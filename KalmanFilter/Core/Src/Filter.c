@@ -101,6 +101,22 @@ void GetIMU(int16_t *cGyro, int16_t *cAccel) {
 }
 
 
+void GetData(int16_t *rawAccel,int16_t *rawGyro, data* Acc_mps2,data* Gyro_rps)
+{
+	Acc_mps2->x = *rawAccel  / Accel_LSB;
+	rawAccel++;
+	Acc_mps2->y = *rawAccel  / Accel_LSB;
+	rawAccel++;
+	Acc_mps2->z = *rawAccel  / Accel_LSB;
+
+	Gyro_rps->x = (*rawGyro / Gyro_LSB) * M_PI / 180;
+	rawGyro++;
+	Gyro_rps->y = (*rawGyro / Gyro_LSB) * M_PI / 180;
+	rawGyro++;
+	Gyro_rps->z = (*rawGyro / Gyro_LSB) * M_PI / 180;
+
+}
+
 /*
  * @brief changes body frame to world frame
  *
@@ -118,5 +134,22 @@ void BodyF_to_WorldF(euler_angles *input, data *pqr) {
 
 	input->phi += temp.phi * 0.7;
 	input->theta += temp.theta * 0.7;
+}
+
+void EulerAngles(euler_angles *acc_e,euler_angles *gyro_e,euler_angles *gyr_rad_d,data *accel_d,float *dt){
+	acc_e->phi   = atan2f(-accel_d->y,sqrtf(accel_d->x * accel_d->x + accel_d->z * accel_d->z));
+	acc_e->theta = atan2f(-accel_d->x,sqrtf(accel_d->y * accel_d->y+ accel_d->z * accel_d->z));
+
+	gyro_e->phi += gyr_rad_d->phi * *dt;
+	gyro_e->theta += gyr_rad_d->theta * *dt;
+}
+
+void StaticStateFilter(euler_angles *xn_1n_1,euler_angles *measurements,float ftor)
+{
+	float xnn;
+	xnn = xn_1n_1->phi + (measurements->phi - xn_1n_1->phi) / ftor;
+	xn_1n_1->phi = xnn;
+	xnn = xn_1n_1->theta + (measurements->theta - xn_1n_1->theta) / ftor;
+	xn_1n_1->theta = xnn;
 }
 

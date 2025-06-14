@@ -9,6 +9,11 @@
 Gyro_Data gyroOffset;
 Accel_Data AccelOffset;
 
+/*
+ * @brief calculating offset of gyroscope
+ *
+ * @retval none
+ * */
 void Calibrate_Gyro() {
 	int samples = 2000;
 
@@ -34,6 +39,11 @@ void Calibrate_Gyro() {
 
 }
 
+/*
+ * @brief calculating offset of accelerometer
+ *
+ * @retval none
+ * */
 void Calibrate_Accel() {
 	int samples = 2000;
 
@@ -63,6 +73,15 @@ void Calibrate_Accel() {
 
 }
 
+/*
+ * @brief substracts offset value from raw data
+ *
+ * @param cGyro raw gyro data
+ *
+ * @param cAccel raw Accelero Data
+ *
+ * @retval none
+ * */
 void get_IMU(int16_t *gyro, int16_t *accel) {
 	*(gyro++) -= gyroOffset.gyroX;
 	*(gyro++) -= gyroOffset.gyroY;
@@ -70,7 +89,21 @@ void get_IMU(int16_t *gyro, int16_t *accel) {
 
 }
 
-//converting the sensor frame to world frame
+/*
+ * @brief predicts current state
+ *
+ * @param p gyro rate through x axis
+ *
+ * @param q gyro rate through y axis
+ *
+ * @param r gyro rate through z axis
+ *
+ * @param ekf contains values and matrices for kalman formulas
+ *
+ * @param dt delta time
+ *
+ * @retval none
+ * */
 void KalmanFilter_Predict(float p, float q, float r, Kalman *ekf, float dt) {
 	//converting body frame to world frame
 	//gyroscope model f(x,u)
@@ -107,6 +140,21 @@ void KalmanFilter_Predict(float p, float q, float r, Kalman *ekf, float dt) {
 }
 ;
 
+/*
+ * @brief updates state according to measurements
+ *
+ * @param ax acceleration through x axis
+ *
+ * @param ay acceleration through y axis
+ *
+ * @param az acceleration through z axis
+ *
+ * @param ekf contains values and matrices for kalman formulas
+ *
+ * @param dt delta time
+ *
+ * @retval none
+ * */
 void KalmanFilter_Update(float ax, float ay, float az, Kalman *ekf, float dt) {
 	//accelerometer model h(x,u)
 	float h[3] = { g_t * sin(ekf->theta), -1 * g_t * cos(ekf->theta)
