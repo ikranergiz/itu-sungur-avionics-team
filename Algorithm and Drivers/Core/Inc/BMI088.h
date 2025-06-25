@@ -99,10 +99,22 @@ typedef struct{
 
 }BMI088_TypeDef;
 
+typedef struct{
+	float accx;
+	float accy;
+	float accz;
+}Accel_t;
+
+typedef struct{
+	float roll;
+	float pitch;
+	float yaw;
+}Gyro_t;
+
 
 void BMI088_Init(BMI088_TypeDef *BMI);
-void BMI088_Accel_ReadRawData(uint16_t* rawAccelData);
-void BMI088_Gyro_ReadRawData(uint16_t* rawGyroData);
-void GetData(uint16_t* Accel,uint16_t* Gyro);
+HAL_StatusTypeDef BMI088_Accel_ReadRawData(uint16_t* rawAccelData);
+HAL_StatusTypeDef BMI088_Gyro_ReadRawData(uint16_t* rawGyroData);
+void GetData(uint16_t* Accel,uint16_t* Gyro,Accel_t *finAccel,Gyro_t * finGyro);
 
 #endif /* INC_BMI088_H_ */

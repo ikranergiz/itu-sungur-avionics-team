@@ -1,4 +1,4 @@
-../Core/Src/BMI088.c:22:6:BMI088_Init	40	static
-../Core/Src/BMI088.c:62:6:BMI088_Accel_ReadRawData	40	static
-../Core/Src/BMI088.c:79:6:BMI088_Gyro_ReadRawData	40	static
-../Core/Src/BMI088.c:97:6:GetData	16	static
+../Core/Src/BMI088.c:23:6:BMI088_Init	40	static
+../Core/Src/BMI088.c:63:19:BMI088_Accel_ReadRawData	40	static
+../Core/Src/BMI088.c:81:19:BMI088_Gyro_ReadRawData	40	static
+../Core/Src/BMI088.c:100:6:GetData	24	static

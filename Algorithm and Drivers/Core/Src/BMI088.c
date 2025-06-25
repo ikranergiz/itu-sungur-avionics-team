@@ -7,6 +7,7 @@
 #include "BMI088.h"
 
 extern I2C_HandleTypeDef hi2c1;
+HAL_StatusTypeDef sts;
 
 /*
  * @brief Initialization of BMI088
@@ -59,14 +60,15 @@ void BMI088_Init(BMI088_TypeDef *BMI) {
  *
  * @retval none
  * */
-void BMI088_Accel_ReadRawData(uint16_t *rawAccelData) {
+HAL_StatusTypeDef BMI088_Accel_ReadRawData(uint16_t *rawAccelData) {
 	uint8_t recData[6] = { };
-	HAL_I2C_Mem_Read(&hi2c1, BMI088_ACC_ADDR, BMI088_ACC_DATA_R, 1, recData, 6,100);
+	sts = HAL_I2C_Mem_Read(&hi2c1, BMI088_ACC_ADDR, BMI088_ACC_DATA_R, 1, recData, 6,100);
 	*rawAccelData = (recData[1] << 8) | recData[0];
 	rawAccelData++;
 	*rawAccelData = (recData[3] << 8) | recData[2];
 	rawAccelData++;
 	*rawAccelData = (recData[5] << 8) | recData[4];
+	return sts;
 }
 
 /*
@@ -76,14 +78,15 @@ void BMI088_Accel_ReadRawData(uint16_t *rawAccelData) {
  *
  * @retval none
  * */
-void BMI088_Gyro_ReadRawData(uint16_t *rawGyroData) {
+HAL_StatusTypeDef BMI088_Gyro_ReadRawData(uint16_t *rawGyroData) {
 	uint8_t recData[6] = { };
-	HAL_I2C_Mem_Read(&hi2c1, BMI088_GYRO_ADDR, BMI088_GYRO_DATA_R, 1, recData, 6, 100);
+	sts = HAL_I2C_Mem_Read(&hi2c1, BMI088_GYRO_ADDR, BMI088_GYRO_DATA_R, 1, recData, 6, 100);
 	*rawGyroData = (recData[1] << 8) | recData[0];
 	rawGyroData++;
 	*rawGyroData = (recData[3] << 8) | recData[2];
 	rawGyroData++;
 	*rawGyroData = (recData[5] << 8) | recData[4];
+	return sts;
 }
 
 
@@ -94,19 +97,17 @@ void BMI088_Gyro_ReadRawData(uint16_t *rawGyroData) {
  *
  * @retval none
  * */
-void GetData(uint16_t* Accel,uint16_t* Gyro)
+void GetData(uint16_t* Accel,uint16_t* Gyro,Accel_t *finAccel,Gyro_t * finGyro)
 {
 	//converts gyro data dps from LSB
-	*(Gyro++) /= BMI088_GYRO_LSB;
-	*(Gyro++) /= BMI088_GYRO_LSB;
-	*Gyro /= BMI088_GYRO_LSB;
+	finGyro->pitch /= BMI088_GYRO_LSB;
+	finGyro->roll /= BMI088_GYRO_LSB;
+	finGyro->yaw /= BMI088_GYRO_LSB;
 
 	//gets accel data in milig according to datasheet
-	*Accel = *Accel / 32768 * 1000 * powf(2,(float)0x03 + 1) * 1.5;
-	Accel++;
-	*Accel = *Accel / 32768 * 1000 * powf(2,(float)0x03 + 1) * 1.5;
-	Accel++;
-	*Accel = *Accel / 32768 * 1000 * powf(2,(float)0x03 + 1) * 1.5;
+	finAccel->accx = *Accel / 32768 * 1000 * powf(2,(float)0x03 + 1) * 1.5;
+	finAccel->accy= *Accel / 32768 * 1000 * powf(2,(float)0x03 + 1) * 1.5;
+	finAccel->accz = *Accel / 32768 * 1000 * powf(2,(float)0x03 + 1) * 1.5;
 
 }
 

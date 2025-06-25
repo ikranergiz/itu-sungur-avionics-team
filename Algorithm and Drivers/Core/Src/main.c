@@ -44,9 +44,17 @@ I2C_HandleTypeDef hi2c1;
 I2C_HandleTypeDef hi2c2;
 
 UART_HandleTypeDef huart4;
+UART_HandleTypeDef huart5;
 
 /* USER CODE BEGIN PV */
-HAL_StatusTypeDef status;
+HAL_StatusTypeDef BMI088_status = HAL_ERROR;
+RocketStatus_TypeDef first = NOT_READY_TO_FIRE,second = NOT_READY_TO_FIRE;
+uint8_t testCommand[5] = {};
+TestFlag_t flag = STOP;
+TestData_t SensorTestData;
+Accel_t accel_milig;
+Gyro_t gyro_dps;
+
 uint16_t Accel[3];
 uint16_t Gyro[3];
 char buffer[70];
@@ -59,6 +67,7 @@ static void MX_GPIO_Init(void);
 static void MX_I2C1_Init(void);
 static void MX_I2C2_Init(void);
 static void MX_UART4_Init(void);
+static void MX_UART5_Init(void);
 /* USER CODE BEGIN PFP */
 
 /* USER CODE END PFP */
@@ -100,6 +109,7 @@ int main(void)
   MX_I2C1_Init();
   MX_I2C2_Init();
   MX_UART4_Init();
+  MX_UART5_Init();
   /* USER CODE BEGIN 2 */
 
 	//BMI088_Init();
@@ -107,27 +117,46 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-	while (1) {
+	while (HAL_OK == BMI088_status) {
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+		//does any data come from rs232
+
+		if(flag == STOP){
+			HAL_UART_Receive(&huart5, testCommand, 5, 100);
+			DoesTestStarted(&flag,testCommand);
+			if(flag == SIT_START){
+				SITMode(&flag,&SensorTestData);
+
+			}
+			else if(flag == SUT_START){
+				//SUTMode();
+			}
+		}
+
+
 		//gets raw gyro and acceleration data
-		BMI088_Accel_ReadRawData(Accel);
-		BMI088_Gyro_ReadRawData(Gyro);
+		if (HAL_OK == BMI088_Accel_ReadRawData(Accel) && HAL_OK == BMI088_Gyro_ReadRawData(Gyro)) {
+			BMI088_status = HAL_OK;
+			//converts raw data to dps and milig
+			GetData(Accel, Gyro,&accel_milig,&gyro_dps);
 
-		//converts raw data to dps and milig
-		GetData(Accel, Gyro);
+			//calibration before kalman here
 
-		//gets a line with datas to parse
-		GPS_GetRawLine(buffer);
+			//kalman will be applied here
 
-		//parses data and stores it in GPSdata
-		ParseData(buffer);
-		GPSInit(&GPSdata, buffer);
+			if(NOT_READY_TO_FIRE == first){
 
 
+			}
 
+		}
+		//else?
 
+		//reading bme data here
+
+		//reading gps data here
 
 	}
   /* USER CODE END 3 */
@@ -281,6 +310,39 @@ static void MX_UART4_Init(void)
 }
 
 /**
+  * @brief UART5 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_UART5_Init(void)
+{
+
+  /* USER CODE BEGIN UART5_Init 0 */
+
+  /* USER CODE END UART5_Init 0 */
+
+  /* USER CODE BEGIN UART5_Init 1 */
+
+  /* USER CODE END UART5_Init 1 */
+  huart5.Instance = UART5;
+  huart5.Init.BaudRate = 115200;
+  huart5.Init.WordLength = UART_WORDLENGTH_8B;
+  huart5.Init.StopBits = UART_STOPBITS_1;
+  huart5.Init.Parity = UART_PARITY_NONE;
+  huart5.Init.Mode = UART_MODE_TX_RX;
+  huart5.Init.HwFlowCtl = UART_HWCONTROL_NONE;
+  huart5.Init.OverSampling = UART_OVERSAMPLING_16;
+  if (HAL_UART_Init(&huart5) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN UART5_Init 2 */
+
+  /* USER CODE END UART5_Init 2 */
+
+}
+
+/**
   * @brief GPIO Initialization Function
   * @param None
   * @retval None
@@ -294,6 +356,8 @@ static void MX_GPIO_Init(void)
   /* GPIO Ports Clock Enable */
   __HAL_RCC_GPIOA_CLK_ENABLE();
   __HAL_RCC_GPIOB_CLK_ENABLE();
+  __HAL_RCC_GPIOC_CLK_ENABLE();
+  __HAL_RCC_GPIOD_CLK_ENABLE();
 
   /* USER CODE BEGIN MX_GPIO_Init_2 */
 

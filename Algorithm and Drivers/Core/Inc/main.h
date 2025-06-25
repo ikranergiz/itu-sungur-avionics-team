@@ -33,13 +33,17 @@ extern "C" {
 /* USER CODE BEGIN Includes */
 #include "BMI088.h"
 #include "NEO_6M.h"
+#include "SIT_SUT.h"
 #include "math.h"
 #include "stdio.h"
 /* USER CODE END Includes */
 
 /* Exported types ------------------------------------------------------------*/
 /* USER CODE BEGIN ET */
-
+typedef enum{
+	READY_TO_FIRE,
+	NOT_READY_TO_FIRE
+}RocketStatus_TypeDef;
 /* USER CODE END ET */
 
 /* Exported constants --------------------------------------------------------*/
