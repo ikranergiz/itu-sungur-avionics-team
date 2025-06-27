@@ -65,16 +65,16 @@ class MPU9250:
         # ±1000°/s için 32.8
         # ±2000°/s için 16.4
         if sayı == 250:
-        return 131.0
+            return 131.0
         
-      elif sayı == 500:
-        return 65.5
+        elif sayı == 500:
+            return 65.5
     
-      elif sayı == 1000:
-        return 32.8
+        elif sayı == 1000:
+            return 32.8
      
-      elif sayı == 2000:
-        return 16.4
+        elif sayı == 2000:
+            return 16.4
 
 
 power_mgmt_1 = 0x6b
