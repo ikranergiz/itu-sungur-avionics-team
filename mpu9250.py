@@ -1,11 +1,6 @@
 import smbus
 import math
 import time
-from gpiozero import Buzzer
-
-power_mgmt_1 = 0x6b
-power_mgmt_2 = 0x6c
-buzzer = Buzzer(15)
 
 def read_byte(address,adr):
     return bus.read_byte_data(address, adr)
@@ -47,7 +42,8 @@ def get_yaw(mag_x, mag_y):
     return yaw_degrees
 
 
-
+power_mgmt_1 = 0x6b
+power_mgmt_2 = 0x6c
 bus = smbus.SMBus(1)
 MPU_address = 0x68     # MPU9250'nin I2C adresi
 AK8963_address = 0x0C  # Manyetometre (AK8963) I2C adresi
