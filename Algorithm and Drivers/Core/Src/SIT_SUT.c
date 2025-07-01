@@ -8,7 +8,7 @@
 
 extern UART_HandleTypeDef huart5;
 
-
+//works properly, tested
 /*@brief DoesTestStarted checks if any SIT or SUT has started
  *
  * @param test pointer to test flag
@@ -27,6 +27,7 @@ void DoesTestStarted(TestFlag_t *test,uint8_t *cmd){
 	}
 }
 
+//works properly, tested
 /* @brief IsStop checks if any test should be stopped
  *
  * @param flag pointer to flag that keeps test situation
@@ -48,6 +49,7 @@ uint8_t CheckSumCalc()
 
 }
 
+//works properly tested
 /* @brief SITdataConverter converts SITdata struct to array
  * which will be send to rs232 port
  *
@@ -84,7 +86,7 @@ void SITdataConverter(TestData_t *convert, uint8_t* arr)
 	arr[15] = temp.array[2];
 	arr[16] = temp.array[3];
 
-	temp.sayi_f32 = convert->accel.accy;
+	temp.sayi_f32 = convert->accel.accz;
 	arr[17] = temp.array[0];
 	arr[18] = temp.array[1];
 	arr[19] = temp.array[2];
@@ -114,6 +116,7 @@ void SITdataConverter(TestData_t *convert, uint8_t* arr)
 
 }
 
+//works properly tested
 /* @brief SUTdataConverter converts array to TestData_t
  *
  * @param convert pointer to struct which will be send

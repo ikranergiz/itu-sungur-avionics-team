@@ -1,3 +1,4 @@
+"./Core/Src/BME280.o"
 "./Core/Src/BMI088.o"
 "./Core/Src/NEO6M.o"
 "./Core/Src/SIT_SUT.o"

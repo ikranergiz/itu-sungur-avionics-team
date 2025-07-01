@@ -27,7 +27,8 @@ Core/Src/BMI088.o: ../Core/Src/BMI088.c ../Core/Inc/BMI088.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr_ex.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h \
- ../Core/Inc/BMI088.h ../Core/Inc/NEO_6M.h ../Core/Inc/SIT_SUT.h
+ ../Core/Inc/BMI088.h ../Core/Inc/BME280.h ../Core/Inc/NEO_6M.h \
+ ../Core/Inc/SIT_SUT.h
 ../Core/Inc/BMI088.h:
 ../Core/Inc/main.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:
@@ -59,5 +60,6 @@ Core/Src/BMI088.o: ../Core/Src/BMI088.c ../Core/Inc/BMI088.h \
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr_ex.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h:
 ../Core/Inc/BMI088.h:
+../Core/Inc/BME280.h:
 ../Core/Inc/NEO_6M.h:
 ../Core/Inc/SIT_SUT.h:

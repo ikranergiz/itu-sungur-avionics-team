@@ -32,6 +32,7 @@ extern "C" {
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "BMI088.h"
+#include "BME280.h"
 #include "NEO_6M.h"
 #include "SIT_SUT.h"
 #include "math.h"
