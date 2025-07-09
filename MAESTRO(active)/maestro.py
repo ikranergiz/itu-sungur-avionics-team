@@ -1,24 +1,26 @@
 import serial, time
 import pigpio
 
+
 class Maestro:
-    CMD_SET_TARGET = 0x84        
+    CMD_SET_TARGET = 0x84
+
     def __init__(self,
                  serial_dev="/dev/ttyAMA0",
                  baud=9600,
-                 min_us=1000, max_us=2000,
+                 min_us=800, max_us=2200,
                  channels=(0, 1, 2, 3)):
-        self.ser        = serial.Serial(serial_dev, baud, timeout=1)
-        self.min_us     = min_us
-        self.max_us     = max_us
-        self.channels   = channels        # flexible list
-        self.pi         = pigpio.pi()     #can be used
+        self.ser = serial.Serial(serial_dev, baud, timeout=1)
+        self.min_us = min_us
+        self.max_us = max_us
+        self.channels = channels  # flexible list
+        self.pi = pigpio.pi()  # can be used
 
     # ---------- auxilary ---------------------------------------------
     def _angle_to_target(self, angle):
-        angle  = max(0, min(180, angle))
-        us     = self.min_us + (angle / 180) * (self.max_us - self.min_us)#PWM
-        return int(us * 4)  #Maestro unit
+        angle = max(0, min(180, angle))
+        us = self.min_us + (angle / 180) * (self.max_us - self.min_us)  # PWM
+        return int(us * 4)  # Maestro unit
 
     def _write_target(self, ch, target):
         target = max(0, min(16383, target))
@@ -35,18 +37,12 @@ class Maestro:
         for ch, ang in zip(self.channels, angles):
             self.write_angle(ch, ang)
 
-    # ---------- YENİ: akıcı geçiş (ramp) -----------------------------
+    # ----------  -----------------------------
     def ramp(self, target_angles, duration=1.0, steps=50, easing=None):
-        """
-        target_angles : targets angle list
-        duration      : total time
-        steps         : steps=50 → 20ms frequency
-        easing(t)     : opsiyonel 0-1 → 0-1 fonks (ör. sin, lambda t:t*t)
-        """
+
         if len(target_angles) != len(self.channels):
             raise ValueError("Target list length must match channel list")
 
-        # Basit başlangıç: ilk açıları 0 varsayıyoruz.
         start_angles = [0.0] * len(self.channels)
 
         for i in range(steps + 1):
