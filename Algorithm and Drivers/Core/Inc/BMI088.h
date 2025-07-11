@@ -81,10 +81,12 @@
 #define GYRO_RANGE_250        0x03/*Gyroscope measurement range is 250  dps 131.072LSB*/
 #define GYRO_RANGE_125        0x04/*Gyroscope measurement range is 125  dps 262.144LSB*/
 
-//@defgroup Accel_Power_Mode_P power mode of gyroscope
+//@defgroup Gyro_Power_Mode_P power mode of gyroscope
 #define GYRO_POWERM_NORMAL_MODE 0x00
 #define GYRO_POWERM_SUSPEND_MODE 0x80
 #define GYRO_POWERM_DEEP_SUSPEND_MODE 0x20
+
+#define G_accel 9.8f
 
 typedef struct{
 	uint8_t AccPowerControl;/*@defgroup Accel_ON_OFF_P      */
@@ -95,7 +97,7 @@ typedef struct{
 
 	uint8_t GyroRange;      /*@defgroup Gyro_Range_P         */
 	uint8_t GyroBandwithODR;/*@defgroup Gyro_Bandwidth_ODR_P */
-	uint8_t GyroPowerMode;  /*@defgroup Accel_Power_Mode_P   */
+	uint8_t GyroPowerMode;  /*@defgroup Gyro_Power_Mode_P   */
 
 }BMI088_TypeDef;
 
@@ -113,8 +115,8 @@ typedef struct{
 
 
 void BMI088_Init(BMI088_TypeDef *BMI);
-HAL_StatusTypeDef BMI088_Accel_ReadRawData(uint16_t* rawAccelData);
-HAL_StatusTypeDef BMI088_Gyro_ReadRawData(uint16_t* rawGyroData);
-void GetData(uint16_t* Accel,uint16_t* Gyro,Accel_t *finAccel,Gyro_t * finGyro);
+HAL_StatusTypeDef BMI088_Accel_ProcessRecData(int16_t* rawAccelData,uint8_t* recAccel);
+HAL_StatusTypeDef BMI088_Gyro_ProcessRecData(int16_t* rawGyroData,uint8_t* recGyro);
+void GetData(int16_t* Accel,int16_t* Gyro,Accel_t *finAccel,Gyro_t * finGyro);
 
 #endif /* INC_BMI088_H_ */

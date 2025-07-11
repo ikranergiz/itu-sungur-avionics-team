@@ -135,11 +135,13 @@ typedef struct{
 void BME280_Init(BME_Init *Init);
 void BME280_GetDigs(BME280_Digs *digs,BME280_Hum_Digs *HumDigs);
 
-void BME280_ReadTempVal(BME280_Digs *digs, float *tmp);
-void BME280_ReadPressVal(BME280_Digs *digs,float *altit);
+void BME280_ReadTempVal(BME280_Digs *digs, float *tmp,uint8_t *recTemp);
+void BME280_ReadPressVal(BME280_Digs *digs,float *press,uint8_t *recPress);
 void BME280_ReadHumidVal(BME280_Digs *digs,BME280_Hum_Digs *HumDigs,float *humid);
 
 HAL_StatusTypeDef IsBME280ReadyToRead();
+
+void PressuretoAltitude(float *t0,float *p0,float *altit,float *pressure);
 
 
 #endif /* INC_BME280_H_ */

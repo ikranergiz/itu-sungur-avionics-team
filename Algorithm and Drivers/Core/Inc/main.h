@@ -31,10 +31,9 @@ extern "C" {
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "SIT_SUT.h"
 #include "BMI088.h"
 #include "BME280.h"
-#include "NEO_6M.h"
-#include "SIT_SUT.h"
 #include "math.h"
 #include "stdio.h"
 /* USER CODE END Includes */

@@ -60,14 +60,22 @@ void BMI088_Init(BMI088_TypeDef *BMI) {
  *
  * @retval none
  * */
-HAL_StatusTypeDef BMI088_Accel_ReadRawData(uint16_t *rawAccelData) {
-	uint8_t recData[6] = { };
-	sts = HAL_I2C_Mem_Read(&hi2c1, BMI088_ACC_ADDR, BMI088_ACC_DATA_R, 1, recData, 6,100);
-	*rawAccelData = (recData[1] << 8) | recData[0];
-	rawAccelData++;
-	*rawAccelData = (recData[3] << 8) | recData[2];
-	rawAccelData++;
-	*rawAccelData = (recData[5] << 8) | recData[4];
+HAL_StatusTypeDef BMI088_Accel_ProcessRecData(int16_t *rawAccelData,uint8_t* recAccel) {
+	uint8_t recData[6];
+	if(recAccel ==NULL){
+		sts = HAL_I2C_Mem_Read(&hi2c1, BMI088_ACC_ADDR, BMI088_ACC_DATA_R, 1, recData, 6,100);
+	}
+	else{
+		recData[0] = recAccel[0];
+		recData[1] = recAccel[1];
+		recData[2] = recAccel[2];
+		recData[3] = recAccel[3];
+		recData[4] = recAccel[4];
+		recData[5] = recAccel[5];
+	}
+	rawAccelData[0] = (recData[1] << 8) | recData[0];
+	rawAccelData[1] = (recData[3] << 8) | recData[2];
+	rawAccelData[2] = (recData[5] << 8) | recData[4];
 	return sts;
 }
 
@@ -78,9 +86,19 @@ HAL_StatusTypeDef BMI088_Accel_ReadRawData(uint16_t *rawAccelData) {
  *
  * @retval none
  * */
-HAL_StatusTypeDef BMI088_Gyro_ReadRawData(uint16_t *rawGyroData) {
-	uint8_t recData[6] = { };
-	sts = HAL_I2C_Mem_Read(&hi2c1, BMI088_GYRO_ADDR, BMI088_GYRO_DATA_R, 1, recData, 6, 100);
+HAL_StatusTypeDef BMI088_Gyro_ProcessRecData(int16_t *rawGyroData,uint8_t* recGyro) {
+	uint8_t recData[6];
+	if(recGyro == NULL){
+		sts = HAL_I2C_Mem_Read(&hi2c1, BMI088_GYRO_ADDR, BMI088_GYRO_DATA_R, 1, recData, 6, 100);
+	}
+	else{
+		recData[0] = recGyro[0];
+		recData[1] = recGyro[1];
+		recData[2] = recGyro[2];
+		recData[3] = recGyro[3];
+		recData[4] = recGyro[4];
+		recData[5] = recGyro[5];
+	}
 	*rawGyroData = (recData[1] << 8) | recData[0];
 	rawGyroData++;
 	*rawGyroData = (recData[3] << 8) | recData[2];
@@ -97,7 +115,7 @@ HAL_StatusTypeDef BMI088_Gyro_ReadRawData(uint16_t *rawGyroData) {
  *
  * @retval none
  * */
-void GetData(uint16_t* Accel,uint16_t* Gyro,Accel_t *finAccel,Gyro_t * finGyro)
+void GetData(int16_t* Accel,int16_t* Gyro,Accel_t *finAccel,Gyro_t *finGyro)
 {
 	//converts gyro data dps from LSB
 	finGyro->pitch /= BMI088_GYRO_LSB;
@@ -108,6 +126,11 @@ void GetData(uint16_t* Accel,uint16_t* Gyro,Accel_t *finAccel,Gyro_t * finGyro)
 	finAccel->accx = *Accel / 32768 * 1000 * powf(2,(float)0x03 + 1) * 1.5;
 	finAccel->accy= *Accel / 32768 * 1000 * powf(2,(float)0x03 + 1) * 1.5;
 	finAccel->accz = *Accel / 32768 * 1000 * powf(2,(float)0x03 + 1) * 1.5;
+
+	//conversion of milig to m2ps
+	finAccel->accx *= 1000 * G_accel;
+	finAccel->accy *= 1000 * G_accel;
+	finAccel->accz *= 1000 * G_accel;
 
 }
 

@@ -5,8 +5,22 @@
  *      Author: AYŞENUR
  */
 #include "SIT_SUT.h"
+#include "main.h"
+
 
 extern UART_HandleTypeDef huart5;
+extern I2C_HandleTypeDef hi2c1;
+extern I2C_HandleTypeDef hi2c2;
+extern BME280_Digs digs;
+extern Accel_t accel_m2ps;
+extern Gyro_t gyro_dps;
+
+HAL_StatusTypeDef ReadSensors(uint8_t *recPress,uint8_t *recTemp,uint8_t *recAccel,uint8_t *recGyro){
+	HAL_StatusTypeDef sensorsStatus;
+	sensorsStatus = HAL_I2C_Mem_Read_DMA(&hi2c2, BME280ADDR, BME280_Temp_R, 1, recTemp, 3);
+	//sensorsStatus = HAL_I2C_Mem_Read_DMA(&hi2c1, BMI088_ACC_ADDR, BMI088_ACC_DATA_R, 1, recAccel, 6);
+	return sensorsStatus;
+}
 
 //works properly, tested
 /*@brief DoesTestStarted checks if any SIT or SUT has started
@@ -74,37 +88,37 @@ void SITdataConverter(TestData_t *convert, uint8_t* arr)
 	arr[7] = temp.array[2];
 	arr[8] = temp.array[3];
 
-	temp.sayi_f32 = convert->accel.accx;
+	temp.sayi_f32 = accel_m2ps.accx;
 	arr[9]  = temp.array[0];
 	arr[10] = temp.array[1];
 	arr[11] = temp.array[2];
 	arr[12] = temp.array[3];
 
-	temp.sayi_f32 = convert->accel.accy;
+	temp.sayi_f32 = accel_m2ps.accy;
 	arr[13] = temp.array[0];
 	arr[14] = temp.array[1];
 	arr[15] = temp.array[2];
 	arr[16] = temp.array[3];
 
-	temp.sayi_f32 = convert->accel.accz;
+	temp.sayi_f32 = accel_m2ps.accz;
 	arr[17] = temp.array[0];
 	arr[18] = temp.array[1];
 	arr[19] = temp.array[2];
 	arr[20] = temp.array[3];
 
-	temp.sayi_f32 = convert->gyro.roll;
+	temp.sayi_f32 = gyro_dps.roll;
 	arr[21] = temp.array[0];
 	arr[22] = temp.array[1];
 	arr[23] = temp.array[2];
 	arr[24] = temp.array[3];
 
-	temp.sayi_f32 = convert->gyro.pitch;
+	temp.sayi_f32 = gyro_dps.pitch;
 	arr[25] = temp.array[0];
 	arr[26] = temp.array[1];
 	arr[27] = temp.array[2];
 	arr[28] = temp.array[3];
 
-	temp.sayi_f32 = convert->gyro.yaw;
+	temp.sayi_f32 = gyro_dps.yaw;
 	arr[29] = temp.array[0];
 	arr[30] = temp.array[1];
 	arr[31] = temp.array[2];
@@ -144,37 +158,37 @@ void SUTdataConverter(TestData_t *convert, uint8_t* arr){
 	temp.array[1] = arr[10];
 	temp.array[2] = arr[11];
 	temp.array[3] = arr[12];
-	convert->accel.accx = temp.sayi_f32;
+	accel_m2ps.accx = temp.sayi_f32;
 
 	temp.array[0] = arr[13];
 	temp.array[1] = arr[14];
 	temp.array[2] = arr[15];
 	temp.array[3] = arr[16];
-	convert->accel.accy = temp.sayi_f32;
+	accel_m2ps.accy = temp.sayi_f32;
 
 	temp.array[0] = arr[17];
 	temp.array[1] = arr[18];
 	temp.array[2] = arr[19];
 	temp.array[3] = arr[20];
-	convert->accel.accz = temp.sayi_f32;
+	accel_m2ps.accz = temp.sayi_f32;
 
 	temp.array[0] = arr[21];
 	temp.array[1] = arr[22];
 	temp.array[2] = arr[23];
 	temp.array[3] = arr[24];
-	convert->gyro.roll = temp.sayi_f32;
+	gyro_dps.roll = temp.sayi_f32;
 
 	temp.array[0] = arr[25];
 	temp.array[1] = arr[26];
 	temp.array[2] = arr[27];
 	temp.array[3] = arr[28];
-	convert->gyro.pitch = temp.sayi_f32;
+	gyro_dps.pitch = temp.sayi_f32;
 
 	temp.array[0] = arr[29];
 	temp.array[1] = arr[30];
 	temp.array[2] = arr[31];
 	temp.array[3] = arr[32];
-	convert->gyro.yaw = temp.sayi_f32;
+	gyro_dps.yaw = temp.sayi_f32;
 
 	convert->checksum = arr[33];
 	convert->footer1 = arr[34];
@@ -188,13 +202,20 @@ void SUTdataConverter(TestData_t *convert, uint8_t* arr){
  * @param InitSITdata pointer to struct that keeps data
  * */
 void SITMode(TestFlag_t *test,TestData_t *InitSITdata){
-	uint16_t accel[3],gyro[3];
+	//bu değişkenleri azaltmanın bir yolu yok mu ya
+	uint8_t rec_accel[6],rec_gyro[6],rec_press[3],rec_temp[3];
+	int16_t accel[3],gyro[3];
 	uint8_t datatosend[36];
+	float altitude;
 
 	while(*test == SIT_START){
-		BMI088_Accel_ReadRawData(accel);
-		BMI088_Gyro_ReadRawData(gyro);
-		GetData(accel, gyro,&(InitSITdata->accel),&(InitSITdata->gyro));
+		/**************get datas from sensors**************/
+		ReadSensors(rec_press, rec_temp, rec_accel, rec_gyro);
+		BMI088_Accel_ProcessRecData(accel,rec_accel);
+		BMI088_Gyro_ProcessRecData(gyro,rec_gyro);
+		GetData(accel, gyro,&accel_m2ps,&gyro_dps);
+
+		BME280_ReadPressVal(&digs,&altitude, rec_press);
 
 		//getting euler angles by gyro here
 
@@ -219,12 +240,15 @@ void SITMode(TestFlag_t *test,TestData_t *InitSITdata){
  * */
 void SUTMode(TestFlag_t *test){
 	uint8_t arr[34];
-	TestData_t str;
-	while(*test == SUT_START){
-		HAL_UART_Receive(&huart5, arr, 36, 500);
-		SUTdataConverter(&str,arr);
+	uint8_t dataToSend[2];
+	int counter = -1;
+	uint32_t startTime = HAL_GetTick(),currentTime;
 
-		//rocket algorithm
+
+		HAL_UART_Transmit(&huart5, dataToSend, 2, 100);
+
+		//bit sending to rs232 port
+
 	}
 
 
