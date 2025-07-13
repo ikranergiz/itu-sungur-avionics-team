@@ -7,9 +7,15 @@ import time
 SET_TARGET_HEADER = 0x84  # Set Target command header
 SET_ACCELERATION_HEADER = 0x89  # Set Acceleration command header
 GET_ERROR_HEADER = 0xA1  # Get Error command header
+GET_POSITION_HEADER = 0x90  # Get Position command header
 
 MIN_TARGET = 800 * 4  # Minimum pulse width in microseconds
 MAX_TARGET = 2200 * 4  # Maximum pulse width in microseconds
+
+MIN_ANGLE = 0  # Minimum angle in degrees
+MAX_ANGLE = 160  # Maximum angle in degrees     
+
+# "/dev/ttyAMA0" is hardware UART on Raspberry Pi 5 
 
 class Maestro:
     
@@ -21,12 +27,14 @@ class Maestro:
         self.ser = serial.Serial(serial_dev, baud, timeout=1)
         self.min_target = min_target
         self.max_target = max_target
+        self.max_angle = MAX_ANGLE
+        self.min_angle = MIN_ANGLE
         self.baud = baud
         self.channels = channels
 
     @property
     def channel_count(self):
-        return 6  # Örnek: 6 kanallı Maestro
+        return 6  # 6 channels Maestro
     
     @staticmethod
     def _mask_target(target):
@@ -42,11 +50,29 @@ class Maestro:
         else:
             return True
 
-    def is_channel_valid(self, channel):
+    def _is_channel_valid(self, channel):
         """Check if the channel is valid."""
         return channel in self.channels
     
-    def set_target(self, channel, target):   
+    def set_angle(self, channel, angle):
+        """
+        Set the servo angle in degrees.
+        The angle is converted to a target position in microseconds.
+        """
+        if not self.__is_channel_valid(channel):
+            raise ValueError(f"Invalid channel: {channel}. Valid channels are: {self.channels}")
+        if not self._validate_range(angle, self.min_angle, self.max_angle, "angle"):
+            raise ValueError(f"Angle must be between {self.min_angle} and {self.max_angle}, got {angle}.")
+        target = self._angle_to_target(angle)
+        self._set_target(channel, target)
+
+    def _angle_to_target(self, angle):
+        """
+        Convert an angle in degrees to a target position in microseconds.
+        """
+        return int((angle / self.max_angle) * (self.max_target - self.min_target) + self.min_target) * 4  # Convert to microseconds
+
+    def _set_target(self, channel, target):
         """
         Set the servo target position in units of 0.25 microseconds.
         For example, for 1500us, pass 1500*4 = 6000.
@@ -54,7 +80,7 @@ class Maestro:
         # 0x84 (("Set Target")), <header> <channel>, <target LSB>, <target MSB>
         # target: 0-16383 maestro limit
 
-        if not self.is_channel_valid(channel):
+        if not self._is_channel_valid(channel):
             raise ValueError(f"Invalid channel: {channel}. Valid channels are: {self.channels}")
         if not self._validate_range(target, self.min_target, self.max_target, "target"):
             raise ValueError(f"Target must be between {self.min_target} and {self.max_target}, got {target}.")
@@ -64,7 +90,7 @@ class Maestro:
         self.ser.write(cmd)
 
     def set_acceleration(self, channel, accel):
-        if not self.is_channel_valid(channel):
+        if not self._is_channel_valid(channel):
             raise ValueError(f"Invalid channel: {channel}. Valid channels are: {self.channels}")
         if not (0 <= accel <= 255):
             raise ValueError(f"Acceleration must be between 0 and 255, got {accel}.")
@@ -74,11 +100,11 @@ class Maestro:
         self.ser.write(cmd)
 
     def get_position(self, channel):
-        if not self.is_channel_valid(channel):
+        if not self._is_channel_valid(channel):
             raise ValueError(f"Invalid channel: {channel}. Valid channels are: {self.channels}")
         
         # Read the position from the Maestro controller
-        self.ser.write(bytes([0x90, channel]))
+        self.ser.write(bytes([GET_POSITION_HEADER, channel]))
         time.sleep(0.1)  # Allow time for the response
         response = self.ser.read(2)  # Read 2 bytes for the position
         if len(response) != 2:
