@@ -1,5 +1,6 @@
 import board
-import adafruit_icm20x
+from adafruit_icm20x import ICM20948
+from adafruit_icm20x import  AccelDLPFFreq, GyroDLPFFreq, AccelRange, GyroRange 
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -8,13 +9,20 @@ SOFT_IRON_SCALE = (1.1962218159658744, 0.8794802867383512, 0.9737103174603174)
 
 is_plotting_enabled = True  # Set to False to disable plotting
 
-class ICM20948:
+class CustomICM20948:
     """Wrapper class for the Adafruit ICM20948 sensor."""
 
     def __init__(self, i2c=None, address=0x69):
         # If no I2C object is provided, use the default board I2C
         self.i2c = i2c or board.I2C()
-        self._sensor = adafruit_icm20x.ICM20948(self.i2c, address)
+        self._sensor = ICM20948(self.i2c, address)
+
+        self._sensor.accelerometer_range = AccelRange.RANGE_16G
+        self._sensor.gyro_range = GyroRange.RANGE_1000_DPS
+
+        # devam edilecek
+        """print(f"Accelerometer Range: {self._sensor.accelerometer_range}")
+        print(f"Gyroscope Range: {self._sensor.gyro_range}")"""
 
         self._acceleration_offset = np.zeros(3)
         self._acceleration_scale = np.ones(3)
@@ -31,20 +39,30 @@ class ICM20948:
     @property
     def acceleration(self):
         """Return acceleration in m/s^2 as (x, y, z)."""
-        raw = self._sensor.acceleration
-        return (raw - np.array(self._acceleration_offset)) * self._acceleration_scale
+        #raw = np.array(self._sensor.acceleration)
+        #return tuple(raw - np.array(self._acceleration_offset)) * self._acceleration_scale
+        return self._sensor.acceleration
 
     @property
     def gyro(self):
         """Return gyroscope data in dps as (x, y, z)."""
-        raw = self._sensor.gyro
-        return (raw - np.array(self._gyro_offset)) * self._gyro_scale
+        #raw = np.array(self._sensor.gyro)
+        #return tuple((raw - np.array(self._gyro_offset)) * self._gyro_scale)
+        return self._sensor.gyro
 
     @property
     def magnetic(self):
         """Return magnetic field in microteslas as (x, y, z)."""
-        raw = self._sensor.magnetic
-        return (raw - np.array(self._mag_offset)) * self._mag_scale
+        mx, my, mz = self._sensor.magnetic
+        print("mx, my, mz:", mx, my, mz)
+        print(self._sensor.magnetic)
+        mx -= self._hard_iron_offset[0]
+        my -= self._hard_iron_offset[1]
+        mz -= self._hard_iron_offset[2]
+        mx *= self._soft_iron_scale[0]
+        my *= self._soft_iron_scale[1]
+        mz *= self._soft_iron_scale[2]
+        return mx, my, mz
 
     def _hard_iron_distortion(self, raw_magnetic):
         """Set hard iron distortion values."""
@@ -112,7 +130,6 @@ class ICM20948:
 
         print(f"Calibration complete. Offset: {offset}, Scale: {scale}")
     
-
     def calibrate_mag(self, num_samples=7000):
         """Calibrate the sensor."""
         print("Starting magnetometer calibration...")
@@ -237,7 +254,3 @@ class ICM20948:
                                        np.sqrt(corrected_magnetic[0]**2 + corrected_magnetic[1]**2))
         inclination_deg = np.degrees(inclination_rad)
         print(f"Inclination Angle: {inclination_deg:.1f}°")
-
-    def close(self):
-        """Close the sensor connection."""
-        self.sensor.close()
