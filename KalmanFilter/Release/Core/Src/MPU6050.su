@@ -1,3 +1,0 @@
-../Core/Src/MPU6050.c:12:6:MPU6050_Init	40	static
-../Core/Src/MPU6050.c:39:6:Read_Accel	32	static
-../Core/Src/MPU6050.c:50:6:Read_Gyro	32	static

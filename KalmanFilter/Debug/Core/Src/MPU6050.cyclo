@@ -1,3 +1,0 @@
-../Core/Src/MPU6050.c:17:6:MPU6050_Init	2
-../Core/Src/MPU6050.c:52:6:Read_Accel	1
-../Core/Src/MPU6050.c:70:6:Read_Gyro	1
