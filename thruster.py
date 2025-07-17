@@ -1,0 +1,48 @@
+import time
+import sys
+import signal
+from rpi_hardware_pwm import HardwarePWM
+
+class Thruster:
+    def __init__(self, pin_channel=2, pwm_hz=50):
+        self.motor = HardwarePWM(pwm_channel=pin_channel, hz=pwm_hz)
+        self.motor.start(0)
+
+        self.min_us = 1150
+        self.arm_us = 1506
+        self.max_us = 1700
+        self.ramp_step = 5
+        self.ramp_dly = 0.2
+
+    def set_us(self, pwm):
+        duty = pwm / 20000 * 100
+        self.motor.change_duty_cycle(duty)
+
+    def clean_handler(self, signum, frame):
+        self.set_us(0)
+        self.motor.stop()
+        print("\nPWM stopped.")
+        sys.exit(0)
+
+    def test_motor(self):
+        print("The signal is sending to the ESC.")
+        self.set_us(self.min_us)
+        time.sleep(3)
+
+        print("Ramp is starting...")
+        for us in range(1500, self.max_us + 1, self.ramp_step):
+            self.set_us(us)
+            time.sleep(self.ramp_dly)
+
+        time.sleep(15)
+
+        for us in range(self.max_us, 1500 - 1, -self.ramp_step):
+            self.set_us(us)
+            time.sleep(self.ramp_dly)
+
+        print("Full throttle for 10 seconds")
+        time.sleep(10)
+
+    def close(self):
+        signal.signal(signal.SIGINT, lambda s, f: self.clean_handler(s, f))
+

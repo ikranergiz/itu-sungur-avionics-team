@@ -1,6 +1,6 @@
 from gpiozero import PWMOutputDevice, DigitalOutputDevice
 
-class GA12N20Controller():
+class DCMotor():
 
     def __init__(self, in1_pin, in2_pin, ena_pin):
         # Pin definitions

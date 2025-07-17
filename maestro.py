@@ -23,7 +23,7 @@ class Maestro:
                 serial_dev="/dev/ttyAMA0",
                 baud=9600,
                 min_target=MIN_TARGET, max_target=MAX_TARGET,
-                channels=(0, 1, 2, 3)):
+                channels=(0, 2, 4, 5)):
         self.ser = serial.Serial(serial_dev, baud, timeout=1)
         self.min_target = min_target
         self.max_target = max_target
@@ -59,18 +59,19 @@ class Maestro:
         Set the servo angle in degrees.
         The angle is converted to a target position in microseconds.
         """
-        if not self.__is_channel_valid(channel):
+        if not self._is_channel_valid(channel):
             raise ValueError(f"Invalid channel: {channel}. Valid channels are: {self.channels}")
         if not self._validate_range(angle, self.min_angle, self.max_angle, "angle"):
             raise ValueError(f"Angle must be between {self.min_angle} and {self.max_angle}, got {angle}.")
         target = self._angle_to_target(angle)
+        print("target:", target)
         self._set_target(channel, target)
 
     def _angle_to_target(self, angle):
         """
         Convert an angle in degrees to a target position in microseconds.
         """
-        return int((angle / self.max_angle) * (self.max_target - self.min_target) + self.min_target) * 4  # Convert to microseconds
+        return int((angle / self.max_angle) * (self.max_target - self.min_target) + self.min_target)  # Convert to microseconds
 
     def _set_target(self, channel, target):
         """
