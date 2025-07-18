@@ -14,9 +14,19 @@ class Thruster:
         self.ramp_step = 5
         self.ramp_dly = 0.2
 
-    def set_us(self, pwm):
-        duty = pwm / 20000 * 100
+    def speed_to_pwm_us(self, speed):
+        mid_us = self.arm_us
+        pwm_range = (self.max_us - self.min_us) / 2
+        pwm = mid_us + speed * pwm_range
+        return max(self.min_us, min(self.max_us, pwm))
+
+    def set_us(self, pwm_us):
+        duty = pwm_us / 20000 * 100  # 20 ms = 50 Hz
         self.motor.change_duty_cycle(duty)
+
+    def apply_speed(self, speed):
+        pwm_us = self.speed_to_pwm_us(speed)
+        self.set_us(pwm_us)
 
     def clean_handler(self, signum, frame):
         self.set_us(0)
@@ -45,4 +55,3 @@ class Thruster:
 
     def close(self):
         signal.signal(signal.SIGINT, lambda s, f: self.clean_handler(s, f))
-
