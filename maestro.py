@@ -64,7 +64,6 @@ class Maestro:
         if not self._validate_range(angle, self.min_angle, self.max_angle, "angle"):
             raise ValueError(f"Angle must be between {self.min_angle} and {self.max_angle}, got {angle}.")
         target = self._angle_to_target(angle)
-        print("target:", target)
         self._set_target(channel, target)
 
     def _angle_to_target(self, angle):
