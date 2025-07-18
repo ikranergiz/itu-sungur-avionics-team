@@ -7,11 +7,11 @@ def set_roll(maestro, angle):
 def set_pitch(maestro, angle):
     # 2 - 5
     maestro.set_angle(2, angle)
-    maestro.set_angle(5, abs(180 - angle))
+    maestro.set_angle(5, abs(160 - angle))
 
 def set_yaw(maestro, angle):
     # 0 - 4
     maestro.set_angle(0, angle)
-    maestro.set_angle(4, abs(180 - angle))
+    maestro.set_angle(4, abs(160 - angle))
 
 
