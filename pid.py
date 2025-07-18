@@ -6,7 +6,7 @@ class PID:
         self.Kd = Kd
 
         self.integral = 0.0
-        self.prev_error = 0.0
+        self.prev_error = None
         self.output_min, self.output_max = output_limits
 
         self.clamping = 0
@@ -17,7 +17,11 @@ class PID:
 
     def update(self, error, dt):
         P = self.Kp * error
-        D = self.Kd * (error - self.prev_error) / dt if dt > 0 else 0.0
+
+        if self.prev_error is None:
+            D = 0.0
+        else:
+            D = self.Kd * (error - self.prev_error) / dt
 
         # Tentative integral update
         if not self.clamping:
@@ -48,7 +52,9 @@ class PID:
             saturation2 = -1
 
         if saturation1 and saturation2 == 1:
-            clamp = 1
+            self.clamping = 1
+        else:
+            self.clamping = 0
 
         self.prev_error = error
         return output_pid
