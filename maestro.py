@@ -13,7 +13,7 @@ MIN_TARGET = 800 * 4  # Minimum pulse width in microseconds
 MAX_TARGET = 2200 * 4  # Maximum pulse width in microseconds
 
 MIN_ANGLE = 0  # Minimum angle in degrees
-MAX_ANGLE = 160  # Maximum angle in degrees     
+MAX_ANGLE = 135  # Maximum angle in degrees     
 
 # "/dev/ttyAMA0" is hardware UART on Raspberry Pi 5 
 
