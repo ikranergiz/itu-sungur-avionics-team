@@ -1,22 +1,51 @@
 import serial
 import time
 from maestro import Maestro 
+from maestro_controller import set_pitch, set_roll, set_yaw
 
-maestro = Maestro(serial_dev="/dev/ttyAMA0", baud=9600)
+def test_servo(maestro, target=6000):
 
-try:
-    # Hedef pozisyon (mikrosaniye * 4) => 1500 µs -> 6000
-    target = 6000  
-    maestro._set_target(0, target)
-    time.sleep(1)
-    maestro._set_target(2, target)
-    time.sleep(1)
-    maestro._set_target(4, target)
-    time.sleep(1)
-    maestro._set_target(5, target)
-    time.sleep(1)
+    try:
+        # Hedef pozisyon (mikrosaniye * 4) => 1500 µs -> 6000
+        maestro._set_target(0, target)
+        time.sleep(1)
+        maestro._set_target(2, target)
+        time.sleep(1)
+        maestro._set_target(4, target)
+        time.sleep(1)
+        maestro._set_target(5, target)
+        time.sleep(1)
 
-    print("Komut gönderildi.")
+        set_pitch(maestro, 10)
+        time.sleep(3)
+        set_pitch(maestro, 45)
+        time.sleep(3)
+        set_pitch(maestro, 135)
+        time.sleep(3)
 
-except Exception as e:
-    print("Hata:", e)
+        set_roll(maestro, 10)
+        time.sleep(3)
+        set_roll(maestro, 45)
+        time.sleep(3)
+        set_roll(maestro, 135)
+        time.sleep(3)
+
+        set_yaw(maestro, 10)
+        time.sleep(3)
+        set_yaw(maestro, 45)
+        time.sleep(3)
+        set_yaw(maestro, 135)
+        time.sleep(3)
+
+        print("Test completed.")
+
+    except Exception as e:
+        print("Error:", e)
+
+def main():
+    maestro = Maestro(serial_dev="/dev/ttyAMA0", baud=9600)
+
+    test_servo(maestro, target=6000)
+ 
+if __name__ == "__main__":
+    main()

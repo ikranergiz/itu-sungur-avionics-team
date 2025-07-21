@@ -27,7 +27,6 @@ class PID:
         if not self.clamping:
             new_integral = self.integral + error * dt
             I = self.Ki * new_integral
-
         else:
             I = 0
 

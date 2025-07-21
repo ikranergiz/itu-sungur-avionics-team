@@ -8,9 +8,9 @@ class Thruster:
         self.motor = HardwarePWM(pwm_channel=pin_channel, hz=pwm_hz)
         self.motor.start(0)
 
-        self.min_us = 1150
-        self.arm_us = 1506
-        self.max_us = 1700
+        self.min_us = 1000
+        self.arm_us = 1100
+        self.max_us = 1200
         self.ramp_step = 5
         self.ramp_dly = 0.2
 
@@ -44,14 +44,12 @@ class Thruster:
             self.set_us(us)
             time.sleep(self.ramp_dly)
 
-        time.sleep(15)
+        time.sleep(10)
 
+        print("Ramp is starting...")
         for us in range(self.max_us, 1500 - 1, -self.ramp_step):
             self.set_us(us)
             time.sleep(self.ramp_dly)
-
-        print("Full throttle for 10 seconds")
-        time.sleep(10)
 
     def close(self):
         signal.signal(signal.SIGINT, lambda s, f: self.clean_handler(s, f))
