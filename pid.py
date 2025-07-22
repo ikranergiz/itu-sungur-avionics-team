@@ -20,6 +20,7 @@ class PID:
 
         if self.prev_error is None:
             D = 0.0
+         
         else:
             D = self.Kd * (error - self.prev_error) / dt
 
@@ -40,6 +41,9 @@ class PID:
         else:
             output_clamping = output_pid
 
+        print("pid", output_pid)
+        print("cla", output_clamping)
+
         if output_pid == output_clamping:
             saturation1 = 0
         else:
@@ -56,4 +60,4 @@ class PID:
             self.clamping = 0
 
         self.prev_error = error
-        return output_pid
+        return output_clamping

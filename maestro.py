@@ -9,8 +9,8 @@ SET_ACCELERATION_HEADER = 0x89  # Set Acceleration command header
 GET_ERROR_HEADER = 0xA1  # Get Error command header
 GET_POSITION_HEADER = 0x90  # Get Position command header
 
-MIN_TARGET = 800 * 4  # Minimum pulse width in microseconds
-MAX_TARGET = 2200 * 4  # Maximum pulse width in microseconds
+MIN_TARGET = 800 * 4  # Minimum pulse width in microseconds 3200 
+MAX_TARGET = 2200 * 4  # Maximum pulse width in microseconds 8832
 
 MIN_ANGLE = 0  # Minimum angle in degrees
 MAX_ANGLE = 135  # Maximum angle in degrees     
@@ -63,14 +63,12 @@ class Maestro:
         if not self._validate_range(angle, self.min_angle, self.max_angle, "angle"):
             raise ValueError(f"Angle must be between {self.min_angle} and {self.max_angle}, got {angle}.")
 
-        target = self._angle_to_target(angle)
+        target = self.angle_to_pwm(angle)
         self._set_target(channel, target)
 
-    def _angle_to_target(self, angle):
-        """
-        Convert an angle in degrees to a target position in microseconds.
-        """
-        return int((angle / self.max_angle) * (self.max_target - self.min_target) + self.min_target)  # Convert to microseconds
+    def angle_to_pwm(self, angle):
+        pwm = int((angle / self.max_angle) * (self.max_target - self.min_target) + self.min_target)
+        return pwm
 
     def _set_target(self, channel, target):
         """
