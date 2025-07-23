@@ -153,7 +153,7 @@ def main():
     maestro.set_acceleration(4, 130)
     maestro.set_acceleration(5, 130)
 
-    servo_90 = int(13 / 2)
+    servo_90 = int(135 / 2)
     maestro.set_angle(0, servo_90)
     maestro.set_angle(2, servo_90)
     maestro.set_angle(4, servo_90)
@@ -265,7 +265,7 @@ def main():
 
             # PID for depth 
             """error_depth = target_depth - depth
-            depth_out = pid_pitch_outer.update(error_pitch, dt=0.001)"""
+            depth_out = pid_depth.update(error_pitch, dt=0.001)"""
 
             # PID for global velocity
             set_pitch(maestro, pitch_out)
