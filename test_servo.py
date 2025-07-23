@@ -3,38 +3,38 @@ import time
 from maestro import Maestro 
 from maestro_controller import set_pitch, set_roll, set_yaw
 
-def test_servo(maestro, target=6000):
+def test_servo(maestro, target):
 
     try:
         # Hedef pozisyon (mikrosaniye * 4) => 1500 µs -> 6000
         maestro._set_target(0, target)
         time.sleep(1)
-        maestro._set_target(2, target)
+        """maestro._set_target(2, target)
         time.sleep(1)
         maestro._set_target(4, target)
         time.sleep(1)
         maestro._set_target(5, target)
-        time.sleep(1)
+        time.sleep(1)"""
 
         set_pitch(maestro, 10)
         time.sleep(3)
         set_pitch(maestro, 45)
         time.sleep(3)
-        set_pitch(maestro, 135)
+        set_pitch(maestro, 134)
         time.sleep(3)
 
         set_roll(maestro, 10)
         time.sleep(3)
         set_roll(maestro, 45)
         time.sleep(3)
-        set_roll(maestro, 135)
+        set_roll(maestro, 134)
         time.sleep(3)
 
         set_yaw(maestro, 10)
         time.sleep(3)
         set_yaw(maestro, 45)
         time.sleep(3)
-        set_yaw(maestro, 135)
+        set_yaw(maestro, 134)
         time.sleep(3)
 
         print("Test completed.")
@@ -45,7 +45,7 @@ def test_servo(maestro, target=6000):
 def main():
     maestro = Maestro(serial_dev="/dev/ttyAMA0", baud=9600)
 
-    test_servo(maestro, target=6000)
+    test_servo(maestro, target=3200)
  
 if __name__ == "__main__":
     main()

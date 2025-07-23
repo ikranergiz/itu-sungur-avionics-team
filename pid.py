@@ -41,9 +41,6 @@ class PID:
         else:
             output_clamping = output_pid
 
-        print("pid", output_pid)
-        print("cla", output_clamping)
-
         if output_pid == output_clamping:
             saturation1 = 0
         else:

@@ -1,4 +1,5 @@
 import time
+import atexit
 import sys
 import signal
 from rpi_hardware_pwm import HardwarePWM
@@ -8,9 +9,13 @@ class Thruster:
         self.motor = HardwarePWM(pwm_channel=pin_channel, hz=pwm_hz)
         self.motor.start(0)
 
-        self.min_us = 1000
-        self.arm_us = 1100
-        self.max_us = 1200
+        signal.signal(signal.SIGINT, self.clean_handler)
+        signal.signal(signal.SIGTERM, self.clean_handler)
+        atexit.register(self.close)
+
+        self.min_us = 1150
+        self.arm_us = 1506
+        self.max_us = 1700
         self.ramp_step = 5
         self.ramp_dly = 0.2
 
@@ -34,6 +39,12 @@ class Thruster:
         print("\nPWM stopped.")
         sys.exit(0)
 
+    def close(self):
+        """Normal çıkış durumunda temizlik"""
+        self.set_us(0)
+        self.motor.stop()
+        print("PWM stopped normally.")
+
     def test_motor(self):
         print("The signal is sending to the ESC.")
         self.set_us(self.min_us)
@@ -44,12 +55,10 @@ class Thruster:
             self.set_us(us)
             time.sleep(self.ramp_dly)
 
-        time.sleep(10)
+        """time.sleep(10)
 
         print("Ramp is starting...")
         for us in range(self.max_us, 1500 - 1, -self.ramp_step):
             self.set_us(us)
-            time.sleep(self.ramp_dly)
+            time.sleep(self.ramp_dly)"""
 
-    def close(self):
-        signal.signal(signal.SIGINT, lambda s, f: self.clean_handler(s, f))

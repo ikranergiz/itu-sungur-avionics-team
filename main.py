@@ -1,5 +1,7 @@
 import os
+import sys
 import csv
+import signal
 import math
 import time
 import board
@@ -122,6 +124,7 @@ def imu_calibration(mpu, num_samples=1000):
     return ax_offset, ay_offset, az_offset, gx_offset, gy_offset, gz_offset
 
 def main():
+
     i2c = board.I2C()
     print("I2C initialized.")
 
@@ -139,7 +142,7 @@ def main():
     print("MPU9250 initialized.")
 
     ax_offset, ay_offset, az_offset, gx_offset, gy_offset, gz_offset = imu_calibration(mpu, num_samples=1000)
-
+    
     # Hardware UART configuration, assuming the Maestro is connected to /dev/ttyAMA0 and the baud rate is set to 9600.
     maestro = Maestro(serial_dev="/dev/ttyAMA0", baud=9600)
     print("Maestro initialized.")
@@ -150,17 +153,11 @@ def main():
     maestro.set_acceleration(4, 130)
     maestro.set_acceleration(5, 130)
 
-    servo_90 = int(135 /2)
+    servo_90 = int(13 / 2)
     maestro.set_angle(0, servo_90)
     maestro.set_angle(2, servo_90)
     maestro.set_angle(4, servo_90)
     maestro.set_angle(5, servo_90)
-
-    maestro.set_angle(2, 90)
-    maestro.set_angle(5, 44)
-
-    maestro.set_angle(2, 45)
-    maestro.set_angle(5, 44)
 
     """# (MS5837-30BA, default I2C bus is 1)
     pressure_sensor = ms5837.MS5837_30BA()
@@ -173,26 +170,26 @@ def main():
     # Set fluid density (in kg/m^3) , 997 for fresh water, 1029 for seawater
     pressure_sensor.setFluidDensity(997)
     print("D300 initialized")"""
-
+    
     thruster = Thruster(pin_channel=2, pwm_hz=50) # GPIO 18
     #thruster.test_motor()
+    thruster.set_us(thruster.min_us)
+    time.sleep(thruster.ramp_dly)
     print("Thruster initialized.")
-
+  
     log_path = get_log_file()
 
     target_depth = 1 # meter
-    target_pitch = -30 # -30 pitch
+    target_pitch = 0 # -30 pitch
     target_velocity = 1 # m/sec
 
     kalman_pitch = KalmanFilter1D()
 
-    pid_pitch = PID(Kp=0.01, Ki=0.01, Kd=0.01, output_limits=(servo_90-45, servo_90+45))
+    pid_pitch = PID(Kp=0.01, Ki=0.0001, Kd=0.01, output_limits=(servo_90-45, servo_90+45))
+    pid_velocity = PID(Kp=1, Ki=1, Kd=1, output_limits=(0, 1))
+    pid_depth = PID(Kp=1, Ki=1, Kd=1, output_limits=(1, 2))
 
-    pid_velocity = PID(Kp=1, Ki=1, Kd=1, output_limits=(0, 2))
-
-    pid_depth = PID(Kp=1, Ki=1, Kd=1, output_limits=(0, 1))
-
-    minute = 0
+    minute = 0.1
     total_seconds = int(60 * minute)  # 0.5 minute
 
     for remaining in range(total_seconds, 0, -1):
@@ -200,12 +197,12 @@ def main():
         time.sleep(1)
 
     prev_time = time.time()
+    prev_velocity_out = thruster.min_us
 
+    seconds = 5
     try:
 
-        while True:
-            """thruster.set_us(thruster.min_us)
-            time.sleep(thruster.ramp_dly)"""
+        for remaining in range(seconds, 0, -1):
 
             """if pressure_sensor.read():
                 depth = sensor.depth() # Depth in meters"""
@@ -251,30 +248,27 @@ def main():
             # PID for theta angle
             error_velocity = target_velocity - v_global[0]
             velocity_out = pid_velocity.update(error_velocity, dt=0.001)
+            velocity_out = 1200 + velocity_out * (1350 - 1200) / 2
 
-            pwm = thruster.speed_to_pwm_us(velocity_out)
-            thruster.set_us(pwm)
-            time.sleep(thruster.ramp_dly)
+            if velocity_out > prev_velocity_out:
+                # Speed up
+                for us in range(int(prev_velocity_out), int(velocity_out), thruster.ramp_step):
+                    thruster.set_us(us)
+                    time.sleep(thruster.ramp_dly)
+            else:
+                # Slow down
+                for us in range(int(prev_velocity_out), int(velocity_out), -thruster.ramp_step):
+                    thruster.set_us(us)
+                    time.sleep(thruster.ramp_dly)
 
-            """# PID for depth 
-            error_depth = target_depth - depth
+            prev_velocity_out = velocity_out
+
+            # PID for depth 
+            """error_depth = target_depth - depth
             depth_out = pid_pitch_outer.update(error_pitch, dt=0.001)"""
 
             # PID for global velocity
-            print("*" * 20)
-            print(pwm)
-            print(v_local[0])
-            print("theta", theta_deg)
-            print("error_pitch", error_pitch)
-            print("control", pitch_out)
-            
             set_pitch(maestro, pitch_out)
-
-            """error_velocity = target_velocity - v_global[0]
-            velocity_stab_out = pid_velocity_outer.update(error_velocity, dt=dt)
-
-            error = velocity_stab_out - a_local[0]
-            velocity_control_output = pid_velocity_inner.update(error, dt=dt)"""
 
             #normalized_speed = max(-1.0, min(1.0, velocity_control_output / 100.0))
 
@@ -284,14 +278,13 @@ def main():
                 "gx": g_local[0], "gy": g_local[1], "gz": g_local[2],
                 "vx_l": v_local[0], "vy_l": v_local[1], "vz_l": v_local[2],
                 "vx_g": v_global[0], "vy_g": v_global[1], "vz_g": v_global[2],
-                "pitch": pitch, "velocity": v_global[0],
-                "pitch_out": pitch_out
+                "velocity": v_global[0], "velocity": velocity_out,
+                "pitch_out": pitch_out, "pitch": pitch
             }]
 
             # Geçerli veri kontrolü
             valid = all(val is not None for val in log_data[0].values())
-            print(valid)
-
+    
             if valid:
                 write_header = not os.path.exists(log_path)  # Eğer dosya yoksa başlık yaz
                 with open(log_path, 'a', newline='') as csvfile:
@@ -302,6 +295,8 @@ def main():
                         writer.writeheader()
 
                     writer.writerow(log_data[0]) 
+
+            time.sleep(1)
 
     except KeyboardInterrupt:
         print("Exiting program...")
