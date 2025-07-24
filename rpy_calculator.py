@@ -53,4 +53,4 @@ def get_mag_angles(m, pitch, roll):
     yaw_rad = np.arctan2(my_rolled, mx_rolled)
     yaw_deg = np.degrees(yaw_rad) % 360  # Convert to degrees and wrap to 0–360
     
-    return yaw_deg
+    return yaw_rad, yaw_deg

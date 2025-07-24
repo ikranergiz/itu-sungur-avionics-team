@@ -140,11 +140,8 @@ def main():
     ax_offset, ay_offset, az_offset, gx_offset, gy_offset, gz_offset = imu_calibration(mpu, num_samples=1000)
     #A, b = mag_calibration(mpu, num_samples=5000)
 
-    A = np.array([[ 0.0282, -0., 0.0014],
-                [-0., 0.0285, -0.0009],
-                [ 0.0014, -0.0009,  0.0292]])
-
-    b = np.array([8.4541, 38.6829, -4.2102])
+    A = np.loadtxt('a.txt', dtype=float)
+    b = np.loadtxt('b.txt', dtype=float)
 
     print(A)
     print(b)            
@@ -164,9 +161,6 @@ def main():
     maestro.set_angle(2, servo_90)
     maestro.set_angle(4, servo_90)
     maestro.set_angle(5, servo_90)
-
-    current_servo_pitch = servo_90
-    current_servo_yaw = servo_90
 
     """# (MS5837-30BA, default I2C bus is 1)
     pressure_sensor = ms5837.MS5837_30BA()
@@ -189,16 +183,16 @@ def main():
     log_path = get_log_file()
 
     target_depth = 1 # meter
-    target_pitch = 30 # -30 pitch
+    target_pitch = 0 # -30 pitch
     target_yaw = 0 # -30 pitch
     target_velocity = 1 # m/sec
 
     kalman_pitch = KalmanFilter1D()
 
-    pid_pitch = PID(Kp=0.1, Ki=0.1, Kd=0.1, output_limits=(servo_90-45, servo_90+45))
-    pid_yaw = PID(Kp=0.1, Ki=0.1, Kd=0.1, output_limits=(servo_90-45, servo_90+45))
+    pid_pitch = PID(Kp=0.01, Ki=0.1, Kd=0.001, output_limits=(-30, 30))
+    pid_yaw = PID(Kp=0.1, Ki=0.1, Kd=0.1, output_limits=(-90, 90)) # check again
 
-    pid_velocity = PID(Kp=1, Ki=1, Kd=1, output_limits=(0, 1))
+    pid_velocity = PID(Kp=1, Ki=1, Kd=1, output_limits=(1, 2))
     pid_depth = PID(Kp=1, Ki=1, Kd=1, output_limits=(1, 2))
 
     minute = 0.1
@@ -239,11 +233,11 @@ def main():
 
             # Calculate local attitude phi_local, theta_local, psi_local
             phi_local, theta_local = get_accel_angles(a_local) # rad/sn
-            psi_local = get_mag_angles(m_calibrated, phi_local, theta_local)
+            psi_local, psi_deg = get_mag_angles(m_calibrated, phi_local, theta_local)
 
-            phi_deg, theta_deg, psi_deg = math.degrees(phi_local), math.degrees(theta_local), math.degrees(psi_local)
-
-            R = get_rotation_matrix(phi_local, theta_local, psi_local)
+            phi_deg, theta_deg = math.degrees(phi_local), math.degrees(theta_local)
+            print(psi_deg)
+            """R = get_rotation_matrix(phi_local, theta_local, psi_local)
 
             # Add local accelerations to the a__local_list
             v_local = get_local_velocities_and_positions(a_local, 9.81, dt=0.01).transpose()
@@ -256,18 +250,18 @@ def main():
             
             # PID for pitch
             error_pitch = target_pitch - pitch
-            new_servo_angle = pid_pitch.update(error_pitch, current_servo_pitch, dt=0.001)
-            set_pitch(maestro, new_servo_angle)
-            current_servo_pitch = new_servo_angle
+            pitch_out = pid_pitch.update(error_pitch, dt=0.001)
+            servo_angle = 68 + (pitch_out) * (122 - 22) / 60 # -30 - 30 -> 22 - 122
+            set_pitch(maestro, servo_angle)
+            print("*" * 20)"""
 
             # PID for yaw  
-            error_yaw = (psi_local + 180) % 360 - 180  # [-180, 180]
-            new_servo_angle = pid_yaw.update(error_yaw, current_servo_yaw, dt=0.001)
+            """error_yaw = (psi_local + 180) % 360 - 180  # [-180, 180]
+            yaw_out = pid_yaw.update(error_yaw, dt=0.001)
             set_yaw(maestro, new_servo_angle)
-            current_servo_yaw = new_servo_angle
+
             print(psi_local)
-            print("pid", current_servo_yaw)
-            print("-" * 20)
+            print("-" * 20)"""
 
             # PID for theta angle
             """error_velocity = target_velocity - v_global[0]
@@ -289,11 +283,11 @@ def main():
 
             # PID for depth 
             """error_depth = target_depth - depth
-            depth_out = pid_depth.update(error_pitch, dt=0.001)
+            depth_out = pid_depth.update(error_depth, dt=0.001)"""
 
             #normalized_speed = max(-1.0, min(1.0, velocity_control_output / 100.0))
 
-            log_data = {
+            """log_data = {
                 "phi": phi_deg, "theta": theta_deg, "psi": psi_deg,
                 "ax": a_local[0], "ay": a_local[1], "az": a_local[2],
                 "gx": g_local[0], "gy": g_local[1], "gz": g_local[2],
@@ -303,13 +297,11 @@ def main():
                 "pitch_out": pitch_out, "pitch": pitch
             }
 
-              with open(log_path, mode='a', newline='') as file:
+            with open(log_path, mode='a', newline='') as file:
                 writer = csv.DictWriter(file, fieldnames=log_data.keys())
-                writer.writerow(log_data)
+                writer.writerow(log_data)"""
 
-            """
-
-            time.sleep(1)
+            #time.sleep(1)
 
     except KeyboardInterrupt:
         print("Exiting program...")

@@ -1,3 +1,7 @@
+import time
+import numpy as np
+import matplotlib.pyplot as plt
+
 def imu_calibration(mpu, num_samples=1000):
 
     print("Calibration is starting...")

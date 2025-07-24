@@ -14,29 +14,28 @@ def set_pitch(maestro, angle):
     dist = abs(setpoint - angle)
 
     if angle > 0:
-        if angle < setpoint:  
+        """if angle < setpoint:  
             angle2 = (setpoint + dist)
         else:
-            angle2 = (setpoint - dist)
+            angle2 = (setpoint - dist)"""
 
-        maestro.set_angle(2, angle2)
+        maestro.set_angle(2, abs(135 - angle))
         maestro.set_angle(5, angle)
-        print(angle, angle2, dist)
+        #print(angle, abs(135 - angle), dist)
 
     else:
-        angle = abs(angle)
+        """angle = abs(angle)
         dist = abs(setpoint - angle)
 
         if angle < setpoint:  
             angle2 = (setpoint + dist)
         else:
-            angle2 = (setpoint - dist)
-
+            angle2 = (setpoint - dist)"""
+        angle = abs(angle)
         maestro.set_angle(2, angle)
-        maestro.set_angle(5, angle2)
+        maestro.set_angle(5, abs(135 - angle))
 
-        print(angle2, angle, dist)
-
+        #print("angles:", abs(135 - angle), angle, dist)
 
 def set_yaw(maestro, angle):
     # 0 - 4
@@ -44,26 +43,26 @@ def set_yaw(maestro, angle):
     dist = abs(setpoint - angle)
 
     if angle > 0:
-        if angle < setpoint:  
+        """if angle < setpoint:  
             angle2 = (setpoint + dist)
         else:
-            angle2 = (setpoint - dist)
+            angle2 = (setpoint - dist)"""
 
-        maestro.set_angle(0, angle2)
-        maestro.set_angle(4, angle)
-        print(angle, angle2, dist)
+        maestro.set_angle(0, angle)
+        maestro.set_angle(4, abs(135 - angle))
+        #print("angles:", angle, angle2, dist)
 
     else:
         angle = abs(angle)
-        dist = abs(setpoint - angle)
+        """dist = abs(setpoint - angle)
 
         if angle < setpoint:  
             angle2 = (setpoint + dist)
         else:
-            angle2 = (setpoint - dist)
+            angle2 = (setpoint - dist)"""
 
-        maestro.set_angle(0, angle)
-        maestro.set_angle(4, angle2)
+        maestro.set_angle(0, abs(135 - angle))
+        maestro.set_angle(4, angle)
 
-        print(angle2, angle, dist)
+        #print(angle2, angle, dist)
 
