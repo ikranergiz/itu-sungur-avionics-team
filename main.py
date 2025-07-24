@@ -12,10 +12,12 @@ import time, signal
 from maestro import Maestro
 
 from scipy.integrate import cumulative_trapezoid
+import matplotlib.pyplot as plt
 
 from imu import IMU
 
-from mpu6050 import mpu6050
+from imu_calibration import imu_calibration, enhanced_calibration, mag_calibration
+
 from kalman import KalmanFilter1D
 from thruster import Thruster
 
@@ -94,35 +96,7 @@ def get_rotation_matrix(phi_local, theta_local, psi_local):
 
     R = Rz @ Ry @ Rx
     return R
-
-def imu_calibration(mpu, num_samples=1000):
-    print("Calibration is starting...")
-    ax_offset, ay_offset, az_offset = 0, 0, 0
-    gx_offset, gy_offset, gz_offset = 0, 0, 0
-
-    for i in range(num_samples):
-        ax, ay, az = np.array(mpu.readAccelerometerMaster())
-        gx, gy, gz = np.array(mpu.readGyroscopeMaster()) 
-
-        ax_offset += ax
-        ay_offset += ay
-        az_offset += az
-
-        gx_offset += gx
-        gy_offset += gy
-        gz_offset += gz
-
-    ax_offset /= num_samples
-    ay_offset /= num_samples
-    az_offset /= num_samples
-
-    gx_offset /= num_samples
-    gy_offset /= num_samples
-    gz_offset /= num_samples
-
-    print(ax_offset, ay_offset, az_offset, gx_offset, gy_offset, gz_offset)
-    return ax_offset, ay_offset, az_offset, gx_offset, gy_offset, gz_offset
-
+    
 def main():
 
     i2c = board.I2C()
@@ -142,16 +116,26 @@ def main():
     print("MPU9250 initialized.")
 
     ax_offset, ay_offset, az_offset, gx_offset, gy_offset, gz_offset = imu_calibration(mpu, num_samples=1000)
-    
-    # Hardware UART configuration, assuming the Maestro is connected to /dev/ttyAMA0 and the baud rate is set to 9600.
+    #A, b = mag_calibration(mpu, num_samples=5000)
+
+    """A = np.array([[ 0.0282, -0., 0.0014],
+                [-0., 0.0285, -0.0009],
+                [ 0.0014, -0.0009,  0.0292]])
+
+    b = np.array([8.4541, 38.6829, -4.2102])"""
+
+    print(A)
+    print(b)            
+   
+    # Hardware UART configuration
     maestro = Maestro(serial_dev="/dev/ttyAMA0", baud=9600)
     print("Maestro initialized.")
 
     # Set servo motors acceleration rate
-    maestro.set_acceleration(0, 130)
-    maestro.set_acceleration(2, 130)
-    maestro.set_acceleration(4, 130)
-    maestro.set_acceleration(5, 130)
+    maestro.set_acceleration(0, 250)
+    maestro.set_acceleration(2, 250)
+    maestro.set_acceleration(4, 250)
+    maestro.set_acceleration(5, 250)
 
     servo_90 = int(135 / 2)
     maestro.set_angle(0, servo_90)
@@ -180,21 +164,21 @@ def main():
     log_path = get_log_file()
 
     target_depth = 1 # meter
-    target_pitch = 0 # -30 pitch
+    target_pitch = 30 # -30 pitch
     target_velocity = 1 # m/sec
 
     kalman_pitch = KalmanFilter1D()
 
-    pid_pitch = PID(Kp=0.01, Ki=0.0001, Kd=0.01, output_limits=(servo_90-45, servo_90+45))
+    pid_pitch = PID(Kp=0.00001, Ki=0.00001, Kd=0.00001, output_limits=(servo_90-45, servo_90+45))
     pid_velocity = PID(Kp=1, Ki=1, Kd=1, output_limits=(0, 1))
     pid_depth = PID(Kp=1, Ki=1, Kd=1, output_limits=(1, 2))
 
     minute = 0.1
     total_seconds = int(60 * minute)  # 0.5 minute
 
-    for remaining in range(total_seconds, 0, -1):
+    """for remaining in range(total_seconds, 0, -1):
         print(f"Remaning time: {remaining} sec.", end="\r")
-        time.sleep(1)
+        time.sleep(1)"""
 
     prev_time = time.time()
     prev_velocity_out = thruster.min_us
@@ -202,35 +186,31 @@ def main():
     seconds = 5
     try:
 
-        for remaining in range(seconds, 0, -1):
+        #for remaining in range(seconds, 0, -1):
+        while True:
 
             """if pressure_sensor.read():
                 depth = sensor.depth() # Depth in meters"""
 
-            ax, ay, az = np.array(mpu.readAccelerometerMaster()) * 9.80665
+            ax, ay, az = mpu.readAccelerometerMaster()
             gx, gy, gz = np.array(mpu.readGyroscopeMaster()) 
-            mx, my, mz = np.array(mpu.readMagnetometerMaster())
+            m_raw = mpu.readMagnetometerMaster()
 
-            ax -= ax_offset
-            ay -= ay_offset
-            az -= az_offset
+            m_calibrated = A @ (m_raw - b)
+            
+            ax = (ax - ax_offset) * 9.81
+            ay = (ay - ay_offset) * 9.81
+            az = (az - az_offset) * 9.81
 
             gx -= gx_offset
             gy -= gy_offset
             gz -= gz_offset
 
-            a_local = (ax, ay, az)
-            g_local = (gx, gy, gz)
-
             # Calculate local attitude phi_local, theta_local, psi_local
-            phi_local, theta_local = get_accel_angles(a_local)
-            psi_local = get_mag_angles(g_local, phi_local, theta_local)
+            phi_local, theta_local = get_accel_angles((ax, ay, az)) # rad/sn
+            psi_local = get_mag_angles(m_calibrated, phi_local, theta_local)
 
-            phi_deg, theta_deg, psi_deg = math.degrees(phi_local), math.degrees(theta_local), math.degrees(psi_local)
-    
-            #print(f"phi_local: {phi_deg:.2f}, theta_local: {theta_deg:.2f}")
-            
-            R = get_rotation_matrix(phi_local, theta_local, psi_local)
+            """R = get_rotation_matrix(phi_local, theta_local, psi_local)
 
             # Add local accelerations to the a__local_list
             v_local = get_local_velocities_and_positions(a_local, 9.81, dt=0.01).transpose()
@@ -248,7 +228,7 @@ def main():
             # PID for theta angle
             error_velocity = target_velocity - v_global[0]
             velocity_out = pid_velocity.update(error_velocity, dt=0.001)
-            velocity_out = 1200 + velocity_out * (1350 - 1200) / 2
+            velocity_out = 1150 + velocity_out * (1320 - 1150) / 2
 
             if velocity_out > prev_velocity_out:
                 # Speed up
@@ -261,11 +241,11 @@ def main():
                     thruster.set_us(us)
                     time.sleep(thruster.ramp_dly)
 
-            prev_velocity_out = velocity_out
+            prev_velocity_out = velocity_out"""
 
             # PID for depth 
             """error_depth = target_depth - depth
-            depth_out = pid_depth.update(error_pitch, dt=0.001)"""
+            depth_out = pid_depth.update(error_pitch, dt=0.001)
 
             # PID for global velocity
             set_pitch(maestro, pitch_out)
@@ -294,7 +274,7 @@ def main():
                     if write_header:
                         writer.writeheader()
 
-                    writer.writerow(log_data[0]) 
+                    writer.writerow(log_data[0]) """
 
             time.sleep(1)
 

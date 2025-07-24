@@ -29,16 +29,28 @@ def get_gyro_rates(g, phi, theta):
    
     return phi_dot, theta_dot
 
-def get_mag_angles(m, theta, phi):
+def get_mag_angles(m, pitch, roll):
     """
     Calculate yaw angle (azimuth) in degrees from magnetometer data.
     Inputs: mag_x, mag_y - magnetic field components
     Returns: yaw angle in degrees (0-360)
     """
     mx, my, mz = m
-    mag_x = mx * math.cos(theta) + mz * math.sin(theta)
-    mag_y = mx * math.sin(phi) * math.sin(theta) + my * math.cos(phi) - mz * math.sin(phi) * math.cos(theta)
-    compHeading = math.degrees(math.atan2(mag_y, mag_x))
-    
-    return compHeading
 
+     # Step 1: Apply pitch rotation
+    cos_pitch = np.cos(pitch)
+    sin_pitch = np.sin(pitch)
+    mx_pitched = mx * cos_pitch + mz * sin_pitch
+    mz_pitched = -mx * sin_pitch + mz * cos_pitch
+    
+    # Step 2: Apply roll rotation
+    cos_roll = np.cos(roll)
+    sin_roll = np.sin(roll)
+    mx_rolled = mx_pitched * cos_roll - my * sin_roll
+    my_rolled = mx_pitched * sin_roll + my * cos_roll
+    
+    # Step 3: Compute yaw (arctan2 returns angle in radians)
+    yaw_rad = np.arctan2(my_rolled, mx_rolled)
+    yaw_deg = np.degrees(yaw_rad) % 360  # Convert to degrees and wrap to 0–360
+    
+    return yaw_deg
