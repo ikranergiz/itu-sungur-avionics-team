@@ -19,8 +19,8 @@ def set_pitch(maestro, angle):
         else:
             angle2 = (setpoint - dist)
 
-        maestro.set_angle(2, angle)
-        maestro.set_angle(5, angle2)
+        maestro.set_angle(2, angle2)
+        maestro.set_angle(5, angle)
         print(angle, angle2, dist)
 
     else:
@@ -32,8 +32,8 @@ def set_pitch(maestro, angle):
         else:
             angle2 = (setpoint - dist)
 
-        maestro.set_angle(2, angle2)
-        maestro.set_angle(5, angle)
+        maestro.set_angle(2, angle)
+        maestro.set_angle(5, angle2)
 
         print(angle2, angle, dist)
 

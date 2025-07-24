@@ -33,14 +33,14 @@ print("? 1000s gnderiliyor (ESC'ye sinyal grnsn).")
 set_us(MIN_US)
 
 print("  Simdi bataryayi tak, 3 uzun + 2 kisa bip'i dinle...")
-time.sleep(1)  # ESC arm sresi
+time.sleep(3)  # ESC arm sresi
 
 print("? Ramp basliyor (1100-1900s).")
-for us in range(1500, MAX_US + 1, RAMP_STEP):
+"""for us in range(1150, MAX_US + 1, RAMP_STEP):
     set_us(us)
     time.sleep(RAMP_DLY)
 
-time.sleep(15)
+time.sleep(15)"""
 
 for us in range(MAX_US + 1, 1506, (RAMP_STEP) * (-1)):
     set_us(us)
@@ -48,6 +48,5 @@ for us in range(MAX_US + 1, 1506, (RAMP_STEP) * (-1)):
 # RAMP_DLY -= 0.02
 
 print("? 10sn tam gaz.")
-time.sleep(10)
 
 clean()

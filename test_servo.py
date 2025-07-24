@@ -7,9 +7,9 @@ def test_servo(maestro, target):
 
     try:
         # Hedef pozisyon (mikrosaniye * 4) => 1500 µs -> 6000
-        maestro._set_target(0, target)
+        """maestro._set_target(0, target)
         time.sleep(1)
-        """maestro._set_target(2, target)
+        maestro._set_target(2, target)
         time.sleep(1)
         maestro._set_target(4, target)
         time.sleep(1)
