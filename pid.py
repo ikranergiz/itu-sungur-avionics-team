@@ -15,7 +15,7 @@ class PID:
         self.integral = 0.0
         self.prev_error = 0.0
 
-    def update(self, error, dt):
+    def update(self, error, servo_angle, dt):
         P = self.Kp * error
 
         if self.prev_error is None:
@@ -56,5 +56,10 @@ class PID:
         else:
             self.clamping = 0
 
+        if self.clamping and error > 0:
+            output_clamping = int(135/2)
+            self.integral = 0
+
         self.prev_error = error
+
         return output_clamping

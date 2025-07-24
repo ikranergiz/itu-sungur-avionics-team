@@ -99,6 +99,28 @@ def get_rotation_matrix(phi_local, theta_local, psi_local):
     
 def main():
 
+    today = datetime.now().strftime("%Y-%m-%d")
+    log_folder = os.path.join("logs", today)
+    os.makedirs(log_folder, exist_ok=True)
+
+    # Log dosyası
+    current_time = datetime.now().strftime("%H-%M-%S")
+    log_filename = f"log_{current_time}.csv"
+    log_path = os.path.join(log_folder, log_filename)
+
+    # CSV dosyasını oluştur ve başlıkları yaz
+    with open(log_path, mode='w', newline='') as file:
+        writer = csv.DictWriter(file, fieldnames=[
+            "phi", "theta", "psi",
+            "ax", "ay", "az",
+            "gx", "gy", "gz",
+            "vx_l", "vy_l", "vz_l",
+            "vx_g", "vy_g", "vz_g",
+            "velocity",  
+            "pitch_out", "pitch"
+        ])
+        writer.writeheader()
+
     i2c = board.I2C()
     print("I2C initialized.")
 
@@ -118,11 +140,11 @@ def main():
     ax_offset, ay_offset, az_offset, gx_offset, gy_offset, gz_offset = imu_calibration(mpu, num_samples=1000)
     #A, b = mag_calibration(mpu, num_samples=5000)
 
-    """A = np.array([[ 0.0282, -0., 0.0014],
+    A = np.array([[ 0.0282, -0., 0.0014],
                 [-0., 0.0285, -0.0009],
                 [ 0.0014, -0.0009,  0.0292]])
 
-    b = np.array([8.4541, 38.6829, -4.2102])"""
+    b = np.array([8.4541, 38.6829, -4.2102])
 
     print(A)
     print(b)            
@@ -142,6 +164,9 @@ def main():
     maestro.set_angle(2, servo_90)
     maestro.set_angle(4, servo_90)
     maestro.set_angle(5, servo_90)
+
+    current_servo_pitch = servo_90
+    current_servo_yaw = servo_90
 
     """# (MS5837-30BA, default I2C bus is 1)
     pressure_sensor = ms5837.MS5837_30BA()
@@ -165,11 +190,14 @@ def main():
 
     target_depth = 1 # meter
     target_pitch = 30 # -30 pitch
+    target_yaw = 0 # -30 pitch
     target_velocity = 1 # m/sec
 
     kalman_pitch = KalmanFilter1D()
 
-    pid_pitch = PID(Kp=0.00001, Ki=0.00001, Kd=0.00001, output_limits=(servo_90-45, servo_90+45))
+    pid_pitch = PID(Kp=0.1, Ki=0.1, Kd=0.1, output_limits=(servo_90-45, servo_90+45))
+    pid_yaw = PID(Kp=0.1, Ki=0.1, Kd=0.1, output_limits=(servo_90-45, servo_90+45))
+
     pid_velocity = PID(Kp=1, Ki=1, Kd=1, output_limits=(0, 1))
     pid_depth = PID(Kp=1, Ki=1, Kd=1, output_limits=(1, 2))
 
@@ -206,11 +234,16 @@ def main():
             gy -= gy_offset
             gz -= gz_offset
 
+            a_local = (ax, ay, az)
+            g_local = (gx, gy, gz)
+
             # Calculate local attitude phi_local, theta_local, psi_local
-            phi_local, theta_local = get_accel_angles((ax, ay, az)) # rad/sn
+            phi_local, theta_local = get_accel_angles(a_local) # rad/sn
             psi_local = get_mag_angles(m_calibrated, phi_local, theta_local)
 
-            """R = get_rotation_matrix(phi_local, theta_local, psi_local)
+            phi_deg, theta_deg, psi_deg = math.degrees(phi_local), math.degrees(theta_local), math.degrees(psi_local)
+
+            R = get_rotation_matrix(phi_local, theta_local, psi_local)
 
             # Add local accelerations to the a__local_list
             v_local = get_local_velocities_and_positions(a_local, 9.81, dt=0.01).transpose()
@@ -221,12 +254,23 @@ def main():
 
             pitch = kalman_pitch.update(theta_deg, g_local[1], dt)
             
-            # PID for theta angle
+            # PID for pitch
             error_pitch = target_pitch - pitch
-            pitch_out = pid_pitch.update(error_pitch, dt=0.001)
+            new_servo_angle = pid_pitch.update(error_pitch, current_servo_pitch, dt=0.001)
+            set_pitch(maestro, new_servo_angle)
+            current_servo_pitch = new_servo_angle
+
+            # PID for yaw  
+            error_yaw = (psi_local + 180) % 360 - 180  # [-180, 180]
+            new_servo_angle = pid_yaw.update(error_yaw, current_servo_yaw, dt=0.001)
+            set_yaw(maestro, new_servo_angle)
+            current_servo_yaw = new_servo_angle
+            print(psi_local)
+            print("pid", current_servo_yaw)
+            print("-" * 20)
 
             # PID for theta angle
-            error_velocity = target_velocity - v_global[0]
+            """error_velocity = target_velocity - v_global[0]
             velocity_out = pid_velocity.update(error_velocity, dt=0.001)
             velocity_out = 1150 + velocity_out * (1320 - 1150) / 2
 
@@ -247,34 +291,23 @@ def main():
             """error_depth = target_depth - depth
             depth_out = pid_depth.update(error_pitch, dt=0.001)
 
-            # PID for global velocity
-            set_pitch(maestro, pitch_out)
-
             #normalized_speed = max(-1.0, min(1.0, velocity_control_output / 100.0))
 
-            log_data = [{
+            log_data = {
                 "phi": phi_deg, "theta": theta_deg, "psi": psi_deg,
                 "ax": a_local[0], "ay": a_local[1], "az": a_local[2],
                 "gx": g_local[0], "gy": g_local[1], "gz": g_local[2],
                 "vx_l": v_local[0], "vy_l": v_local[1], "vz_l": v_local[2],
                 "vx_g": v_global[0], "vy_g": v_global[1], "vz_g": v_global[2],
-                "velocity": v_global[0], "velocity": velocity_out,
+                "velocity": v_global[0], "velocity_out": velocity_out,
                 "pitch_out": pitch_out, "pitch": pitch
-            }]
+            }
 
-            # Geçerli veri kontrolü
-            valid = all(val is not None for val in log_data[0].values())
-    
-            if valid:
-                write_header = not os.path.exists(log_path)  # Eğer dosya yoksa başlık yaz
-                with open(log_path, 'a', newline='') as csvfile:
-                    fieldnames = log_data[0].keys()
-                    writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
-                    
-                    if write_header:
-                        writer.writeheader()
+              with open(log_path, mode='a', newline='') as file:
+                writer = csv.DictWriter(file, fieldnames=log_data.keys())
+                writer.writerow(log_data)
 
-                    writer.writerow(log_data[0]) """
+            """
 
             time.sleep(1)
 
