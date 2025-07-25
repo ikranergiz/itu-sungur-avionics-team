@@ -2,7 +2,12 @@ __pycache__/
 .venv/
 logs/
 
-ms5837_python/
+ms5837-python/
+ms5837/
+
+MPU9250/
+
 
 *.png
+*.txt
 

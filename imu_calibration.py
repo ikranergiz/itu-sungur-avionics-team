@@ -56,7 +56,7 @@ def enhanced_calibration(raw_data, n_sigma=3):
     
     return b_clean, A_final
 
-def mag_calibration(mpu, num_samples=4500):
+def mag_calibration(mpu, num_samples):
 
     print("Mag calibration is starting...")
     raw_data = []
@@ -78,11 +78,12 @@ def mag_calibration(mpu, num_samples=4500):
     U, s, V = np.linalg.svd(m_centered)
     A = V.T @ np.diag(1/np.sqrt(s)) @ V
 
+    # TODO: save in txt
     print("A and b")
     print(A)
     print(b)
 
-    b_clean, A_final = enhanced_calibration(raw_data)
+    """b_clean, A_final = enhanced_calibration(raw_data)
 
     print("Enhanced A and b")
     print(A_final)
@@ -90,12 +91,14 @@ def mag_calibration(mpu, num_samples=4500):
 
     # Apply calibration
     calibrated_data = (A @ (raw_data - b).T).T
-    calibrated_data_enhanced = (A_final @ (raw_data - b_clean).T).T
+    calibrated_data_enhanced = (A_final @ (raw_data - b_clean).T).T"""
+
+    calibrated_data = (A @ (raw_data - b).T).T
 
     fig = plt.figure(figsize=(12, 6))
 
     # 1. Ham Veri (Kalibrasyon Öncesi)
-    ax1 = fig.add_subplot(131, projection='3d')
+    ax1 = fig.add_subplot(121, projection='3d')
     ax1.scatter(raw_data[:, 0], raw_data[:, 1], raw_data[:, 2], c='r', label='Ham Veri', alpha=0.6)
     ax1.set_title('Kalibrasyon Öncesi (Ham Veri)')
     ax1.set_xlabel('X Ekseni (µT)')
@@ -104,7 +107,7 @@ def mag_calibration(mpu, num_samples=4500):
     ax1.legend()
 
     # 2. Kalibre Edilmiş Veri (Sonrası)
-    ax2 = fig.add_subplot(132, projection='3d')
+    ax2 = fig.add_subplot(122, projection='3d')
     ax2.scatter(calibrated_data[:, 0], calibrated_data[:, 1], calibrated_data[:, 2], c='g', label='Kalibre Edilmiş', alpha=0.6)
     ax2.set_title('Kalibrasyon Sonrası')
     ax2.set_xlabel('X Ekseni (µT)')
@@ -113,20 +116,20 @@ def mag_calibration(mpu, num_samples=4500):
     ax2.legend()
 
     # 2. Kalibre Edilmiş Veri (Sonrası)
-    ax3 = fig.add_subplot(133, projection='3d')
+    """ax3 = fig.add_subplot(133, projection='3d')
     ax3.scatter(calibrated_data_enhanced[:, 0], calibrated_data_enhanced[:, 1], calibrated_data_enhanced[:, 2], c='g', label='Kalibre Edilmiş', alpha=0.6)
     ax3.set_title('Kalibrasyon Zenginleştirme Sonrası')
     ax3.set_xlabel('X Ekseni (µT)')
     ax3.set_ylabel('Y Ekseni (µT)')
     ax3.set_zlabel('Z Ekseni (µT)')
-    ax3.legend()
+    ax3.legend()"""
 
     plt.tight_layout()
     plt.savefig("mag_calibration.png")
 
     print("Raw data mean:", np.mean(raw_data, axis=0))
-    print("Calibrated data mean:", np.mean(calibrated_data_enhanced, axis=0))
-    print("Calibrated magnitude mean:", np.mean(np.linalg.norm(calibrated_data_enhanced, axis=1)))
-    print("Calibrated magnitude std:", np.std(np.linalg.norm(calibrated_data_enhanced, axis=1)))
+    print("Calibrated data mean:", np.mean(calibrated_data, axis=0))
+    print("Calibrated magnitude mean:", np.mean(np.linalg.norm(calibrated_data, axis=1)))
+    print("Calibrated magnitude std:", np.std(np.linalg.norm(calibrated_data, axis=1)))
 
     return A, b

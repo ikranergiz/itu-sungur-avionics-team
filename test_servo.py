@@ -16,6 +16,8 @@ def test_servo(maestro, target):
         maestro._set_target(5, target)
         time.sleep(1)"""
 
+
+
         set_pitch(maestro, 10)
         time.sleep(3)
         set_pitch(maestro, 45)
@@ -44,6 +46,11 @@ def test_servo(maestro, target):
 
 def main():
     maestro = Maestro(serial_dev="/dev/ttyAMA0", baud=9600)
+
+    maestro.set_acceleration(0, 250)
+    maestro.set_acceleration(2, 250)
+    maestro.set_acceleration(4, 250)
+    maestro.set_acceleration(5, 250)
 
     test_servo(maestro, target=3200)
  

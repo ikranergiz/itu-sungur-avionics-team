@@ -129,23 +129,23 @@ def main():
     address_mpu_master=MPU9050_ADDRESS_68, # In 0x68 Address
     address_mpu_slave=None, 
     bus=1,
-    gfs=GFS_1000, 
-    afs=AFS_8G, 
-    mfs=AK8963_BIT_16, 
+    gfs=GFS_250, 
+    afs=AFS_2G, 
+    mfs=AK8963_BIT_14, 
     mode=AK8963_MODE_C100HZ)
 
     mpu.configure() # Apply the settings to the registers.
     print("MPU9250 initialized.")
 
     ax_offset, ay_offset, az_offset, gx_offset, gy_offset, gz_offset = imu_calibration(mpu, num_samples=1000)
-    #A, b = mag_calibration(mpu, num_samples=5000)
+    #A, b = mag_calibration(mpu, num_samples=4500)
 
     A = np.loadtxt('a.txt', dtype=float)
     b = np.loadtxt('b.txt', dtype=float)
 
     print(A)
-    print(b)            
-   
+    print(b)       
+
     # Hardware UART configuration
     maestro = Maestro(serial_dev="/dev/ttyAMA0", baud=9600)
     print("Maestro initialized.")
@@ -220,24 +220,27 @@ def main():
 
             m_calibrated = A @ (m_raw - b)
             
-            ax = (ax - ax_offset) * 9.81
+            """ax = (ax - ax_offset) * 9.81
             ay = (ay - ay_offset) * 9.81
             az = (az - az_offset) * 9.81
 
             gx -= gx_offset
             gy -= gy_offset
-            gz -= gz_offset
+            gz -= gz_offset"""
 
             a_local = (ax, ay, az)
             g_local = (gx, gy, gz)
 
             # Calculate local attitude phi_local, theta_local, psi_local
             phi_local, theta_local = get_accel_angles(a_local) # rad/sn
+            print(m_calibrated)
+            
             psi_local, psi_deg = get_mag_angles(m_calibrated, phi_local, theta_local)
 
             phi_deg, theta_deg = math.degrees(phi_local), math.degrees(theta_local)
-            print(psi_deg)
-            """R = get_rotation_matrix(phi_local, theta_local, psi_local)
+
+            time.sleep(0.1)
+            R = get_rotation_matrix(phi_local, theta_local, psi_local)
 
             # Add local accelerations to the a__local_list
             v_local = get_local_velocities_and_positions(a_local, 9.81, dt=0.01).transpose()
@@ -253,20 +256,17 @@ def main():
             pitch_out = pid_pitch.update(error_pitch, dt=0.001)
             servo_angle = 68 + (pitch_out) * (122 - 22) / 60 # -30 - 30 -> 22 - 122
             set_pitch(maestro, servo_angle)
-            print("*" * 20)"""
 
             # PID for yaw  
-            """error_yaw = (psi_local + 180) % 360 - 180  # [-180, 180]
+            error_yaw = (psi_local + 180) % 360 - 180  # [-180, 180]
             yaw_out = pid_yaw.update(error_yaw, dt=0.001)
-            set_yaw(maestro, new_servo_angle)
-
-            print(psi_local)
-            print("-" * 20)"""
+            servo_angle = 68 + (pitch_out) * (122 - 22) / 60 # -30 - 30 -> 22 - 122
+            set_yaw(maestro, servo_angle)
 
             # PID for theta angle
-            """error_velocity = target_velocity - v_global[0]
+            error_velocity = target_velocity - v_global[0]
             velocity_out = pid_velocity.update(error_velocity, dt=0.001)
-            velocity_out = 1150 + velocity_out * (1320 - 1150) / 2
+            velocity_out = 1200 + velocity_out * (1320 - 1200) / 2
 
             if velocity_out > prev_velocity_out:
                 # Speed up
@@ -279,7 +279,7 @@ def main():
                     thruster.set_us(us)
                     time.sleep(thruster.ramp_dly)
 
-            prev_velocity_out = velocity_out"""
+            prev_velocity_out = velocity_out
 
             # PID for depth 
             """error_depth = target_depth - depth
@@ -287,7 +287,7 @@ def main():
 
             #normalized_speed = max(-1.0, min(1.0, velocity_control_output / 100.0))
 
-            """log_data = {
+            log_data = {
                 "phi": phi_deg, "theta": theta_deg, "psi": psi_deg,
                 "ax": a_local[0], "ay": a_local[1], "az": a_local[2],
                 "gx": g_local[0], "gy": g_local[1], "gz": g_local[2],
@@ -299,7 +299,7 @@ def main():
 
             with open(log_path, mode='a', newline='') as file:
                 writer = csv.DictWriter(file, fieldnames=log_data.keys())
-                writer.writerow(log_data)"""
+                writer.writerow(log_data)
 
             #time.sleep(1)
 

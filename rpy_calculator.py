@@ -40,6 +40,7 @@ def get_mag_angles(m, pitch, roll):
      # Step 1: Apply pitch rotation
     cos_pitch = np.cos(pitch)
     sin_pitch = np.sin(pitch)
+
     mx_pitched = mx * cos_pitch + mz * sin_pitch
     mz_pitched = -mx * sin_pitch + mz * cos_pitch
     
