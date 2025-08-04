@@ -4,44 +4,45 @@
  *  Created on: Apr 3, 2025
  *      Author: ikranergiz
  */
+
+#ifndef	MPU6050_H
+#define MPU6050_H
 #include <stdint.h>
 
-#ifndef INC_MPU6050_H_
-#define INC_MPU6050_H_
+extern float gx_offset;
+extern float gy_offset;
+extern float gz_offset;
 
-extern float Gx_offset;
-extern float Gy_offset;
-extern float Gz_offset;
-
-extern float Ax_offset;
-extern float Ay_offset;
-extern float Az_offset;
-
+extern float ax_offset;
+extern float ay_offset;
+extern float az_offset;
 
 typedef struct {
-	float Ax;
-	float Ay;
-	float Az;
+	float ax;
+	float ay;
+	float az;
 } AccelData;
 
 typedef struct {
-	float Gx;
-	float Gy;
-	float Gz;
+	float gx;
+	float gy;
+	float gz;
 } GyroData;
 
-void MPU6050Init(void);
-void ReadAccelData(AccelData *AccelData);
-void ReadGyroData(GyroData *GyroData);
-void MPU6050SelfTest(void);
-void CalibrateGyro(void);
-void CalibrateAccel(void);
-void GetAccelAngles(AccelData *AccelData, float *PhiHatAccRad, float *ThetaHatAccRad);
-void RadToDeg(float *RadAngle, float *DegAngle);
-void GetGyroAngles(GyroData *GyroData, float *PhiHatRad, float *ThetaHatRad, float *PhiDotRad, float *ThetaDotRad);
-void GetIMUData(AccelData *AccelData, GyroData *GyroData);
-void ComplementaryFilter(float *PhiHatRad, float *ThetaHatRad, float *PhiHatAccRad, float *ThetaHatAccRad,
-						float *PhiDotRad, float *ThetaDotRad);
+int mpu6050_init(void);
+int readDeviceId(uint8_t *id);
+uint8_t read_accel_data(AccelData *accel_data);
+uint8_t read_gyro_data(GyroData *gyro_data);
+void mpu6050_test(void);
+void calibrate_gyro(int samples);
+void calibrate_accel(int samples);
+void get_accel_angles(AccelData *accel_data, float *roll_rad, float *pitch_rad);
+void rad_to_deg(float *angle_rad, float *angle_deg);
+void get_gyro_angles(GyroData *gyro_data, float *roll_rad, float *pitch_rad, float *roll_dot_rad, float *pitch_dot_rad);
+void get_imu_data(AccelData *accel_data, GyroData *gyro_data);
+void complementary_filter(float *roll_rad, float *pitch_rad, float *roll_acc_rad, float *pitch_acc_rad,
+						float *roll_dot_rad, float *pitch_dot_rad);
+
 
 #define MPU6050_DEV_ADDR 		(0x68 << 1)
 #define GYRO_CONFIG_ADRR 		(0x1B) //27
@@ -51,19 +52,17 @@ void ComplementaryFilter(float *PhiHatRad, float *ThetaHatRad, float *PhiHatAccR
 #define SMPRT_DIV 				(0x19) //25
 #define GYRO_CONFIG 			(0x1B)
 #define ACCEL_CONFIG 			(0x1C)
-#define GYRO_CONFIG 			(0x1B)
-#define ACCEL_CONFIG 			(0x1C)
 #define ACCEL_XOUT_H 			(0x3B)
 #define GYRO_XOUT_H 			(0x43)
 #define LSB_ACCEL 				2048.0f
 #define LSB_GYRO 				16.4f
 
 #define MPU6050_WHO_AM_I_EXPECTED  		0x68
-#define G_MPS2 							 9.81000000000f
+#define G_MPS2 							9.81000000000f
 #define RAD_TO_DEG 						57.2957795131f
 #define M_PI 							3.14159265358979323846
 #define ALPHA 							0.05f // should be checked again
 #define DELTA_T							1000
 #define SAMPLE_TIME_MS_USB 				20
 
-#endif /* INC_MPU6050_H_ */
+#endif /* MPU6050_H*/

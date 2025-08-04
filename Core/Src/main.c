@@ -38,11 +38,6 @@
 
 /* Private macro -------------------------------------------------------------*/
 /* USER CODE BEGIN PM */
-#ifndef M_PI
-#define M_PI 3.14159265358979323846
-#endif
-
-#define G_MPS2 					9.81000000000f //Meters Per Second^2
 
 /* USER CODE END PM */
 
@@ -61,6 +56,13 @@ float PhiDotRad = 0.0f, ThetaDotRad = 0.0f;
 float PhiHatDeg = 0.0f, ThetaHatDeg = 0.0f;
 float PhiHatAccDeg = 0.0f, ThetaHatAccDeg = 0.0f;
 
+float ax = 0.0f, ay = 0.0f, az = 0.0f;
+float gx = 0.0f, gy = 0.0f, gz = 0.0f;
+
+char tx_buffer[100];
+uint32_t timerUSB = 0;
+GyroData gyroData = { 0 };
+AccelData accelData = { 0 };
 
 /* USER CODE END PV */
 
@@ -108,14 +110,11 @@ int main(void)
   MX_GPIO_Init();
   MX_I2C1_Init();
   /* USER CODE BEGIN 2 */
-	MPU6050Init();
-	CalibrateGyro();
-	CalibrateAccel();
+	mpu6050_init();
+	calibrate_gyro(2000);
+	calibrate_accel(2000);
 
 	//MPU6050_SelfTest();
-	uint32_t timerUSB = 0;
-	GyroData GyroData = {0};
-	AccelData AccelData = {0};
 
   /* USER CODE END 2 */
 
@@ -127,62 +126,62 @@ int main(void)
     /* USER CODE BEGIN 3 */
 		if (HAL_GetTick() - timerUSB >= (SAMPLE_TIME_MS_USB)) {
 
-			ReadAccelData(&AccelData);
-			ReadGyroData(&GyroData);
+			read_accel_data(&accelData);
+			read_gyro_data(&gyroData);
 
-			GetIMUData(&AccelData, &GyroData);
+			get_imu_data(&accelData, &gyroData);
 
-			/*("Accelerometer\n");
-			 printf("X: %.3f, Y: %.3f, Z: %.3f\n", AccelData.Ax, AccelData.Ay, AccelData.Az);
-			 printf("Gyroscope\n");
-			 printf("X: %.3f, Y: %.3f, Z: %.3f\n", GyroData.Gx, GyroData.Gy, GyroData.Gz);*/
+			ax = accelData.ax;
+			ay = accelData.ay;
+			az = accelData.az;
 
-			/*
-			 *
-			 * Roll, pitch and yaw estimate using accelerometer
-			 *
-			 */
+			gx = gyroData.gx;
+			gy = gyroData.gy;
+			gz = gyroData.gz;
 
-			GetAccelAngles(&AccelData, &PhiHatAccRad, &ThetaHatAccRad);
-			RadToDeg(&PhiHatAccRad, &PhiHatAccDeg);
-			RadToDeg(&ThetaHatAccRad, &ThetaHatAccDeg);
+			int s = snprintf(tx_buffer, sizeof(tx_buffer),
+					"%.2f %.2f %.2f %.2f %.2f %.2f", ax, ay, az, gx, gy, gz);
+			printf("%d %d", s, sizeof(tx_buffer));
+			if (s <= sizeof(tx_buffer)) {
+				printf("ERROR!");
+			}
+			/*if (HAL_UART_Transmit(&huart1, (uint8_t*) tx_buffer,
+					sizeof(tx_buffer), 1000) == HAL_OK) {
+				HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_RESET); // LED ON
+				HAL_Delay(500);
+				HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET);*/
 
-			if (fabsf(ThetaHatAccDeg) < 0.01f) {
-				HAL_GPIO_WritePin(GPIOD, GPIO_PIN_14, GPIO_PIN_SET);   // PD14 HIGH
-				HAL_Delay(100);
-				HAL_GPIO_WritePin(GPIOD, GPIO_PIN_14, GPIO_PIN_RESET); // PD14 LOW
+
+				/*
+				 *
+				 * Roll, pitch and yaw estimate using accelerometer
+				 *
+				 */
+				printf("pitch: %.2f\n", ThetaHatAccDeg);
+				get_accel_angles(&accelData, &PhiHatAccRad, &ThetaHatAccRad);
+				rad_to_deg(&PhiHatAccRad, &PhiHatAccDeg);
+				rad_to_deg(&ThetaHatAccRad, &ThetaHatAccDeg);
+
+
+				/*
+				 *
+				 * Roll, pitch and yaw estimate using gyroscope
+				 *
+				 */
+
+				//get_gyro_angles(&GyroData, &PhiHatRad, &ThetaHatRad, &PhiDotRad, &ThetaDotRad);
+
+
+				rad_to_deg(&PhiHatRad, &PhiHatDeg);
+				rad_to_deg(&ThetaHatRad, &ThetaHatDeg);
+
+				 printf("roll: %.2f, pitch: %.2f\n", PhiHatDeg, ThetaHatDeg);
+
+				 timerUSB = HAL_GetTick();
 
 			}
-			printf("roll: %.2f, pitch: %.2f\n", PhiHatAccDeg, ThetaHatAccDeg);
-			/*
-			 *
-			 * Roll, pitch and yaw estimate using gyroscope
-			 *
-			 */
-
-			//GetGyroAngles(&GyroData, &PhiHatRad, &ThetaHatRad, &PhiDotRad, &ThetaDotRad);
-
-			/*
-			 *
-			 * Complementary Filter
-			 *
-			 */
-			/*ComplementaryFilter(&PhiHatRad, &ThetaHatRad, &PhiHatAccRad,
-					&ThetaHatAccRad, &PhiDotRad, &ThetaDotRad);
-
-			RadToDeg(&PhiHatRad, &PhiHatDeg);
-			RadToDeg(&ThetaHatRad, &ThetaHatDeg);
-
-			printf("roll: %.2f, pitch: %.2f\n", PhiHatDeg, ThetaHatDeg);
-
-
-
-			timerUSB = HAL_GetTick();*/
-
 
 		}
-
-	}
   /* USER CODE END 3 */
 }
 
@@ -203,12 +202,13 @@ void SystemClock_Config(void)
   /** Initializes the RCC Oscillators according to the specified parameters
   * in the RCC_OscInitTypeDef structure.
   */
-  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSE;
-  RCC_OscInitStruct.HSEState = RCC_HSE_ON;
+  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI;
+  RCC_OscInitStruct.HSIState = RCC_HSI_ON;
+  RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
-  RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSE;
+  RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSI;
   RCC_OscInitStruct.PLL.PLLM = 8;
-  RCC_OscInitStruct.PLL.PLLN = 336;
+  RCC_OscInitStruct.PLL.PLLN = 168;
   RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV2;
   RCC_OscInitStruct.PLL.PLLQ = 7;
   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
@@ -278,15 +278,14 @@ static void MX_GPIO_Init(void)
   /* USER CODE END MX_GPIO_Init_1 */
 
   /* GPIO Ports Clock Enable */
-  __HAL_RCC_GPIOH_CLK_ENABLE();
   __HAL_RCC_GPIOD_CLK_ENABLE();
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOD, GPIO_PIN_14, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOD, GPIO_PIN_14|GPIO_PIN_7, GPIO_PIN_RESET);
 
-  /*Configure GPIO pin : PD14 */
-  GPIO_InitStruct.Pin = GPIO_PIN_14;
+  /*Configure GPIO pins : PD14 PD7 */
+  GPIO_InitStruct.Pin = GPIO_PIN_14|GPIO_PIN_7;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
@@ -317,14 +316,13 @@ int _write(int file, char *ptr, int len) {
 void Error_Handler(void)
 {
   /* USER CODE BEGIN Error_Handler_Debug */
-	/* User can add his own implementation to report the HAL error return state */
-	__disable_irq();
-	while (1) {
-	}
+		/* User can add his own implementation to report the HAL error return state */
+		__disable_irq();
+		while (1) {
+		}
   /* USER CODE END Error_Handler_Debug */
 }
-
-#ifdef  USE_FULL_ASSERT
+#ifdef USE_FULL_ASSERT
 /**
   * @brief  Reports the name of the source file and the source line number
   *         where the assert_param error has occurred.
