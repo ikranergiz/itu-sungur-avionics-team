@@ -12,7 +12,7 @@
 
 // extern - defined in another file.
 
-extern I2C_HandleTypeDef hi2c1;
+extern I2C_HandleTypeDef hi2c2;
 AccelData accelOffset;
 GyroData gyroOffset;
 
@@ -38,7 +38,7 @@ static int error_status(HAL_StatusTypeDef status, const char *msg) {
 int readDeviceId(uint8_t *id) {
 	HAL_StatusTypeDef status;
 
-	status = HAL_I2C_Mem_Read(&hi2c1, MPU6050_DEV_ADDR, WHO_AM_I, 1, id, 1,
+	status = HAL_I2C_Mem_Read(&hi2c2, MPU6050_DEV_ADDR, WHO_AM_I, 1, id, 1,
 			1000);
 	if (error_status(status, "ReadDeviceId") != 0) {
 		return -1;
@@ -52,12 +52,12 @@ int mpu6050_init(void) {
 	uint8_t buffer = 0;
 	uint8_t id = 0;
 
-	status = HAL_I2C_IsDeviceReady(&hi2c1, MPU6050_DEV_ADDR, 1, 1000);
+	status = HAL_I2C_IsDeviceReady(&hi2c2, MPU6050_DEV_ADDR, 1, 1000);
 	if (status != HAL_OK) {
 		return error_status(status, "IsDeviceReady");
 	}
 
-	status = HAL_I2C_Mem_Write(&hi2c1, MPU6050_DEV_ADDR, PWR_MNGMT_1, 1,
+	status = HAL_I2C_Mem_Write(&hi2c2, MPU6050_DEV_ADDR, PWR_MNGMT_1, 1,
 			&buffer, 1, 1000);
 	if (status != HAL_OK) {
 		return error_status(status, "PWR_MNGMT_1");
@@ -70,7 +70,7 @@ int mpu6050_init(void) {
 	buffer = (0x1); 		// activate DLPF 	1 kHz 	band width 184-188 Hz
 	//buffer = 0x0; 			// deactivate DLPF 	8 kHz 	band width 260-266 Hz
 
-	status = HAL_I2C_Mem_Write(&hi2c1, MPU6050_DEV_ADDR, CONFIG, 1, &buffer, 1,
+	status = HAL_I2C_Mem_Write(&hi2c2, MPU6050_DEV_ADDR, CONFIG, 1, &buffer, 1,
 			1000);
 	if (status != HAL_OK) {
 		return error_status(status, "activate DLPF CONFIG");
@@ -79,7 +79,7 @@ int mpu6050_init(void) {
 	// Sample Rate = Gyroscope Output Rate / (1 + SMPLRT_DIV)
 	/* Gyroscope Output Rate = 8kHz when the DLPF is disabled (DLPF_CFG = 0) */
 	buffer = 0x0;
-	status = HAL_I2C_Mem_Write(&hi2c1, MPU6050_DEV_ADDR, SMPRT_DIV, 1, &buffer,
+	status = HAL_I2C_Mem_Write(&hi2c2, MPU6050_DEV_ADDR, SMPRT_DIV, 1, &buffer,
 			1, 1000);
 
 	if (status != HAL_OK) {
@@ -92,13 +92,13 @@ int mpu6050_init(void) {
 	// Set the sensitivity ±16g and ± 2000 °/s
 	buffer = (0x1 << 3) | (0x1 << 4);
 
-	status = HAL_I2C_Mem_Write(&hi2c1, MPU6050_DEV_ADDR, ACCEL_CONFIG, 1,
+	status = HAL_I2C_Mem_Write(&hi2c2, MPU6050_DEV_ADDR, ACCEL_CONFIG, 1,
 			&buffer, 1, 1000);
 	if (status != HAL_OK) {
 		return error_status(status, "ACCEL_CONFIG");
 	}
 
-	status = HAL_I2C_Mem_Write(&hi2c1, MPU6050_DEV_ADDR, GYRO_CONFIG, 1,
+	status = HAL_I2C_Mem_Write(&hi2c2, MPU6050_DEV_ADDR, GYRO_CONFIG, 1,
 			&buffer, 1, 1000);
 	if (status != HAL_OK) {
 		return error_status(status, "GYRO_CONFIG");
@@ -167,7 +167,7 @@ void mpu6050_test(void) {
 	calibrate_accel(2000);
 
 	uint8_t selfTestData[6];
-	HAL_I2C_Mem_Read(&hi2c1, MPU6050_DEV_ADDR, ACCEL_XOUT_H, 1, selfTestData, 6,
+	HAL_I2C_Mem_Read(&hi2c2, MPU6050_DEV_ADDR, ACCEL_XOUT_H, 1, selfTestData, 6,
 	HAL_MAX_DELAY);
 
 	int16_t Accel_X_RAW = (int16_t) (selfTestData[0] << 8 | selfTestData[1]);
@@ -182,7 +182,7 @@ void mpu6050_test(void) {
 	ay -= ay_offset;
 	az -= az_offset;
 
-	HAL_I2C_Mem_Read(&hi2c1, MPU6050_DEV_ADDR, GYRO_XOUT_H, 1, selfTestData, 6,
+	HAL_I2C_Mem_Read(&hi2c2, MPU6050_DEV_ADDR, GYRO_XOUT_H, 1, selfTestData, 6,
 			1000);
 
 	int16_t Gyro_X_RAW = (int16_t) (selfTestData[0] << 8 | selfTestData[1]);
@@ -238,7 +238,7 @@ uint8_t read_accel_data(AccelData *accelData) {
 	uint8_t buffer[6];
 	HAL_StatusTypeDef status;
 
-	status = HAL_I2C_Mem_Read(&hi2c1, MPU6050_DEV_ADDR, ACCEL_XOUT_H, 1, buffer,
+	status = HAL_I2C_Mem_Read(&hi2c2, MPU6050_DEV_ADDR, ACCEL_XOUT_H, 1, buffer,
 			6, 1000);
 
 	if (status != HAL_OK) {
@@ -260,7 +260,7 @@ uint8_t read_gyro_data(GyroData *gyroData) {
 	uint8_t buffer[6];
 	HAL_StatusTypeDef status;
 
-	status = HAL_I2C_Mem_Read(&hi2c1, MPU6050_DEV_ADDR, GYRO_XOUT_H, 1, buffer,
+	status = HAL_I2C_Mem_Read(&hi2c2, MPU6050_DEV_ADDR, GYRO_XOUT_H, 1, buffer,
 			6, 1000);
 
 	if (status != HAL_OK) {
