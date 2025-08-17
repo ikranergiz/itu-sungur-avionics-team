@@ -19,6 +19,9 @@ class Thruster:
         self.ramp_step = 5
         self.ramp_dly = 0.2
 
+        self.set_us(self.min_us)
+        time.sleep(self.ramp_dly)
+
     def speed_to_pwm_us(self, speed):
         mid_us = self.arm_us
         pwm_range = (self.max_us - self.min_us) / 2

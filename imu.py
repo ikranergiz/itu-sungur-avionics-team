@@ -1,154 +1,199 @@
-import board
-from adafruit_icm20x import ICM20948
-from adafruit_icm20x import  AccelDLPFFreq, GyroDLPFFreq, AccelRange, GyroRange 
+import time
 import numpy as np
+import matplotlib.pyplot as plt
 
-HARD_IRON_OFFSET = (-5.549999999999997, 21.9, 14.850000000000001)
-SOFT_IRON_SCALE = (1.0473333333333332, 1.1559970566593085, 0.8473570658036678)
+from mpu9250_jmdev.registers import *
+from mpu9250_jmdev.mpu_9250 import MPU9250
 
-class IMU:
-    """Wrapper class for the Adafruit ICM20948 sensor."""
+class IMU():
+    def __init__(self):
+        self.imu = MPU9250(
+            address_ak=0x68, 
+            address_mpu_master=MPU9050_ADDRESS_68, # In 0x68 Address
+            address_mpu_slave=None, 
+            bus=1,
+        gfs=GFS_250, 
+        afs=AFS_2G, 
+        mfs=AK8963_BIT_14, 
+        mode=AK8963_MODE_C100HZ)
 
-    def __init__(self, i2c=None, address=0x69):
-        # If no I2C object is provided, use the default board I2C
-        self.i2c = i2c or board.I2C()
-        self._sensor = ICM20948(self.i2c, address)
+        self.imu.configure() # Apply the settings to the registers.
 
-        self._sensor.accelerometer_range = AccelRange.RANGE_16G
-        self._sensor.gyro_range = GyroRange.RANGE_1000_DPS
+        self.a_offset = None
+        self.g_offset = None
+        self.m_offset = None
+        self.A = None
+        self.b = None
 
-        # low-pass filter
-        self._sensor.accel_dlpf_cutoff = AccelDLPFFreq.FREQ_246_0HZ_3DB
-        # FREQ_196_6HZ_3DB
-        self._sensor.gyro_dlpf_cutoff = GyroDLPFFreq.FREQ_119_5HZ_3DB
+        print("MPU9250 initialized.")
 
-        # List all possible dlpff 
-        """import inspect
-        print([name for name, _ in inspect.getmembers(AccelDLPFFreq) if not name.startswith("_")])
-        print([name for name, _ in inspect.getmembers(GyroDLPFFreq) if not name.startswith("_")])"""
-    
-        self._acceleration_offset = np.zeros(3)
-        self._gyro_offset = np.zeros(3)
+    def calculate_offset(self, num_samples=1000):
 
-        self._mag_offset = np.zeros(3)
-        self._mag_scale = np.ones(3)
-          
-        self._hard_iron_offset = HARD_IRON_OFFSET
-        self._soft_iron_scale = SOFT_IRON_SCALE
-
-        self.gravity = self._sensor.gravity
-   
-    @property
-    def acceleration(self):
-        """Return acceleration in m/s^2 as (x, y, z)."""
-        local_acceleration = np.array(self._sensor.acceleration)
-        return local_acceleration - self._acceleration_offset
-
-    @property
-    def gyro(self):
-        """Return gyroscope data in dps as (x, y, z)."""
-        local_gyro = np.array(self._sensor.gyro)
-        return local_gyro - self._gyro_offset
-       
-    @property
-    def magnetic(self):
-        """Return magnetic field in microteslas as (x, y, z)."""
-        m = np.array(self._sensor.magnetic)
-       
-        """mx -= self._hard_iron_offset[0]
-        my -= self._hard_iron_offset[1]
-        mz -= self._hard_iron_offset[2]
-        mx *= self._soft_iron_scale[0]
-        my *= self._soft_iron_scale[1]
-        mz *= self._soft_iron_scale[2]"""
-        return m - self._mag_offset
-
-    def _hard_iron_distortion(self, raw_magnetic):
-        """Set hard iron distortion values."""
-        x = raw_magnetic[:, 0]
-        y = raw_magnetic[:, 1]
-        z = raw_magnetic[:, 2]
-
-        offset_x = (max(x) + min(x)) / 2
-        offset_y = (max(y) + min(y)) / 2
-        offset_z = (max(z) + min(z)) / 2
-
-        self._hard_iron_offset = [float(x) for x in (offset_x, offset_y, offset_z)]
-
-        return self._hard_iron_offset
-    
-    def _soft_iron_distortion(self, raw_magnetic):
-        """Set soft iron distortion values."""
-        x = raw_magnetic[:, 0]
-        y = raw_magnetic[:, 1]
-        z = raw_magnetic[:, 2]
-
-        avg_delta_x = (max(x) - min(x)) / 2
-        avg_delta_y = (max(y) - min(y)) / 2
-        avg_delta_z = (max(z) - min(z)) / 2
-
-        avg_delta = (avg_delta_x + avg_delta_y + avg_delta_z) / 3
-
-        scale_x = avg_delta / avg_delta_x
-        scale_y = avg_delta / avg_delta_y
-        scale_z = avg_delta / avg_delta_z
-
-        self._soft_iron_scale = [float(x) for x in (scale_x, scale_y, scale_z)]
-
-        return self._soft_iron_scale
-    
-    def calibrate_acc(self, num_samples=1000):
-        """Calibrate the accelerometer."""
-        print("Starting accelerometer calibration...")
-        ax_list, ay_list, az_list = [], [], []
+        print("Calibration is starting...")
+        ax_offset, ay_offset, az_offset = 0, 0, 0
+        gx_offset, gy_offset, gz_offset = 0, 0, 0
+        mx_offset, my_offset, mz_offset = 0, 0, 0
 
         for i in range(num_samples):
+            ax, ay, az = self.imu.readAccelerometerMaster()
+            gx, gy, gz = self.imu.readGyroscopeMaster()
+            mx, my, mz = self.imu.readMagnetometerMaster()
 
-            ax_list.append(self._sensor.acceleration[0])
-            ay_list.append(self._sensor.acceleration[1])
-            az_list.append(self._sensor.acceleration[2] - self.gravity)
+            ax_offset += ax
+            ay_offset += ay
+            az_offset += az - 1.0
 
-        offset_ax = float(np.mean(np.array(ax_list)))
-        offset_ay = float(np.mean(np.array(ay_list)))
-        offset_az = float(np.mean(np.array(az_list)))
+            gx_offset += gx
+            gy_offset += gy
+            gz_offset += gz
 
-        self._acceleration_offset = (offset_ax, offset_ay, offset_az)
+            mx_offset += mx
+            my_offset += my
+            mz_offset += mz
 
-        print(f"Acceleration calibration complete. Offset: {self._acceleration_offset}")
+        mx_offset /= num_samples
+        my_offset /= num_samples
+        mz_offset /= num_samples
 
-    def calibrate_gyro(self, num_samples=1000):
-        """Calibrate the gyroscope."""
-        print("Starting gyroscope calibration...")
-        gx_list, gy_list, gz_list = [], [], []
-        for i in range(num_samples):
+        ax_offset /= num_samples
+        ay_offset /= num_samples
+        az_offset /= num_samples
+
+        gx_offset /= num_samples
+        gy_offset /= num_samples
+        gz_offset /= num_samples
+
+        a_offset = np.array([ax_offset, ay_offset, az_offset])
+        g_offset = np.array([gx_offset, gy_offset, gz_offset])
+        m_offset = np.array([mx_offset, my_offset, mz_offset])
+
+        print(f"a_offset: {a_offset[0]:.2f}, {a_offset[1]:.2f}, {a_offset[2]:.2f}")
+        print(f"g_offset: {g_offset[0]:.2f}, {g_offset[1]:.2f}, {g_offset[2]:.2f}")
+        print(f"m_offset: {m_offset[0]:.2f}, {m_offset[1]:.2f}, {m_offset[2]:.2f}")
+
+        self.a_offset = a_offset
+        self.g_offset = g_offset
+        self.m_offset = m_offset
+
+        return a_offset, g_offset, m_offset
+
+    def enhanced_calibration(raw_data, n_sigma=3):
+        # 1. Hard iron
+        b = np.mean(raw_data, axis=0)
+        centered = raw_data - b
         
-            gx_list.append(self._sensor.gyro[0])
-            gy_list.append(self._sensor.gyro[1])
-            gz_list.append(self._sensor.gyro[2])
+        # 2. Soft iron with outlier rejection
+        cov = np.cov(centered.T)
+        eigvals, eigvecs = np.linalg.eig(cov)
+        A = eigvecs @ np.diag(1/np.sqrt(eigvals)) @ eigvecs.T
+        
+        # 3. Initial calibration
+        calibrated = (A @ centered.T).T
+        
+        # 4. Remove outliers
+        norms = np.linalg.norm(calibrated, axis=1)
+        mask = np.abs(norms - 1.0) < n_sigma*np.std(norms)
+        
+        # 5. Recompute with clean data
+        b_clean = np.mean(raw_data[mask], axis=0)
+        A_clean = np.cov((raw_data[mask] - b_clean).T)
+        eigvals, eigvecs = np.linalg.eig(A_clean)
+        A_final = eigvecs @ np.diag(1/np.sqrt(eigvals)) @ eigvecs.T
+        
+        return b_clean, A_final
 
-        offset_gx = float(np.mean(np.array(gx_list)))
-        offset_gy = float(np.mean(np.array(gy_list)))
-        offset_gz = float(np.mean(np.array(gz_list)))
+    def mag_calibration(self, num_samples):
 
-        self._gyro_offset = (offset_gx, offset_gy, offset_gz)
+        print("Mag calibration is starting...")
+        raw_data = []
+        for i in range(num_samples):
+            raw_data.append(self.imu.readMagnetometerMaster())
+        time.sleep(0.01)
+        
+        # Assuming raw_magnetic is your Nx3 array of raw measurements
+        raw_data = np.array(raw_data)
 
-        print(f"Gyro calibration complete. Offset: {self._gyro_offset}")
-    
-    def calibrate_mag(self, num_samples=7000):
-        """Calibrate the sensor."""
-        print("Starting magnetometer calibration...")
-        magnetic = []
-        for i in range (num_samples):
-            magnetic.append(self._sensor.magnetic)
+        # Calculate hard iron offsets (better to use mean than (max+min)/2)
+        b = np.mean(raw_data, axis=0)
 
-        magnetic = np.array(magnetic)
+        # Center the data
+        m_centered = raw_data - b
 
-        # hard iron distortion
-        self._mag_offset = self._hard_iron_distortion(magnetic)
+        # Calculate soft iron correction
+        # Note: Some implementations use the covariance matrix instead
+        U, s, V = np.linalg.svd(m_centered)
+        A = V.T @ np.diag(1/np.sqrt(s)) @ V
 
-        # soft iron distortion
-        self._mag_scale = self._soft_iron_distortion(magnetic)
+        print("A and b")
+        print(A)
+        print(b)
 
-        print(f"Magnetometer calibration complete. Offset: {self._mag_offset}, Scale: {self._mag_scale}")
+        self.A = A
+        self.b = b
 
-    
+        np.savetxt('a.txt', A, fmt='%.6f')
+        np.savetxt('b.txt', b, fmt='%.6f')
+
+        """b_clean, A_final = enhanced_calibration(raw_data)
+
+        print("Enhanced A and b")
+        print(A_final)
+        print(b_clean)
+
+        # Apply calibration
+        calibrated_data = (A @ (raw_data - b).T).T
+        calibrated_data_enhanced = (A_final @ (raw_data - b_clean).T).T"""
+
+        calibrated_data = (A @ (raw_data - b).T).T
+
+        fig = plt.figure(figsize=(12, 6))
+
+        # 1. Ham Veri (Kalibrasyon Öncesi)
+        ax1 = fig.add_subplot(121, projection='3d')
+        ax1.scatter(raw_data[:, 0], raw_data[:, 1], raw_data[:, 2], c='r', label='Ham Veri', alpha=0.6)
+        ax1.set_title('Kalibrasyon Öncesi (Ham Veri)')
+        ax1.set_xlabel('X Ekseni (µT)')
+        ax1.set_ylabel('Y Ekseni (µT)')
+        ax1.set_zlabel('Z Ekseni (µT)')
+        ax1.legend()
+
+        # 2. Kalibre Edilmiş Veri (Sonrası)
+        ax2 = fig.add_subplot(122, projection='3d')
+        ax2.scatter(calibrated_data[:, 0], calibrated_data[:, 1], calibrated_data[:, 2], c='g', label='Kalibre Edilmiş', alpha=0.6)
+        ax2.set_title('Kalibrasyon Sonrası')
+        ax2.set_xlabel('X Ekseni (µT)')
+        ax2.set_ylabel('Y Ekseni (µT)')
+        ax2.set_zlabel('Z Ekseni (µT)')
+        ax2.legend()
+
+        # 2. Kalibre Edilmiş Veri (Sonrası)
+        """ax3 = fig.add_subplot(133, projection='3d')
+        ax3.scatter(calibrated_data_enhanced[:, 0], calibrated_data_enhanced[:, 1], calibrated_data_enhanced[:, 2], c='g', label='Kalibre Edilmiş', alpha=0.6)
+        ax3.set_title('Kalibrasyon Zenginleştirme Sonrası')
+        ax3.set_xlabel('X Ekseni (µT)')
+        ax3.set_ylabel('Y Ekseni (µT)')
+        ax3.set_zlabel('Z Ekseni (µT)')
+        ax3.legend()"""
+
+        plt.tight_layout()
+        plt.savefig("mag_calibration.png")
+
+        print("Raw data mean:", np.mean(raw_data, axis=0))
+        print("Calibrated data mean:", np.mean(calibrated_data, axis=0))
+        print("Calibrated magnitude mean:", np.mean(np.linalg.norm(calibrated_data, axis=1)))
+        print("Calibrated magnitude std:", np.std(np.linalg.norm(calibrated_data, axis=1)))
+
+        return A, b
+
+    def get_imu_data(self):
+            a_raw = np.array(self.imu.readAccelerometerMaster())
+            g_raw = np.array(self.imu.readGyroscopeMaster())
+            m_raw = np.array(self.imu.readMagnetometerMaster())
+
+            a = (a_raw - self.a_offset) * 9.81
+            g = (g_raw - self.g_offset) 
+            m = (m_raw - self.m_offset)
+
+            #m_calibrated = self.A @ (np.array(m) - self.b)
+
+            return a, g, m

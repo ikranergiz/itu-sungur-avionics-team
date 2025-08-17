@@ -24,10 +24,10 @@ class PID:
         else:
             D = self.Kd * (error - self.prev_error) / dt
 
-        # Tentative integral update
         if not self.clamping:
             new_integral = self.integral + error * dt
             I = self.Ki * new_integral
+
         else:
             I = 0
 
@@ -41,17 +41,7 @@ class PID:
         else:
             output_clamping = output_pid
 
-        if output_pid == output_clamping:
-            saturation1 = 0
-        else:
-            saturation1 = 1
-
-        if np.sign(output_pid) == np.sign(error):
-            saturation2 = 1
-        else:
-            saturation2 = -1
-
-        if saturation1 and saturation2 == 1:
+        if (output_pid == output_clamping) and (np.sign(output_pid) == np.sign(error)) == 1:
             self.clamping = 1
         else:
             self.clamping = 0

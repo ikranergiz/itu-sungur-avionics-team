@@ -1,44 +1,36 @@
 from rpy_calculator import get_accel_angles, get_gyro_rates
-
+from imu import IMU
 import math
 import time
-from imu_calibration import imu_calibration, enhanced_calibration, mag_calibration
 
 from mpu9250_jmdev.registers import *
 from mpu9250_jmdev.mpu_9250 import MPU9250
 
 import numpy as np
 
-mpu = MPU9250(
-address_ak=AK8963_ADDRESS, 
-address_mpu_master=MPU9050_ADDRESS_68, # In 0x68 Address
-address_mpu_slave=None, 
-bus=1,
-gfs=GFS_1000, 
-afs=AFS_8G, 
-mfs=AK8963_BIT_16, 
-mode=AK8963_MODE_C100HZ)
+from filterpy.kalman import KalmanFilter
+from filterpy.common import Q_discrete_white_noise
 
-mpu.configure() # Apply the settings to the registers.
-print("MPU9250 initialized.")
+def main():
 
-ax_offset, ay_offset, az_offset, gx_offset, gy_offset, gz_offset = imu_calibration(mpu, num_samples=1000)
-    
-A, b = mag_calibration(mpu, 4500)
-np.savetxt('a.txt', A, fmt='%f')
-np.savetxt('b.txt', b, fmt='%f')
+    imu = IMU()
+    imu.calculate_offset(num_samples=1000)
 
-while True:        
-    ax, ay, az = imu.get_accel_data()
-    gx, gy, gz = imu.get_gyro_data()
-    
-    a_local = (ax, ay, az)
-    g_local = (gx, gy, gz)
+    while True:        
+        ax, ay, az = imu.readAccelerometerMaster()
+        gx, gy, gz = np.array(imu.readGyroscopeMaster()) 
+        mx, my, mz = imu.readMagnetometerMaster()
 
-    # Calculate local attitude phi_local, theta_local, psi_local
-    phi_local, theta_local = get_accel_angles(a_local)
-    phi_deg, theta_deg = math.degrees(phi_local), math.degrees(theta_local)
+        a_local, g_local, m_local = imu.get_imu_data()
+      
 
-    print(f"theta_local: {theta_deg:.2f}")
-    time.sleep(0.2)
-    
+        # Calculate local attitude phi_local, theta_local, psi_local
+        phi_local, theta_local = get_accel_angles(a_local)
+        phi_deg, theta_deg = math.degrees(phi_local), math.degrees(theta_local)
+
+        #print(f"theta_deg: {theta_deg:.2f}")
+
+       
+
+if __name__ == "__main__":
+    main()
