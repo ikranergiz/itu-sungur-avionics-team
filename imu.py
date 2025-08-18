@@ -8,7 +8,7 @@ from mpu9250_jmdev.mpu_9250 import MPU9250
 class IMU():
     def __init__(self):
         self.imu = MPU9250(
-            address_ak=0x68, 
+            address_ak=AK8963_ADDRESS, 
             address_mpu_master=MPU9050_ADDRESS_68, # In 0x68 Address
             address_mpu_slave=None, 
             bus=1,
@@ -25,6 +25,7 @@ class IMU():
         self.A = None
         self.b = None
 
+        time.sleep(3)
         print("MPU9250 initialized.")
 
     def calculate_offset(self, num_samples=1000):
@@ -108,7 +109,7 @@ class IMU():
         raw_data = []
         for i in range(num_samples):
             raw_data.append(self.imu.readMagnetometerMaster())
-        time.sleep(0.01)
+            time.sleep(0.01)
         
         # Assuming raw_magnetic is your Nx3 array of raw measurements
         raw_data = np.array(raw_data)
@@ -186,14 +187,14 @@ class IMU():
         return A, b
 
     def get_imu_data(self):
-            a_raw = np.array(self.imu.readAccelerometerMaster())
-            g_raw = np.array(self.imu.readGyroscopeMaster())
-            m_raw = np.array(self.imu.readMagnetometerMaster())
+        a_raw = np.array(self.imu.readAccelerometerMaster())
+        g_raw = np.array(self.imu.readGyroscopeMaster())
+        m_raw = np.array(self.imu.readMagnetometerMaster())
 
-            a = (a_raw - self.a_offset) * 9.81
-            g = (g_raw - self.g_offset) 
-            m = (m_raw - self.m_offset)
+        a = (a_raw - self.a_offset) * 9.81
+        g = (g_raw - self.g_offset) 
+        m = (m_raw - self.m_offset)
 
-            #m_calibrated = self.A @ (np.array(m) - self.b)
+        m_calibrated = self.A @ (np.array(m) - self.b)
 
-            return a, g, m
+        return a, g, m_calibrated
