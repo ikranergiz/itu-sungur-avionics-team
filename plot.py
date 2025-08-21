@@ -1,25 +1,69 @@
 import os
-import pandas
+import glob
+from datetime import datetime
+import pandas as pd 
 import matplotlib.pyplot as plt
 
-log = "log_17-43-23.csv"
-log_file = os.path.join("/home/sungur/new/logs/2025-07-22", log)
+log_folder = "/home/sungur/sara/logs"
+def main():
+    now = datetime.now()
+    date_str = now.strftime("%Y-%m-%d")
 
-data = pandas.read_csv(log_file)
+    log_path = os.path.join(log_folder, date_str)
+    files = glob.glob(os.path.join(log_path, "*.csv"))
+    files.sort()
+
+    df = pd.read_csv(files[-1])
+    df = df[20:]
+    #plt.plot(df.index, df['pitch_out'], color="r", label="Pitch Output")
+    plt.plot(df.index, df['theta'], color="b", label="Theta")
+    plt.plot(df.index, df['pitch'], color="g", label="KFTheta")
+
+    plt.legend()
+    plt.savefig("pitch.png")
+
+    plt.clf()
+
+    plt.plot(df.index, df['ax'], color="r", label="ax")
+    plt.plot(df.index, df['ax_r'], color="b", label="ax")
+
+    plt.legend()
+    plt.savefig("ax.png")
+
+    plt.clf()
+
+    plt.plot(df.index, df['ay'], color="r", label="ay")
+    plt.plot(df.index, df['ay_r'], color="b", label="ay_raw")
+
+    plt.legend()
+    plt.savefig("ay.png")
+
+    plt.clf()
 
 
-plt.figure(figsize=(15,8))
+    plt.plot(df.index, df['az'] - 9.81, color="r", label="az")
+    plt.plot(df.index, df['az_r'], color="b", label="az_raw")
 
-plt.plot(data['theta'], label='theta')
-plt.plot(data['pitch_out'], label='pitch_out')
-#plt.plot(data['pitch_out'], label='pitch_out')
-plt.xlabel("Index")
-plt.ylabel("Value")
-plt.title("Theta ve Pitch Output")
-plt.legend()
-plt.grid(True)
-plt.ylim(-90, 90)
+    plt.legend()
+    plt.savefig("az.png")
 
-# Grafik görselini kaydet
-plt.savefig(f"{log}.png")  # Örneğin: log_17-02-45.png
-plt.close()
+    plt.clf()
+
+    plt.plot(df.index, df['pitch_out'], color="r", label="pitch_out")
+    plt.plot(df.index, df['pitch'], color="b", label="pitch")
+
+    plt.legend()
+    plt.savefig("pitch_out.png")
+
+    plt.clf()
+
+    plt.plot(df.index, df['servo_angle'], color="r", label="pitch_out")
+    plt.plot(df.index, df['pitch'], color="b", label="theta")
+
+    plt.legend()
+    plt.savefig("servo.png")
+
+    print("Completed.")
+
+if __name__ == "__main__":
+    main()

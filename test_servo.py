@@ -16,27 +16,25 @@ def test_servo(maestro, target):
         maestro._set_target(5, target)
         time.sleep(1)"""
 
-
-
         set_pitch(maestro, 10)
         time.sleep(3)
         set_pitch(maestro, 45)
         time.sleep(3)
-        set_pitch(maestro, 134)
+        set_pitch(maestro, 130)
         time.sleep(3)
 
         set_roll(maestro, 10)
         time.sleep(3)
         set_roll(maestro, 45)
         time.sleep(3)
-        set_roll(maestro, 134)
+        set_roll(maestro, 130)
         time.sleep(3)
 
         set_yaw(maestro, 10)
         time.sleep(3)
         set_yaw(maestro, 45)
         time.sleep(3)
-        set_yaw(maestro, 134)
+        set_yaw(maestro, 130)
         time.sleep(3)
 
         print("Test completed.")

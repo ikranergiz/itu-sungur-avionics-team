@@ -10,5 +10,6 @@ codes/
 
 a.py
 *.png
+*.jpg
 *.txt
 

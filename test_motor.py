@@ -36,11 +36,11 @@ print("  Simdi bataryayi tak, 3 uzun + 2 kisa bip'i dinle...")
 time.sleep(3)  # ESC arm sresi
 
 print("? Ramp basliyor (1100-1900s).")
-"""for us in range(1150, MAX_US + 1, RAMP_STEP):
+for us in range(1150, MAX_US + 1, RAMP_STEP):
     set_us(us)
     time.sleep(RAMP_DLY)
 
-time.sleep(15)"""
+time.sleep(30)
 
 for us in range(MAX_US + 1, 1506, (RAMP_STEP) * (-1)):
     set_us(us)

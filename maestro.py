@@ -32,7 +32,19 @@ class Maestro:
         self.min_angle = MIN_ANGLE
         self.baud = baud
         self.channels = channels
-        
+
+        # Set servo motors acceleration rate
+        self.set_acceleration(0, 250)
+        self.set_acceleration(2, 250)
+        self.set_acceleration(4, 250)
+        self.set_acceleration(5, 250)
+
+        servo_90 = int(135 / 2)
+        self.set_angle(0, servo_90)
+        self.set_angle(2, servo_90)
+        self.set_angle(4, servo_90)
+        self.set_angle(5, servo_90)
+
     @staticmethod
     def _mask_target(target):
         lsb = target & 0x7F
