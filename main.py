@@ -35,8 +35,9 @@ bus.write_byte_data(DEVICE_ADDRESS, 0x6A, 0x00)  # USER_CTRL - Disable master mo
 bus.write_byte_data(DEVICE_ADDRESS, 0x37, 0x02)  # INT_PIN_CFG - Enable bypass mode"""
 
 def run_motor(thruster):
-
-    for us in range(1150, 1500, thruster.ramp_step):
+    
+    for us in range(1350, 1500, thruster.ramp_step):
+        print(us)
         thruster.set_us(us)
         time.sleep(thruster.ramp_dly)
 
@@ -79,12 +80,12 @@ def main():
     #thruster.test_motor()
     print("Thruster initialized.")
     
-    """bz = Buzzer(16, active_high=True)
+    bz = Buzzer(16, active_high=True)
     bz.on()   # Buzzer'ı aç
     time.sleep(0.5) # 0.5 saniye bekle
     bz.off()  # Buzzer'ı kapat
     time.sleep(0.5) # 0.5 saniye bekle
-    time.sleep(5)"""
+    time.sleep(5)
 
     prev_time = time.time()
     #prev_velocity_out = thruster.min_us
@@ -180,12 +181,11 @@ def main():
             kf.predict()
             
             a_global = R @ a_local
-            a_global = [1, 0, 0]
             kf.update(a_global[0])
 
             # Filtrelenmiş hızı al
-            filtered_velocity = kf.x[1, 0]
-            filtered_position = kf.x[0, 0]
+            velocity = kf.x[1, 0]
+            position = kf.x[0, 0]
 
             dt = time.time() - prev_time
             prev_time = time.time()
@@ -195,6 +195,7 @@ def main():
             #print(f"v_global: {v_global[0]:.2f}, p_global: {p_global[0]:.2f}")
             #print(f"a_local: {a_local}, a_global: {a_global}, position {filtered_position:.5f}, velocity {filtered_velocity:.5f}")
             #error_velocity = target_velocity - 
+
             """velocity_out = pid_velocity.update(error_velocity, dt=0.001)
             velocity_out = THRUSTER_MIN + velocity_out * (THRUSTER_MAX - THRUSTER_MIN) / 2
             print(f"v_global: {v_global[0]:.2f}, error_velocity: {error_velocity:.2f}, velocity_out: {velocity_out:.2f}")
@@ -222,7 +223,8 @@ def main():
             error_pitch = target_pitch - pitch  # [-90, 90]
             pitch_out = pid_pitch.update(error_pitch, dt=dt)
             servo_angle = int(68 + (pitch_out) * (83 - 53) / 60) # -30 - 30 -> 22 - 122
-            print(f"angle: {servo_angle:.2f}, out: {pitch_out:.2f}, error: {error_pitch:.2f} pitch {my_filter.x[0,0]:.2f}, theta_deg {theta_deg:.2f}")
+            #print(f"position {position:.2f} angle: {servo_angle:.2f}, out: {pitch_out:.2f}, error: {error_pitch:.2f} pitch {my_filter.x[0,0]:.2f},")
+           
             set_pitch(maestro, servo_angle)
 
             # PID for yaw  
@@ -232,19 +234,24 @@ def main():
             set_yaw(maestro, servo_angle)"""
 
             #normalized_speed = max(-1.0, min(1.0, velocity_control_output / 100.0))
+            # position 2
+
+            if (position > 2):
+                bz.on()   # Buzzer'ı aç
+                time.sleep(0.5) # 0.5 saniye bekle
+                bz.off()  # Buzzer'ı kapat
+                break
 
             log_data = {
-                "phi": phi_deg, "theta": theta_deg, #"psi": psi_deg,
+                "phi": phi_deg, "theta": theta_deg, "psi": psi_deg,
                 "ax": a_local[0], "ay": a_local[1], "az": a_local[2], "pitch": pitch,
                 "gx": g_local[0], "gy": g_local[1], "gz": g_local[2],
-                #"mx": m_local[0], "my": m_local[1], "mz": m_local[2],
+                "mx": m_local[0], "my": m_local[1], "mz": m_local[2],
                 "ax_r": a_raw[0], "ay_r": a_raw[1], "az_r": a_raw[2],
                 "gx_r": g_raw[0], "gy_r": g_raw[1], "gz_r": g_raw[2],
-                "pitch_out": pitch_out, "servo_angle": servo_angle
-                #"vx_l": v_local[0], "vy_l": v_local[1], "vz_l": v_local[2],
-                #"vx_g": v_global[0], "vy_g": v_global[1], "vz_g": v_global[2],
-                #"target_pitch": target_pitch, "pitch_out": pitch_out, 
-                #"filtered_velocity": filtered_velocity, "filtered_position": filtered_position
+                "pitch_out": pitch_out, "servo_angle": servo_angle,
+                "velocity": velocity, "position": position,
+                "target_pitch": target_pitch,
             }
         
             file_exists = os.path.isfile(log_path)
@@ -263,7 +270,6 @@ def main():
     finally:
         maestro.close()
         t1.join()
-        
 
 if __name__ == "__main__":
     main()

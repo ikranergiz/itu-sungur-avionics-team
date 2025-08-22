@@ -13,7 +13,7 @@ class Thruster:
         signal.signal(signal.SIGTERM, self.clean_handler)
         atexit.register(self.close)
 
-        self.min_us = 1150
+        self.min_us = 1350
         self.arm_us = 1506
         self.max_us = 1700
         self.ramp_step = 5
