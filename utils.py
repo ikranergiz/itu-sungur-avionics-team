@@ -7,11 +7,14 @@ from scipy.integrate import cumulative_trapezoid
 import numpy as np
 from scipy.signal import butter, sosfilt, sosfilt_zi
 
+from filterpy.kalman import KalmanFilter
+from filterpy.common import Q_discrete_white_noise
+
 RAD_TO_DEG = 180 / math.pi
 
 DEPTH_TOLERANCE = 0.1
-SERVO_MIN, SERVO_MAX = 22, 122
-THRUSTER_MIN, THRUSTER_MAX = 1200, 1320
+SERVO_MIN, SERVO_MAX = 83, 53
+THRUSTER_MIN, THRUSTER_MAX = 1350, 1400
 np.set_printoptions(precision=4, suppress=True)
 
 ax_local_list = []
@@ -86,9 +89,8 @@ def get_mag_angles(m, pitch, roll):
   
   # Step 3: Compute yaw (arctan2 returns angle in radians)
   yaw_rad = np.arctan2(my_rolled, mx_rolled)
-  yaw_deg = np.degrees(yaw_rad) % 360  # Convert to degrees and wrap to 0–360
   
-  return yaw_rad, yaw_deg
+  return yaw_rad
 
 def get_log_file():
   now = datetime.now()
@@ -181,4 +183,47 @@ def get_filtered_data(a_raw, g_raw, m_raw):
   m_local = (mx, my, mz)
 
   return a_local, g_local, m_local
-  
+
+def get_kalman_accel():
+  kf = KalmanFilter(dim_x=2, dim_z=1)
+
+  # Başlangıç state'i (konum=0, hız=0)
+  kf.x = np.array([[0.], 
+                  [0.]])
+
+  # State transition matrix (F)
+  dt = 0.01  # örnekleme periyodu (saniye)
+  kf.F = np.array([[1., dt],
+                  [0., 1.]])
+
+  # Measurement function (H) - ölçüm ivme olduğu için hızı etkiler
+  kf.H = np.array([[0., 1.]])  # z = a = dv/dt
+
+  # Covariance matrix (P) - başlangıç belirsizliği
+  kf.P = np.diag([0.1, 0.1])
+
+  # Measurement noise (R) - ivme ölçüm gürültüsü
+  kf.R = np.array([[0.1]])  # ivme sensör gürültü varyansı
+
+  # Process noise (Q) - sistem dinamiği gürültüsü
+  kf.Q = Q_discrete_white_noise(dim=2, dt=dt, var=0.01)
+
+  return kf
+
+def get_kalman_pitch():
+  kf = KalmanFilter(dim_x=2, dim_z=2)
+
+  kf.x = np.array([[0.],
+                  [0.]])       # initial state (location and velocity)
+
+  dt = 0.01
+  kf.F = np.array([[1., dt],
+                  [0.,1.]])    # state transition matrix
+
+  kf.H = np.array([[1., 0.],      # measure angle from accel
+                [0., 1.]])     # measure gyro angular rate
+  kf.P *= 1000.                 # covariance matrix
+  kf.R = np.diag([0.5, 0.1])      # measurement noise: tune this!
+  kf.Q = Q_discrete_white_noise(dim=2, dt=dt, var=0.1) # process uncertainty
+
+  return kf

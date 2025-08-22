@@ -34,7 +34,7 @@ def main():
     imu = IMU()
     imu.calculate_offset()   
     #check_magnetic_interference(imu)
-    #imu.mag_calibration(7000)
+    imu.mag_calibration(7000)
     
     """# Yaw için Kalman filtresi oluştur - AYARLARI GÜNCELLE
     yaw_filter = KalmanFilter(dim_x=2, dim_z=1)
