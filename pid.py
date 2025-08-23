@@ -1,4 +1,5 @@
 import numpy as np
+#from utils import zi_d, sos, lp_step
 class PID:
     def __init__(self, Kp, Ki, Kd, output_limits=(-float('inf'), float('inf'))):
         self.Kp = Kp
@@ -15,7 +16,8 @@ class PID:
         self.integral = 0.0
         self.prev_error = 0.0
 
-    def update(self, error, dt):
+    def update(self, error, dt, threshold):
+        #global zi_d
         P = self.Kp * error
 
         if self.prev_error is None:
@@ -23,8 +25,9 @@ class PID:
          
         else:
             D = self.Kd * (error - self.prev_error) / dt
+            #D, zi_d = lp_step(D, zi_d, sos)
 
-        if not self.clamping:
+        if (threshold > 0.7) and (not self.clamping):
             new_integral = self.integral + error * dt
             I = self.Ki * new_integral
 

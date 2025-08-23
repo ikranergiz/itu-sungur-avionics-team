@@ -5,6 +5,21 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 log_folder = "/home/sungur/sara/logs"
+
+def plot_and_save(df, cols, filename, labels=None, colors=None):
+    
+    if labels is None:
+        labels = cols
+    if colors is None:
+        colors = [None] * len(cols)
+    
+    for col, label, color in zip(cols, labels, colors):
+        plt.plot(df.index, df[col], color=color, label=label)
+    
+    plt.legend()
+    plt.savefig(filename)
+    plt.clf()
+
 def main():
     now = datetime.now()
     date_str = now.strftime("%Y-%m-%d")
@@ -14,54 +29,97 @@ def main():
     files.sort()
 
     df = pd.read_csv(files[-1])
-    df = df[20:]
-    #plt.plot(df.index, df['pitch_out'], color="r", label="Pitch Output")
-    plt.plot(df.index, df['theta'], color="b", label="Theta")
-    plt.plot(df.index, df['pitch'], color="g", label="KFTheta")
+    
 
-    plt.legend()
-    plt.savefig("pitch.png")
+    # Velocity grafiği
+    plot_and_save(
+        df, 
+        cols=["velocity"], 
+        filename="velocity.png", 
+        labels=["theta"], 
+        colors=["b"]
+    )
 
-    plt.clf()
+    # position grafiği
+    plot_and_save(
+        df, 
+        cols=["position"], 
+        filename="position.png", 
+        labels=["position"], 
+        colors=["b"]
+    )
 
-    plt.plot(df.index, df['ax'], color="r", label="ax")
-    plt.plot(df.index, df['ax_r'], color="b", label="ax")
+    # depth grafiği
+    plot_and_save(
+        df, 
+        cols=["depth"], 
+        filename="depth.png", 
+        labels=["depth"], 
+        colors=["b"]
+    )
 
-    plt.legend()
-    plt.savefig("ax.png")
+    # target_depth grafiği
+    plot_and_save(
+        df, 
+        cols=["target_depth"], 
+        filename="target_depth.png", 
+        labels=["target_depth"], 
+        colors=["b"]
+    )
 
-    plt.clf()
+    # target_velocity grafiği
+    """plot_and_save(
+        df, 
+        cols=["target_velocity"], 
+        filename="target_velocity.png", 
+        labels=["target_velocity"], 
+        colors=["b"]
+    )"""
 
-    plt.plot(df.index, df['ay'], color="r", label="ay")
-    plt.plot(df.index, df['ay_r'], color="b", label="ay_raw")
+    # target_yaw grafiği
+    plot_and_save(
+        df, 
+        cols=["target_yaw"], 
+        filename="target_yaw.png", 
+        labels=["target_yaw"], 
+        colors=["b"]
+    )
 
-    plt.legend()
-    plt.savefig("ay.png")
+    # pitch_out grafiği
+    plot_and_save(
+        df, 
+        cols=["pitch_out"], 
+        filename="pitch_out.png", 
+        labels=["pitch_out"], 
+        colors=["b"]
+    )
 
-    plt.clf()
+    # yaw_out grafiği
+    plot_and_save(
+        df, 
+        cols=["yaw_out"], 
+        filename="yaw_out.png", 
+        labels=["yaw_out"], 
+        colors=["b"]
+    )
 
+    # depth_out grafiği
+    plot_and_save(
+        df, 
+        cols=["depth_out"], 
+        filename="depth_out.png", 
+        labels=["depth_out"], 
+        colors=["b"]
+    )
 
-    plt.plot(df.index, df['az'] - 9.81, color="r", label="az")
-    plt.plot(df.index, df['az_r'], color="b", label="az_raw")
-
-    plt.legend()
-    plt.savefig("az.png")
-
-    plt.clf()
-
-    plt.plot(df.index, df['pitch_out'], color="r", label="pitch_out")
-    plt.plot(df.index, df['pitch'], color="b", label="pitch")
-
-    plt.legend()
-    plt.savefig("pitch_out.png")
-
-    plt.clf()
-
-    plt.plot(df.index, df['servo_angle'], color="r", label="pitch_out")
-    plt.plot(df.index, df['pitch'], color="b", label="theta")
-
-    plt.legend()
-    plt.savefig("servo.png")
+    # velocity_out grafiği
+    plot_and_save(
+        df, 
+        cols=["velocity_out"], 
+        filename="velocity_out.png", 
+        labels=["velocity_out"], 
+        colors=["b"]
+    )
 
     print("Completed.")
 

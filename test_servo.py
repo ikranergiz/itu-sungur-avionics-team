@@ -7,35 +7,12 @@ def test_servo(maestro, target):
 
     try:
         # Hedef pozisyon (mikrosaniye * 4) => 1500 µs -> 6000
-        """maestro._set_target(0, target)
-        time.sleep(1)
-        maestro._set_target(2, target)
-        time.sleep(1)
-        maestro._set_target(4, target)
-        time.sleep(1)
-        maestro._set_target(5, target)
-        time.sleep(1)"""
 
-        set_pitch(maestro, 10)
-        time.sleep(3)
-        set_pitch(maestro, 45)
-        time.sleep(3)
-        set_pitch(maestro, 130)
-        time.sleep(3)
+        set_pitch(maestro, 20)
 
-        set_roll(maestro, 10)
-        time.sleep(3)
-        set_roll(maestro, 45)
-        time.sleep(3)
-        set_roll(maestro, 130)
-        time.sleep(3)
+        #set_roll(maestro, 0)
 
-        set_yaw(maestro, 10)
-        time.sleep(3)
-        set_yaw(maestro, 45)
-        time.sleep(3)
-        set_yaw(maestro, 130)
-        time.sleep(3)
+        set_yaw(maestro, 20)
 
         print("Test completed.")
 

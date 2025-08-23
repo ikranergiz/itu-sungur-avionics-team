@@ -7,14 +7,11 @@ from scipy.integrate import cumulative_trapezoid
 import numpy as np
 from scipy.signal import butter, sosfilt, sosfilt_zi
 
-from filterpy.kalman import KalmanFilter
-from filterpy.common import Q_discrete_white_noise
-
 RAD_TO_DEG = 180 / math.pi
 
 DEPTH_TOLERANCE = 0.1
-SERVO_MIN, SERVO_MAX = 83, 53
-THRUSTER_MIN, THRUSTER_MAX = 1350, 1400
+SERVO_MIN, SERVO_MAX = 22, 122
+THRUSTER_MIN, THRUSTER_MAX = 1200, 1320
 np.set_printoptions(precision=4, suppress=True)
 
 ax_local_list = []
@@ -34,6 +31,8 @@ sos = butter(order, cutoff/(0.5*fs), btype='low', output='sos')
 zi_x = sosfilt_zi(sos)
 zi_y = sosfilt_zi(sos)
 zi_z = sosfilt_zi(sos)
+
+#zi_d = sosfilt_zi(sos)
 
 def lp_step(x, zi, sos):
   # tek bir örneği filtrele
@@ -89,8 +88,9 @@ def get_mag_angles(m, pitch, roll):
   
   # Step 3: Compute yaw (arctan2 returns angle in radians)
   yaw_rad = np.arctan2(my_rolled, mx_rolled)
+  yaw_deg = np.degrees(yaw_rad) % 360  # Convert to degrees and wrap to 0–360
   
-  return yaw_rad
+  return yaw_rad, yaw_deg
 
 def get_log_file():
   now = datetime.now()
@@ -140,7 +140,11 @@ def get_local_velocities_and_positions(a_local, gravity, R, dt):
 
   return v_local, v_global, p_global
 
-def get_rotation_matrix(phi_local, theta_local, psi_local):
+def get_rotation_matrix(phi_deg, theta_deg, psi_deg):
+
+  phi_local = np.deg2rad(phi_deg)
+  theta_local = np.deg2rad(theta_deg)
+  psi_local = np.deg2rad(psi_deg)
 
   Rx = np.array([
       [1, 0, 0],
@@ -174,56 +178,13 @@ def get_filtered_data(a_raw, g_raw, m_raw):
   gy, zi_y = lp_step(g_raw[1], zi_y, sos)
   gz, zi_z = lp_step(g_raw[2] - 9.81, zi_z, sos)
 
-  mx, zi_x = lp_step(g_raw[0], zi_x, sos)
-  my, zi_y = lp_step(g_raw[1], zi_y, sos)
-  mz, zi_z = lp_step(g_raw[2] - 9.81, zi_z, sos)
+  mx, zi_x = lp_step(m_raw[0], zi_x, sos)
+  my, zi_y = lp_step(m_raw[1], zi_y, sos)
+  mz, zi_z = lp_step(m_raw[2] - 9.81, zi_z, sos)
 
   a_local = (ax, ay, az)
   g_local = (gx, gy, gz)
   m_local = (mx, my, mz)
 
   return a_local, g_local, m_local
-
-def get_kalman_accel():
-  kf = KalmanFilter(dim_x=2, dim_z=1)
-
-  # Başlangıç state'i (konum=0, hız=0)
-  kf.x = np.array([[0.], 
-                  [0.]])
-
-  # State transition matrix (F)
-  dt = 0.01  # örnekleme periyodu (saniye)
-  kf.F = np.array([[1., dt],
-                  [0., 1.]])
-
-  # Measurement function (H) - ölçüm ivme olduğu için hızı etkiler
-  kf.H = np.array([[0., 1.]])  # z = a = dv/dt
-
-  # Covariance matrix (P) - başlangıç belirsizliği
-  kf.P = np.diag([0.1, 0.1])
-
-  # Measurement noise (R) - ivme ölçüm gürültüsü
-  kf.R = np.array([[0.1]])  # ivme sensör gürültü varyansı
-
-  # Process noise (Q) - sistem dinamiği gürültüsü
-  kf.Q = Q_discrete_white_noise(dim=2, dt=dt, var=0.01)
-
-  return kf
-
-def get_kalman_pitch():
-  kf = KalmanFilter(dim_x=2, dim_z=2)
-
-  kf.x = np.array([[0.],
-                  [0.]])       # initial state (location and velocity)
-
-  dt = 0.01
-  kf.F = np.array([[1., dt],
-                  [0.,1.]])    # state transition matrix
-
-  kf.H = np.array([[1., 0.],      # measure angle from accel
-                [0., 1.]])     # measure gyro angular rate
-  kf.P *= 1000.                 # covariance matrix
-  kf.R = np.diag([0.5, 0.1])      # measurement noise: tune this!
-  kf.Q = Q_discrete_white_noise(dim=2, dt=dt, var=0.1) # process uncertainty
-
-  return kf
+  

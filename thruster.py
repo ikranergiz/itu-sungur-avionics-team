@@ -13,10 +13,10 @@ class Thruster:
         signal.signal(signal.SIGTERM, self.clean_handler)
         atexit.register(self.close)
 
-        self.min_us = 1350
+        self.min_us = 1150
         self.arm_us = 1506
         self.max_us = 1700
-        self.ramp_step = 5
+        self.ramp_step = 15
         self.ramp_dly = 0.2
 
         self.set_us(self.min_us)
@@ -40,7 +40,7 @@ class Thruster:
         self.set_us(0)
         self.motor.stop()
         print("\nPWM stopped.")
-        sys.exit(0)
+        #sys.exit(0)
 
     def close(self):
         """Normal çıkış durumunda temizlik"""
