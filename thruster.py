@@ -9,6 +9,7 @@ class Thruster:
         self.motor = HardwarePWM(pwm_channel=pin_channel, hz=pwm_hz)
         self.motor.start(0)
 
+            
         signal.signal(signal.SIGINT, self.clean_handler)
         signal.signal(signal.SIGTERM, self.clean_handler)
         atexit.register(self.close)

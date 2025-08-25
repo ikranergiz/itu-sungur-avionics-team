@@ -1,3 +1,8 @@
+from gpiozero import Buzzer, LED
+
+led = LED(26)  # GPIO18
+
+led.on()
 import csv
 import sys
 import signal
@@ -19,17 +24,21 @@ from maestro_controller import *
 from filterpy.kalman import KalmanFilter
 from filterpy.common import Q_discrete_white_noise
 
-from gpiozero import Buzzer
+MAX_THRUST = 1700
+SEC1 = 7
+SEC2 = 9
+SEC3 = 7
 
 def run_motor(thruster, stop_event):
+
     
-    for us in range(1350, 1500, thruster.ramp_step):
-        thruster.set_us(-us)
+    for us in range(1350, MAX_THRUST, thruster.ramp_step):
+        thruster.set_us(us)
         time.sleep(thruster.ramp_dly)
 
     try:
          while not stop_event.is_set():
-            thruster.set_us(-1500)
+            thruster.set_us(MAX_THRUST)
             time.sleep(thruster.ramp_dly)
             
     except Exception as e:
@@ -86,28 +95,28 @@ def main(stop_event, maestro):
     imu = adafruit_bno055.BNO055_I2C(i2c)
     a_offset, g_offset = calculate_offset(imu, num_samples=1000)
 
-    pressure_sensor = PressureSensor()
-    pressure_sensor.calculate_offset(num_samples=100)
+    #pressure_sensor = PressureSensor()
+    #pressure_sensor.calculate_offset(num_samples=100)
 
     log_path = get_log_file()
 
     target_depth = 2 # meter
     target_pitch = 30 # 30 dalma ***** 30 sathaya çıkma ******
-    target_yaw = 0 # todo
+    target_yaw = 270 
     target_velocity = 1 # pwm
 
-    pid_pitch = PID(Kp=1, Ki=25, Kd=0.0001, output_limits=(-30, 30))
-    pid_yaw = PID(Kp=0.1, Ki=0.1, Kd=0.1, output_limits=(-90, 90)) # todo
+    #pid_pitch = PID(Kp=1, Ki=25, Kd=0.0001, output_limits=(-30, 30))
+    pid_yaw = PID(Kp=0.1, Ki=0.01, Kd=0.0001, output_limits=(-20, 20)) # todo
 
-    pid_velocity = PID(Kp=1, Ki=1, Kd=1, output_limits=(1, 2))
-    pid_depth = PID(Kp=1, Ki=1, Kd=1, output_limits=(0, 2)) 
+    #pid_velocity = PID(Kp=1, Ki=1, Kd=1, output_limits=(1, 2))
+    #pid_depth = PID(Kp=1, Ki=1, Kd=1, output_limits=(0, 2)) 
     
     #bz = Buzzer(16, active_high=True)
 
     prev_time = time.time()
-    prev_velocity_out = 10
+    #prev_velocity_out = 10
     dt = 0.01  # Örnekleme periyodu
-    kf = KalmanFilter(dim_x=2, dim_z=1)
+    """kf = KalmanFilter(dim_x=2, dim_z=1)
 
     # Başlangıç state'i (konum=0, hız=0)
     kf.x = np.array([[0.], 
@@ -128,26 +137,31 @@ def main(stop_event, maestro):
     kf.R = np.array([[0.1]])  # ivme sensör gürültü varyansı
 
     # Process noise (Q) - sistem dinamiği gürültüsü
-    kf.Q = Q_discrete_white_noise(dim=2, dt=dt, var=0.01)
+    kf.Q = Q_discrete_white_noise(dim=2, dt=dt, var=0.01)"""
     start_time = time.time()
     prev_time = time.time()
+
+    total_position_x = 0
+
     try:
 
         while True:
 
-            depth = pressure_sensor.get_depth()
+            depth = 0 #re_sensor.get_depth()
             a_raw, g_raw, m_raw = imu.acceleration, imu.gyro, imu.magnetic
             a_raw = (a_raw[0], a_raw[1], a_raw[2] - 9.81)
             a_raw = (a_raw[0] - a_offset[0], a_raw[1] - a_offset[1], a_raw[2] - a_offset[2])
             
-            a_local, g_local, m_local = get_filtered_data(a_raw, g_raw, m_raw)
+            #a_local, _, _ = get_filtered_data(a_raw, g_raw, m_raw)
 
             yaw, roll, pitch = imu.euler
+            yaw = (yaw + 270) % 360
+
             # Calculate global velocity
             R = get_rotation_matrix(roll, pitch, yaw)
 
             # Kalman predict - accel
-            kf.F = np.array([[1., dt],
+            """kf.F = np.array([[1., dt],
                      [0., 1.]])
 
             kf.predict()
@@ -158,17 +172,14 @@ def main(stop_event, maestro):
             kf.update(a_global[0])
 
             velocity = kf.x[1, 0]
-            position = kf.x[0, 0]
-
-            dt = time.time() - prev_time
-            prev_time = time.time()
+            position = kf.x[0, 0]"""
 
             # input shaping
             if (abs(target_depth) != 1):
                 target_depth += 0.1
 
-            if (abs(target_velocity) != 1):
-                target_velocity += 0.1
+            if (abs(target_yaw) != 1):
+                target_yaw += 0.1
 
             # PID for speed (x)
             """error_velocity = target_velocity - velocity
@@ -189,65 +200,73 @@ def main(stop_event, maestro):
             prev_velocity_out = velocity_out"""
             
             # PID for depth and pitch 
-            error_depth = target_depth - depth
+            """error_depth = target_depth - depth
             thr_depth = abs(error_depth/target_depth)
             depth_out = pid_depth.update(error_depth, dt=dt, threshold=thr_depth)
             error_pitch = depth_out - pitch
             thr_pitch = abs(error_pitch/depth_out) if depth_out != 0 else 0
             pitch_out = pid_pitch.update(error_pitch, dt=dt, threshold=thr_pitch)
             servo_pitch = int(68 + (pitch_out) * (SERVO_MAX - SERVO_MIN) / 60)
-            set_pitch(maestro, servo_pitch)
+            set_pitch(maestro, servo_pitch)"""
 
             # PID for yaw  
-            """error_yaw = (yaw + 180) % 360 - 180  # [-180, 180]
-            thr_yaw = abs(error_yaw/target_yaw) if target_yaw != 0 else 0
-            yaw_out = pid_yaw.update(error_yaw, dt=0.001, threshold=thr_yaw)
-            servo_yaw = 68 + (yaw_out) * (SERVO_MAX - SERVO_MIN) / 60
-            set_yaw(maestro, servo_yaw)"""
+            error_yaw = target_yaw - yaw
+            thr_yaw = abs(error_yaw/target_yaw)
+            yaw_out = pid_yaw.update(error_yaw, dt=dt, threshold=thr_yaw)
+            servo_yaw = 68 + (yaw_out) 
+            set_yaw(maestro, servo_yaw)
 
-            if (depth > 1): 
+            """if (depth > 1): 
                 #bz.on()   
                 time.sleep(0.5) 
                 #bz.off()
                 #target_pitch = 0 
-                break
-        
-            if (position > 0.9): # x
-                """bz.on()   
-                time.sleep(0.5) 
-                bz.off()"""
-                #position = 0
-                #target_yaw = 180 // tekrar bakılmalı, bir yönde 180 derece döneceğiz.
-                break
+                break"""
+
+            #total_position_x += position
+
             current_time = time.time()
             elapsed_time = current_time - start_time
 
             dt = time.time() - prev_time
             prev_time = time.time()
 
-            if elapsed_time >= 5:
-                print("5 sn")
+            if elapsed_time >= SEC1:
+                #print("5 sn")
+                set_yaw(maestro, -88)
+                #set_pitch(maestro, 120)
+                time.sleep(7)
+                set_yaw(maestro, 68)
+                set_pitch(maestro, 68)
+                time.sleep(7)
                 break
-            
+
+            """if elapsed_time >= SEC1:
+                #print("5 sn")
+                set_yaw(maestro, -88)
+                #set_pitch(maestro, 120)
+                time.sleep(7)
+                set_yaw(maestro, 68)
+                set_pitch(maestro, 68)
+                time.sleep(7)
+                break"""
+                
+            #print(f"pitch: {pitch}, roll: {roll}, yaw: {yaw}")
             log_data = {
                 "roll": roll, "pitch": pitch, "yaw": yaw,
-                "ax": a_local[0], "ay": a_local[1], "az": a_local[2], 
-                "gx": g_local[0], "gy": g_local[1], "gz": g_local[2],
-                "mx": m_local[0], "my": m_local[1], "mz": m_local[2],
-                "ax_r": a_raw[0], "ay_r": a_raw[1], "az_r": a_raw[2],
-                "gx_r": g_raw[0], "gy_r": g_raw[1], "gz_r": g_raw[2], 
-                "mx_r": g_raw[0], "my_r": g_raw[1], "mz_r": g_raw[2],
-                #"servo_pitch": servo_pitch, #"servo_yaw": servo_yaw,
-                "velocity": velocity, "position": position, "depth": depth,
-                "target_depth": target_depth, "target_yaw": target_yaw, 
-                "target_velocity": target_velocity,
-                #"pitch_out": pitch_out, #"yaw_out": yaw_out, 
-                #"velocity_out": velocity_out, 
-                #"depth_out": depth_out,
-                #"error_velocity": error_velocity, 
-                #"error_pitch": error_pitch, 
-                #"error_yaw": error_yaw, 
-                #"error_depth": error_depth
+                "ax": a_raw[0],
+                #"a": a_offset[0], "ay": a_offset[1], "az": a_offset[2],
+                #"gx_r": g_offset[0], "gy_r": g_offset[1], "gz_r": g_offset[2], 
+                #"servo_pitch": servo_pitch, 
+                "servo_yaw": servo_yaw, #"velocity": velocity, "total_position_x": total_position_x, #"depth": depth,
+                #"target_depth": target_depth, 
+                "target_yaw": target_yaw, 
+                #"target_velocity": target_velocity,
+                #"pitch_out": pitch_out, 
+                "yaw_out": yaw_out, 
+                #"velocity_out": velocity_out, #"depth_out": depth_out,
+                #"error_velocity": error_velocity, #"error_pitch": error_pitch, 
+                "error_yaw": error_yaw, #"error_depth": error_depth
             }
             
             file_exists = os.path.isfile(log_path)
@@ -259,6 +278,9 @@ def main(stop_event, maestro):
                     writer.writeheader()
                 
                 writer.writerow(log_data)
+
+            dt = time.time() - prev_time
+            prev_time = time.time()
             
     except Exception as e:
         print(f"Exiting program... {e}")
@@ -286,9 +308,12 @@ if __name__ == "__main__":
     print("Motor thread started.")
 
     try:
-        main(stop_event, maestro)
+        main(stop_event, maestro)   # main biterse, aşağıya geçecek
     except KeyboardInterrupt:
         print("KeyboardInterrupt: stopping...")
-        stop_event.set()  
-        t1.join()         
-    print("Program exited cleanly")
+
+    finally:
+        # main bitse de, ctrl+c ile kesilse de burası çalışır
+        stop_event.set()
+        t1.join()
+        print("Program exited cleanly")

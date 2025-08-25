@@ -10,7 +10,7 @@ from scipy.signal import butter, sosfilt, sosfilt_zi
 RAD_TO_DEG = 180 / math.pi
 
 DEPTH_TOLERANCE = 0.1
-SERVO_MIN, SERVO_MAX = 22, 122
+SERVO_MIN, SERVO_MAX = 48, 88
 THRUSTER_MIN, THRUSTER_MAX = 1200, 1320
 np.set_printoptions(precision=4, suppress=True)
 

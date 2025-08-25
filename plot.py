@@ -29,6 +29,7 @@ def main():
     files.sort()
 
     df = pd.read_csv(files[-1])
+    print(files[-1])
     
 
     # Velocity grafiği
@@ -40,32 +41,59 @@ def main():
         colors=["b"]
     )
 
+    # Velocity grafiği
+    plot_and_save(
+        df, 
+        cols=["ax"], 
+        filename="ax.png", 
+        labels=["ax"], 
+        colors=["b"]
+    )
+
+    # Velocity grafiği
+    plot_and_save(
+        df, 
+        cols=["pitch"], 
+        filename="pitch.png", 
+        labels=["pitch"], 
+        colors=["b"]
+    )
+
     # position grafiği
     plot_and_save(
         df, 
-        cols=["position"], 
-        filename="position.png", 
-        labels=["position"], 
+        cols=["total_position_x"], 
+        filename="total_position_x.png", 
+        labels=["total_position_x"], 
+        colors=["b"]
+    )
+
+    # position grafiği
+    plot_and_save(
+        df, 
+        cols=["servo_yaw"], 
+        filename="servo_yaw.png", 
+        labels=["servo_yaw"], 
         colors=["b"]
     )
 
     # depth grafiği
-    plot_and_save(
+    """plot_and_save(
         df, 
         cols=["depth"], 
         filename="depth.png", 
         labels=["depth"], 
         colors=["b"]
-    )
+    )"""
 
     # target_depth grafiği
-    plot_and_save(
+    """plot_and_save(
         df, 
         cols=["target_depth"], 
         filename="target_depth.png", 
         labels=["target_depth"], 
         colors=["b"]
-    )
+    )"""
 
     # target_velocity grafiği
     """plot_and_save(
@@ -86,13 +114,13 @@ def main():
     )
 
     # pitch_out grafiği
-    plot_and_save(
+    """plot_and_save(
         df, 
         cols=["pitch_out"], 
         filename="pitch_out.png", 
         labels=["pitch_out"], 
         colors=["b"]
-    )
+    )"""
 
     # yaw_out grafiği
     plot_and_save(
@@ -104,22 +132,22 @@ def main():
     )
 
     # depth_out grafiği
-    plot_and_save(
+    """plot_and_save(
         df, 
         cols=["depth_out"], 
         filename="depth_out.png", 
         labels=["depth_out"], 
         colors=["b"]
-    )
+    )"""
 
     # velocity_out grafiği
-    plot_and_save(
+    """plot_and_save(
         df, 
         cols=["velocity_out"], 
         filename="velocity_out.png", 
         labels=["velocity_out"], 
         colors=["b"]
-    )
+    )"""
 
     print("Completed.")
 
