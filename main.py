@@ -26,7 +26,26 @@ TOTAL_SEC = 9
 # --- Logger thread ---
 def logger_thread(log_path, log_queue):
     with open(log_path, 'a', newline='') as file:
-        fieldnames = ["pitch", "yaw", "servo_yaw","depth", "target_yaw", "yaw_out", "error_yaw"]
+        """fieldnames = [
+            "pitch", 
+            "servo_pitch", 
+            "depth",
+            "target_depth", 
+            "pitch_out", 
+            "depth_out",
+            "error_pitch", 
+            "error_depth"
+        ]"""
+
+        # --- Yaw alanları ---
+        fieldnames = [
+            "yaw",
+            "servo_yaw",  
+            "target_yaw", 
+            "yaw_out", 
+            "error_yaw"
+        ]
+
         writer = csv.DictWriter(file, fieldnames=fieldnames)
         if file.tell() == 0:  # dosya boşsa header yaz
             writer.writeheader()
@@ -54,7 +73,7 @@ def run_motor(thruster, stop_event):
         print(e)
 
 # --- Ana döngü ---
-def main(stop_event, maestro, log_queue , pres_sensor):
+def main(maestro , pres_sensor, log_queue):
     global flag1, flag2
 
     i2c = board.I2C()
@@ -62,10 +81,13 @@ def main(stop_event, maestro, log_queue , pres_sensor):
 
     log_path = get_log_file()
 
-    target_depth = 2  # metre
+    target_depth = 1  # metre
     target_yaw = 270
+    target_pitch = 0
 
-    pid_yaw = PID(Kp=0.9, Ki=0.01, Kd=0.0001, output_limits=(-10, 10))
+    pid_yaw = PID(Kp=0.1, Ki=0.01, Kd=0.0001, output_limits=(-10, 10))
+    """pid_depth = PID(Kp=0.1, Ki=0.01, Kd=0.0001, output_limits=(0, 1))
+    pid_pitch = PID(Kp=0.1, Ki=0.01, Kd=0.0001, output_limits=(-20, 20))"""
 
     # todo: dt ölç
     dt = 0.01
@@ -78,25 +100,26 @@ def main(stop_event, maestro, log_queue , pres_sensor):
             yaw, _ , pitch = imu.euler
             yaw = (yaw + 270) % 360
 
-            """error_yaw = target_yaw - yaw
+            error_yaw = target_yaw - yaw
             thr_yaw = abs(error_yaw / target_yaw)
             yaw_out = pid_yaw.update(error_yaw, dt=dt, threshold=thr_yaw)
             servo_yaw = 68 + yaw_out
-            set_yaw(maestro, servo_yaw)"""
+            set_yaw(maestro, servo_yaw)
 
             # PID for depth and pitch 
-            error_depth = target_depth - depth
+            """error_depth = target_depth - depth
             thr_depth = abs(error_depth/target_depth)
             depth_out = pid_depth.update(error_depth, dt=dt, threshold=thr_depth)
             error_pitch = depth_out - pitch
             thr_pitch = abs(error_pitch/depth_out) if depth_out != 0 else 0
             pitch_out = pid_pitch.update(error_pitch, dt=dt, threshold=thr_pitch)
             servo_pitch = int(68 + (pitch_out) * (SERVO_MAX - SERVO_MIN) / 60)
-            set_pitch(maestro, servo_pitch)
+            set_pitch(maestro, servo_pitch)"""
 
             current_time = time.time()
             elapsed_time = current_time - start_time
 
+            # 1. görev
             if elapsed_time >= SEC1 and flag1:
                 target_yaw = 180
                 flag1 = False
@@ -110,21 +133,39 @@ def main(stop_event, maestro, log_queue , pres_sensor):
                 set_yaw(maestro, 68)
                 break
 
+            # 2. görev
+            """if elapsed_time >= SEC1 and depth >=1.5:
+                target_pitch = 30
+                flag1 = False
+
+            if elapsed_time >= SEC2 and depth < 0.5:
+                target_yaw = -30
+                flag2 = False
+
+            if elapsed_time >= TOTAL_SEC:
+                set_pitch(maestro, 68)
+                set_yaw(maestro, 68)
+                break"""
+
             log_data = {
-                "pitch": pitch, 
                 "yaw": yaw,
-                "servo_pitch": servo_pitch, 
                 "servo_yaw": servo_yaw,  
+                "target_yaw": target_yaw, 
+                "yaw_out": yaw_out, 
+                "error_yaw": error_yaw, 
+            }
+
+            """log_data = {
+                "pitch": pitch, 
+                "servo_pitch": servo_pitch, 
                 "depth": depth,
                 "target_depth": target_depth, 
-                "target_yaw": target_yaw, 
                 "pitch_out": pitch_out, 
-                "yaw_out": yaw_out, 
                 "depth_out": depth_out,
                 "error_pitch": error_pitch, 
-                "error_yaw": error_yaw, 
                 "error_depth": error_depth
-            }
+            }"""
+
             log_queue.put(log_data)
 
             dt = time.time() - prev_time
@@ -158,7 +199,7 @@ if __name__ == "__main__":
     t1.start()
 
     try:
-        main(stop_event, maestro, log_queue , pres_sensor)
+        main(maestro , pres_sensor, log_queue)
     except Exception as e:
         print(f"Exiting program... {e}")
     finally:
@@ -167,5 +208,3 @@ if __name__ == "__main__":
 
         log_queue.put(None)
         tlog.join()
-
-        print("Exiting...")
