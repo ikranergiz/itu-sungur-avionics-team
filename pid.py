@@ -1,5 +1,13 @@
-import numpy as np
-#from utils import zi_d, sos, lp_step
+def sign(x):
+    if x > 0:
+        return 1
+    elif x < 0:
+        return -1
+    else:
+        return 0
+
+THRESHOLD = 0.7
+
 class PID:
     def __init__(self, Kp, Ki, Kd, output_limits=(-float('inf'), float('inf'))):
         self.Kp = Kp
@@ -17,7 +25,6 @@ class PID:
         self.prev_error = 0.0
 
     def update(self, error, dt, threshold):
-        #global zi_d
         P = self.Kp * error
 
         if self.prev_error is None:
@@ -27,7 +34,7 @@ class PID:
             D = self.Kd * (error - self.prev_error) / dt
             #D, zi_d = lp_step(D, zi_d, sos)
 
-        if (threshold > 0.7) and (not self.clamping):
+        if (threshold > THRESHOLD) and (not self.clamping):
             new_integral = self.integral + error * dt
             I = self.Ki * new_integral
 
@@ -45,7 +52,7 @@ class PID:
         else:
             output_clamping = output_pid
 
-        if (output_pid == output_clamping) and (np.sign(output_pid) == np.sign(error)) == 1:
+        if (output_pid == output_clamping) and (sign(output_pid) == sign(error)):
             self.clamping = 1
         else:
             self.clamping = 0
