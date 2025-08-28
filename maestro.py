@@ -39,11 +39,15 @@ class Maestro:
         self.set_acceleration(4, 250)
         self.set_acceleration(5, 250)
 
-        servo_90 = int(135 / 2)
-        self.set_angle(0, servo_90)
-        self.set_angle(2, servo_90)
-        self.set_angle(4, servo_90)
-        self.set_angle(5, servo_90)
+        angle = int(135 / 2)
+        # yaw
+        self.set_angle(0, angle)
+        self.set_angle(4, angle)
+
+        # pitch
+        angle = int(135 / 2)
+        self.set_angle(2, angle)
+        self.set_angle(5, angle)
 
     @staticmethod
     def _mask_target(target):

@@ -14,7 +14,7 @@ class LowPassFilter:
     self.y = self.y + self.alpha * (x - self.y)
     return self.y
 
-SERVO_MIN, SERVO_MAX = 48, 88
+SERVO_MIN, SERVO_MAX = 0, 130
 THRUSTER_MIN, THRUSTER_MAX = 1200, 1320
 
 def get_log_file():

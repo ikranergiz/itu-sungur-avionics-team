@@ -9,9 +9,9 @@ def main():
         with open(log_path, "a") as f:  # append mode
             while True:
                 depth = pres_sensor.get_depth()
+                print(f"{depth}")
                 f.write(f"{depth}\n")  # timestamp, depth
                 f.flush()  # hemen yaz
-                time.sleep(1)
 
     except KeyboardInterrupt:
         print("Program interrupted by user.")
