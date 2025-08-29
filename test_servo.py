@@ -12,7 +12,7 @@ def test_servo(maestro, target):
         set_pitch(maestro, angle)
 
         #set_roll(maestro, 0)
-        angle = 72
+        angle = 68
         set_yaw(maestro, angle)
 
         print("Test completed.")

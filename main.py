@@ -24,7 +24,7 @@ MAX_THRUST = 1600
 SEC1 = 5
 SEC2 = 3
 
-TOTAL_SEC = 10
+TOTAL_SEC = 5
 
 # --- Motor fonksiyonu ---
 def run_motor(thruster, stop_event):
@@ -56,12 +56,12 @@ def main(maestro): #pres_sensor):
 
     log_path = get_log_file()
 
-    target_depth = 0.5  # metre
+    target_depth = 0  # metre
     target_yaw = 270
 
     pid_yaw = PID(Kp=1, Ki=2, Kd=0.0001, output_limits=(-20, 20))
 
-    Kp=10
+    Kp=16
     Ki=0.5 
     Kd=0.0001
     pid_depth = PID(Kp=Kp, Ki=Ki, Kd=Kd, output_limits=(0, 2))
@@ -90,7 +90,7 @@ def main(maestro): #pres_sensor):
             error_yaw = target_yaw - yaw
             thr_yaw = abs(error_yaw / target_yaw)
             yaw_out = pid_yaw.update(error_yaw, dt=dt, threshold=thr_yaw)
-            servo_yaw = 75 + yaw_out
+            servo_yaw = yaw_ang + yaw_out
             set_yaw(maestro, servo_yaw)
 
             # PID for depth and pitch 
@@ -100,7 +100,7 @@ def main(maestro): #pres_sensor):
             error_pitch = depth_out - pitch
             thr_pitch = abs(error_pitch/depth_out) if depth_out != 0 else 0
             pitch_out = pid_pitch.update(error_pitch, dt=dt, threshold=thr_pitch)
-            servo_pitch = 83 + pitch_out if pitch_out > 0 else 68 + pitch_out
+            servo_pitch = pitch_ang + pitch_out if pitch_out > 0 else 68 + pitch_out
             print(f"{pitch_out:.1f}, {servo_pitch:.1f}, {pitch:.2f} {depth:.3f}")
             set_pitch(maestro, servo_pitch)
 
