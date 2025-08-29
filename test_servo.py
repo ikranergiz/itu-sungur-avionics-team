@@ -8,7 +8,7 @@ def test_servo(maestro, target):
     try:
         # Hedef pozisyon (mikrosaniye * 4) => 1500 µs -> 6000
 
-        angle = 80
+        angle = 83
         set_pitch(maestro, angle)
 
         #set_roll(maestro, 0)

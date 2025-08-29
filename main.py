@@ -21,10 +21,10 @@ flag1 = 1
 flag2 = 1
 
 MAX_THRUST = 1600
-SEC1 = 3
+SEC1 = 5
 SEC2 = 3
 
-TOTAL_SEC = 6
+TOTAL_SEC = 10
 
 # --- Motor fonksiyonu ---
 def run_motor(thruster, stop_event):
@@ -45,11 +45,6 @@ def run_motor(thruster, stop_event):
 def main(maestro): #pres_sensor):
     global flag1, flag2
 
-    maestro.set_acceleration(0, 250)
-    maestro.set_acceleration(2, 250)
-    maestro.set_acceleration(4, 250)
-    maestro.set_acceleration(5, 250)
-
     yaw_ang = 72
     set_yaw(maestro, yaw_ang)
 
@@ -61,15 +56,23 @@ def main(maestro): #pres_sensor):
 
     log_path = get_log_file()
 
-    target_depth = 0.3  # metre
+    target_depth = 0.5  # metre
     target_yaw = 270
-    target_pitch = -10
 
     pid_yaw = PID(Kp=1, Ki=2, Kd=0.0001, output_limits=(-20, 20))
-    pid_depth = PID(Kp=1, Ki=0.01, Kd=0.0001, output_limits=(0, 1))
 
-    pid_pitch = PID(Kp=1, Ki=0.01, Kd=0.0001, output_limits=(-20, 20))
+    Kp=10
+    Ki=0.5 
+    Kd=0.0001
+    pid_depth = PID(Kp=Kp, Ki=Ki, Kd=Kd, output_limits=(0, 2))
+    print(Kp, Ki, Kd)
 
+    Kp=40
+    Ki=4
+    Kd=0.0001
+    pid_pitch = PID(Kp=Kp, Ki=Ki, Kd=Kd, output_limits=(-20, 20))
+
+    print(Kp, Ki, Kd)
     dt = 0.088
     start_time = time.time()
     prev_time = time.time()
@@ -97,18 +100,15 @@ def main(maestro): #pres_sensor):
             error_pitch = depth_out - pitch
             thr_pitch = abs(error_pitch/depth_out) if depth_out != 0 else 0
             pitch_out = pid_pitch.update(error_pitch, dt=dt, threshold=thr_pitch)
-            servo_pitch = 80 + pitch_out
-            print(f"{depth:.4f}, {servo_pitch:.3f}, {pitch}")
+            servo_pitch = 83 + pitch_out if pitch_out > 0 else 68 + pitch_out
+            print(f"{pitch_out:.1f}, {servo_pitch:.1f}, {pitch:.2f} {depth:.3f}")
             set_pitch(maestro, servo_pitch)
 
             current_time = time.time()
             elapsed_time = current_time - start_time
 
             # 1. görev
-            """if 1 >= depth and flag1:
-                target_pitch = 0
-                flag1 = False
-
+            """
             if elapsed_time >= SEC1 and flag1:
                 target_yaw = 180
                 flag1 = False
@@ -124,10 +124,6 @@ def main(maestro): #pres_sensor):
             if elapsed_time >= SEC2 and flag2:
                 target_yaw = 90
                 flag2 = False"""
-
-            if elapsed_time >= SEC1 and flag1:
-                target_pitch = 0
-                flag1 = False
 
             if elapsed_time >= TOTAL_SEC:
                 set_pitch(maestro, pitch_ang)
@@ -190,6 +186,10 @@ if __name__ == "__main__":
     time.sleep(1)
 
     maestro = Maestro(serial_dev="/dev/ttyAMA0", baud=9600)
+    maestro.set_acceleration(0, 250)
+    maestro.set_acceleration(2, 250)
+    maestro.set_acceleration(4, 250)
+    maestro.set_acceleration(5, 250)
     time.sleep(1)
 
     thruster = Thruster(pin_channel=2, pwm_hz=50)
