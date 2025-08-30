@@ -5,7 +5,7 @@ import signal
 from rpi_hardware_pwm import HardwarePWM
 
 class Thruster:
-    def __init__(self, pin_channel=2, pwm_hz=50):
+    def __init__(self, pin_channel=3, pwm_hz=50):
         self.motor = HardwarePWM(pwm_channel=pin_channel, hz=pwm_hz)
         self.motor.start(0)
 
@@ -14,9 +14,9 @@ class Thruster:
         signal.signal(signal.SIGTERM, self.clean_handler)
         atexit.register(self.close)
 
-        self.min_us = 1150
+        self.min_us = 1000
         self.arm_us = 1506
-        self.max_us = 1700
+        self.max_us = 2000
         self.ramp_step = 15
         self.ramp_dly = 0.2
 

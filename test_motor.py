@@ -1,11 +1,11 @@
 from rpi_hardware_pwm import HardwarePWM
 import time, signal, sys
 
-PIN_CH = 2  # GPIO18 ? PWM kanal2 (GPIO12?0, 13?1, 18?2, 19?3)
+PIN_CH = 3  # GPIO18 ? PWM kanal2 (GPIO12?0, 13?1, 18?2, 19?3)
 PWM_HZ = 50  # 20ms period (ESC/servo standardi)
 MIN_US = 1150  # tam kapali gaz
-ARM_US = 1506  # ntr (thrusterlarda genelde)
-MAX_US = 1700  # tam gaz
+ARM_US = 1206  # ntr (thrusterlarda genelde)
+MAX_US = 1900  # tam gaz
 RAMP_STEP = 5  # s artis
 RAMP_DLY = 0.2  # s
 
@@ -36,7 +36,7 @@ print("  Simdi bataryayi tak, 3 uzun + 2 kisa bip'i dinle...")
 time.sleep(3)  # ESC arm sresi
 
 print("? Ramp basliyor (1100-1900s).")
-for us in range(1150, MAX_US + 1, RAMP_STEP):
+for us in range(1200, MAX_US + 1, RAMP_STEP):
     set_us(us)
     time.sleep(RAMP_DLY)
 

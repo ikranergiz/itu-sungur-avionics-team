@@ -45,9 +45,9 @@ class PID:
         #print(f"P:{P:.2f} I:{I:.2f} D:{D:.2f}, {self.clamping}")
 
         # Clamp output
-        if output_pid < self.output_min:
+        if output_pid <= self.output_min:
             output_clamping = self.output_min
-        elif output_pid > self.output_max:
+        elif output_pid >= self.output_max:
             output_clamping = self.output_max
         else:
             output_clamping = output_pid
@@ -57,10 +57,10 @@ class PID:
         else:
             self.clamping = 0
 
-        """if self.clamping and error > 0:
+        if self.clamping and error > 0:
             output_clamping = 0
-            self.integral = 0"""
+            self.prev_error = 0
+            self.integral = 0
 
         self.prev_error = error
-
         return output_clamping
