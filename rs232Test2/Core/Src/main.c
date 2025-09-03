@@ -144,21 +144,14 @@ int main(void)
 		Read_Accel(&accel_m2ps);
 		Read_Gyro(&gyro_rad);
 
-		accel_m2ps.accelx -= 2;
-		accel_m2ps.accelz += 0.3f;
 
-		if (HAL_GetTick() - timePredict > 10) {
-			timePredict += 10;
-			curTime = HAL_GetTick();
-			dt = (curTime - prevTime) / 1000.0f;
-			prevTime = curTime;
-			PredictionStep(&dt);
-		}
 
-		if (HAL_GetTick() - timeUpdate > 100) {
-			timeUpdate += 100;
-			UpdateStep();
-		}
+		curTime = HAL_GetTick();
+		dt = (curTime - prevTime) / 1000.0f;
+		prevTime = curTime;
+		PredictionStep(&dt);
+		UpdateStep();
+
 		gyro_rad.x = kalman_vars.phi_rad * 180 / M_PI;
 		gyro_rad.y = (kalman_vars.theta_rad * 180 / M_PI);
 
