@@ -139,5 +139,6 @@ uint8_t BME280_ReadHumidVal(BME280_Digs *digs, BME280_Hum_Digs *HumDigs,
 HAL_StatusTypeDef IsBME280ReadyToRead();
 
 void PressuretoAltitude(float *t0, float *p0, float *altit, float *pressure);
+uint8_t BME280_Sensor_Init(void);
 
 #endif /* INC_BME280_H_ */

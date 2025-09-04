@@ -27,6 +27,7 @@
 #include "bme280.h"
 #include "bmi088.h"
 #include "l86.h"
+#include "sit_sut.h"
 
 /* USER CODE END Includes */
 
@@ -66,30 +67,34 @@ HAL_StatusTypeDef statusRocket = HAL_ERROR;
 uint8_t rx_buffer[1];
 char tx_buffer[100];
 
-BME280_Config bmeConfig;
 BME280_Digs digs;
-BME280_Hum_Digs HumDigs;
 
-float temperature = 0.0f;
-float pressure = 0.0f;
-float altitude = 0.0f;
-float p_init = 0.0f, t_init = 0.0f;
+float p_init, t_init;
 
-uint8_t Rec_Press[3] = { 0 };
-uint8_t Rec_Temp[3] = { 0 };
+uint8_t Rec_Press[3], Rec_Temp[3];
+float temperature, pressure, altitude;
 
 uint32_t timerUSB = 0;
 
-BMI088_TypeDef BMI088_init;
-
-Accel_t accel_mps2;
-Gyro_t gyro_dps;
-Kalman_t kalman_vars;
+Accel_t a;
+Gyro_t g;
+Kalman_t kalman;
 uint32_t timePredict, prevTime;
 float dt;
-float theta = 0.0f;
+float pitch = 0.0f;
 
-int s = 0;
+int counter = 0;
+uint8_t rocketData[48];
+
+HAL_UART_StateTypeDef UART_status;
+uint8_t start_command[5], dataPacket[36];
+TestFlag_t SITSUT_flag = STOP;
+TestData_t SIT_data;
+
+typedef union {
+	float sayi;
+	uint8_t array[4];
+} floatToChar;
 
 /* USER CODE END PV */
 
@@ -103,6 +108,7 @@ static void MX_USART2_UART_Init(void);
 static void MX_USART6_UART_Init(void);
 static void MX_USART3_UART_Init(void);
 /* USER CODE BEGIN PFP */
+void FillRocketDataArray(void);
 
 /* USER CODE END PFP */
 
@@ -145,55 +151,21 @@ int main(void) {
 	MX_USART2_UART_Init();
 	MX_USART6_UART_Init();
 	MX_USART3_UART_Init();
+	SIT_data.header = 0xAB;
+	SIT_data.footer1 = 0x0D;
+	SIT_data.footer2 = 0x0A;
 	/* USER CODE BEGIN 2 */
-	BMI088_init.AccPowerConfig = ACC_POWERM_ACTIVE_MODE;
-	BMI088_init.AccPowerControl = ACC_ON;
-	BMI088_init.AccRange = ACC_RANGE_24;
-	BMI088_init.GyroPowerMode = GYRO_POWERM_NORMAL_MODE;
 
-	//settings to edit
-	BMI088_init.AccBandwidth = ACC_CFG_BWP_NORMAL;
-	BMI088_init.AccODR = ACC_CFG_ODR_100;
-	BMI088_init.GyroRange = GYRO_RANGE_500;
-
-	HAL_Delay(100);
-
-	BMI088_Init(&BMI088_init);
-
-	FilterInit();
-
-	bmeConfig.tStandby = T_SB_0_5;
-	bmeConfig.powerMode = NORMAL_MODE;
-	bmeConfig.TempOversampling = OVERSAMPLING_T_2x;
-	bmeConfig.PressOversampling = OVERSAMPLING_P_8x;
-	bmeConfig.HumidOverSampling = OVERSAMPLING_H_2x;
-	bmeConfig.FilterCoeff = FILTER_8;
-
-	HAL_Delay(100);
-	if (BME280_Init(&bmeConfig) != 0) {
-		printf("BME280_Init not initialized!\n");
+	if (BMI088_Sensor_Init() != 0) {
+		printf("BMI088 init error!\n");
 		return -1;
 	}
 
-	if (BME280_GetDigs(&digs, &HumDigs) != 0) {
-		printf("BME280_GetDigs not initialized!\n");
+	KalmanInit();
+
+	if (BME280_Sensor_Init() != 0) {
+		printf("BME280 init error!\n");
 		return -1;
-	}
-
-	while (1) {
-		if (0 == IsBME280ReadyToRead()) {
-
-			if (BME280_ReadTempVal(&digs, &t_init, Rec_Temp) != 0) {
-				printf("BME280_ReadTempVal not initialized!\n");
-				break;
-			}
-
-			if (BME280_ReadPressVal(&digs, &p_init, Rec_Press) != 0) {
-				printf("BME280_ReadTempVal not initialized!\n");
-				break;
-			}
-			break;
-		}
 	}
 
 	l86Status = HAL_UART_Receive_DMA(&huart2, rx_buffer, sizeof(rx_buffer));
@@ -203,7 +175,9 @@ int main(void) {
 		return -1;
 	}
 
-
+	rocketData[0] = 0xBB;
+	rocketData[46] = '\r';
+	rocketData[47] = '\n';
 	/* USER CODE END 2 */
 
 	/* Infinite loop */
@@ -228,8 +202,11 @@ int main(void) {
 
 				PressuretoAltitude(&t_init, &p_init, &altitude, &pressure);
 
-				BMI088_Accel_ProcessRecData(&accel_mps2);
-				BMI088_Gyro_ProcessRecData(&gyro_dps);
+				SIT_data.altitude = altitude;
+				SIT_data.pressure = pressure / 100.0f;
+
+				BMI088_Accel_ProcessRecData(&a);
+				BMI088_Gyro_ProcessRecData(&g);
 				MedianFilter();
 
 				timePredict = HAL_GetTick();
@@ -239,34 +216,38 @@ int main(void) {
 				PredictionStep(&dt);
 				UpdateStep();
 
-				theta = kalman_vars.theta_rad * 57.2958;
+				pitch = kalman.theta_rad * 57.2958;
 
 				timerUSB = HAL_GetTick();
 				//printf("%f %f %f %f %f %f %f %f %f %f %f %f %f\r\n", altitude,
 				//gps.altit, gps.lat_d, gps.lat_m, gps.lon_d, gps.lon_m,
 				//a.x, a.y, a.z, g.x, g.y, g.z, theta);
-				printf("%f %f %f\n", theta, kalman_vars.theta_rad,
-						kalman_vars.phi_rad);
 
-				s =
-						snprintf(tx_buffer, sizeof(tx_buffer),
-								"$%.2f %.2f %.2f %.2f %.2f %.2f %.2f %.2f %.2f %.2f %.2f %.2f %.2f\n",
-								altitude, gps.altit, gps.lat_d, gps.lat_m,
-								gps.lon_d, gps.lon_m, accel_mps2.accx,
-								accel_mps2.accy, accel_mps2.accz,
-								gyro_dps.gyrox, gyro_dps.gyroy, gyro_dps.gyroz,
-								theta);
-
-				if (s >= sizeof(tx_buffer)) {
-					printf("ERROR! Buffer overflow\n");
+				FillRocketDataArray();
+				counter++;
+				if (counter % 2 == 0) {
+					statusRocket = HAL_UART_Transmit(&huart6, rocketData, 48, 10);
 				}
 
-				if (HAL_UART_Transmit(&huart6, (uint8_t*) tx_buffer,
-						s, 1000) == HAL_OK) {
-					HAL_GPIO_WritePin(GPIOD, GPIO_PIN_13, GPIO_PIN_RESET); // LED ON
-					HAL_Delay(500);
-					HAL_GPIO_WritePin(GPIOD, GPIO_PIN_13, GPIO_PIN_SET);
-				}
+
+				/*s =
+				 snprintf(tx_buffer, sizeof(tx_buffer),
+				 "$%.2f %.2f %.2f %.2f %.2f %.2f %.2f %.2f %.2f %.2f %.2f %.2f %.2f\n",
+				 altitude, a.accx, a.accy,
+				 a.accz, g.x, g.y,
+				 g.z, theta);
+
+
+				 if (s >= sizeof(tx_buffer)) {
+				 printf("ERROR! Buffer overflow\n");
+				 }
+
+				 if (HAL_UART_Transmit(&huart6, (uint8_t*) tx_buffer, s,
+				 1000) == HAL_OK) {
+				 HAL_GPIO_WritePin(GPIOD, GPIO_PIN_13, GPIO_PIN_RESET); // LED ON
+				 HAL_Delay(500);
+				 HAL_GPIO_WritePin(GPIOD, GPIO_PIN_13, GPIO_PIN_SET);
+				 }*/
 
 			}
 		}
@@ -566,6 +547,81 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart) {
 		// DMA tekrar başlat
 		halDmaStatus = HAL_UART_Receive_DMA(&huart2, &gpsTemp, 1);
 	}
+}
+void FillRocketDataArray() {
+	floatToChar tempConv;
+
+	//tempConv.sayi = altitude;
+	tempConv.sayi = 123.4f;
+	rocketData[1] = tempConv.array[0];
+	rocketData[2] = tempConv.array[1];
+	rocketData[3] = tempConv.array[2];
+	rocketData[4] = tempConv.array[3];
+
+	//alt
+	tempConv.sayi = (float) (rand() % 3000) / 10.0f;
+	rocketData[5] = tempConv.array[0];
+	rocketData[6] = tempConv.array[1];
+	rocketData[7] = tempConv.array[2];
+	rocketData[8] = tempConv.array[3];
+
+	//lat
+	tempConv.sayi = (float) (rand() % 3000) / 10.0f;
+	rocketData[9] = tempConv.array[0];
+	rocketData[10] = tempConv.array[1];
+	rocketData[11] = tempConv.array[2];
+	rocketData[12] = tempConv.array[3];
+
+	//long
+	tempConv.sayi = (float) (rand() % 3000) / 10.0f;
+	rocketData[13] = tempConv.array[0];
+	rocketData[14] = tempConv.array[1];
+	rocketData[15] = tempConv.array[2];
+	rocketData[16] = tempConv.array[3];
+
+	tempConv.sayi = g.x;
+	rocketData[17] = tempConv.array[0];
+	rocketData[18] = tempConv.array[1];
+	rocketData[19] = tempConv.array[2];
+	rocketData[20] = tempConv.array[3];
+
+	tempConv.sayi = g.y;
+	rocketData[21] = tempConv.array[0];
+	rocketData[22] = tempConv.array[1];
+	rocketData[23] = tempConv.array[2];
+	rocketData[24] = tempConv.array[3];
+
+	tempConv.sayi = g.z;
+	rocketData[25] = tempConv.array[0];
+	rocketData[26] = tempConv.array[1];
+	rocketData[27] = tempConv.array[2];
+	rocketData[28] = tempConv.array[3];
+
+	tempConv.sayi = a.x;
+	rocketData[29] = tempConv.array[0];
+	rocketData[30] = tempConv.array[1];
+	rocketData[31] = tempConv.array[2];
+	rocketData[32] = tempConv.array[3];
+
+	tempConv.sayi = a.y;
+	rocketData[33] = tempConv.array[0];
+	rocketData[34] = tempConv.array[1];
+	rocketData[35] = tempConv.array[2];
+	rocketData[36] = tempConv.array[3];
+
+	tempConv.sayi = a.z;
+	rocketData[37] = tempConv.array[0];
+	rocketData[38] = tempConv.array[1];
+	rocketData[39] = tempConv.array[2];
+	rocketData[40] = tempConv.array[3];
+
+	tempConv.sayi = pitch;
+	rocketData[41] = tempConv.array[0];
+	rocketData[42] = tempConv.array[1];
+	rocketData[43] = tempConv.array[2];
+	rocketData[44] = tempConv.array[3];
+
+	rocketData[45] = check_sum_hesapla(rocketData);
 }
 
 /* USER CODE END 4 */

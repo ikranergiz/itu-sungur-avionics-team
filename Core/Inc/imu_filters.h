@@ -29,19 +29,19 @@ typedef struct{
 int comp(const void *a, const void *b);
 float MedianOfArray(float *array);
 
-void MedianFilter();
+void MedianFilter(void);
 
-void FilterInit();
+void KalmanInit(void);
 void JacobianCalcF(float *dt);
-void BodyToWorldFrame_Gyro();
+void BodyToWorldFrame_Gyro(void);
 void StateEstimation(float *dt);
 void matrix_multiply(float *A, float *B, float *C, int m, int n, int p);
-void ErrorCovPredict();
-void KalmanGainCalc();
-void StateUpdate();
-void ErrorCovUpdate();
+void ErrorCovPredict(void);
+void KalmanGainCalc(void);
+void StateUpdate(void);
+void ErrorCovUpdate(void);
 
 void PredictionStep(float *dt);
-void UpdateStep();
+void UpdateStep(void);
 
 #endif /* INC_IMUFILTER_H_ */

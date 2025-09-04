@@ -26,21 +26,22 @@ typedef struct{
 }BMI088_TypeDef;
 
 typedef struct{
-	float accx;
-	float accy;
-	float accz;
+	float x;
+	float y;
+	float z;
 }Accel_t;
 
 typedef struct{
-	float gyrox;
-	float gyroy;
-	float gyroz;
+	float x;
+	float y;
+	float z;
 }Gyro_t;
 
 
-void BMI088_Init(BMI088_TypeDef *BMI);
+uint8_t BMI088_Init(BMI088_TypeDef *BMI);
 HAL_StatusTypeDef BMI088_Accel_ProcessRecData(Accel_t *finAccel);
 HAL_StatusTypeDef BMI088_Gyro_ProcessRecData(Gyro_t *finGyro);
+uint8_t BMI088_Sensor_Init(void);
 
 
 #endif /* INC_BMI088_H_ */

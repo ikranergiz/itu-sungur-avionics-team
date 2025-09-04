@@ -10,8 +10,8 @@
 extern I2C_HandleTypeDef hi2c1;
 extern I2C_HandleTypeDef hi2c2;
 extern BME280_Digs digs;*/
-extern Accel_t accel_m2ps;
-extern Gyro_t gyro_rad;
+extern Accel_t a;
+extern Gyro_t g;
 extern UART_HandleTypeDef huart4;
 
 //works properly, tested
@@ -84,37 +84,37 @@ void SITdataConverter(TestData_t *convert, uint8_t* arr)
 	arr[7] = temp.array[1];
 	arr[8] = temp.array[0];
 
-	temp.sayi_f32 = accel_m2ps.accx;
+	temp.sayi_f32 = a.x;
 	arr[9]  = temp.array[3];
 	arr[10] = temp.array[2];
 	arr[11] = temp.array[1];
 	arr[12] = temp.array[0];
 
-	temp.sayi_f32 = accel_m2ps.accy;
+	temp.sayi_f32 = a.y;
 	arr[13] = temp.array[3];
 	arr[14] = temp.array[2];
 	arr[15] = temp.array[1];
 	arr[16] = temp.array[0];
 
-	temp.sayi_f32 = accel_m2ps.accz;
+	temp.sayi_f32 = a.z;
 	arr[17] = temp.array[3];
 	arr[18] = temp.array[2];
 	arr[19] = temp.array[1];
 	arr[20] = temp.array[0];
 
-	temp.sayi_f32 = gyro_rad.gyrox;
+	temp.sayi_f32 = g.x;
 	arr[21] = temp.array[3];
 	arr[22] = temp.array[2];
 	arr[23] = temp.array[1];
 	arr[24] = temp.array[0];
 
-	temp.sayi_f32 = gyro_rad.gyroy;
+	temp.sayi_f32 = g.y;
 	arr[25] = temp.array[3];
 	arr[26] = temp.array[2];
 	arr[27] = temp.array[1];
 	arr[28] = temp.array[0];
 
-	temp.sayi_f32 = gyro_rad.gyroz;
+	temp.sayi_f32 = g.z;
 	arr[29] = temp.array[3];
 	arr[30] = temp.array[2];
 	arr[31] = temp.array[1];
@@ -154,37 +154,37 @@ void SUTdataConverter(TestData_t *convert, uint8_t* arr){
 	temp.array[1] = arr[9];
 	temp.array[2] = arr[10];
 	temp.array[3] = arr[11];
-	accel_m2ps.accx = temp.sayi_f32;
+	a.x = temp.sayi_f32;
 
 	temp.array[0] = arr[12];
 	temp.array[1] = arr[13];
 	temp.array[2] = arr[14];
 	temp.array[3] = arr[15];
-	accel_m2ps.accy = temp.sayi_f32;
+	a.y = temp.sayi_f32;
 
 	temp.array[0] = arr[16];
 	temp.array[1] = arr[17];
 	temp.array[2] = arr[18];
 	temp.array[3] = arr[19];
-	accel_m2ps.accz = temp.sayi_f32;
+	a.z = temp.sayi_f32;
 
 	temp.array[0] = arr[20];
 	temp.array[1] = arr[21];
 	temp.array[2] = arr[22];
 	temp.array[3] = arr[23];
-	gyro_rad.gyrox = temp.sayi_f32;
+	g.x = temp.sayi_f32;
 
 	temp.array[0] = arr[24];
 	temp.array[1] = arr[25];
 	temp.array[2] = arr[26];
 	temp.array[3] = arr[27];
-	gyro_rad.gyroy = temp.sayi_f32;
+	g.y = temp.sayi_f32;
 
 	temp.array[0] = arr[28];
 	temp.array[1] = arr[29];
 	temp.array[2] = arr[30];
 	temp.array[3] = arr[31];
-	gyro_rad.gyroz = temp.sayi_f32;
+	g.z = temp.sayi_f32;
 
 	convert->checksum = arr[32];
 	convert->footer1 = arr[33];

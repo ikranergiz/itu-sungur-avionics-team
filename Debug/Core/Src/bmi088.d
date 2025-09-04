@@ -28,7 +28,8 @@ Core/Src/bmi088.o: ../Core/Src/bmi088.c ../Core/Inc/BMI088.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr_ex.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h \
- ../Core/Inc/BMI088.h ../Core/Inc/imu_filters.h ../Core/Inc/BME280.h
+ ../Core/Inc/BMI088.h ../Core/Inc/imu_filters.h ../Core/Inc/BME280.h \
+ ../Core/Inc/utils.h
 ../Core/Inc/BMI088.h:
 ../Core/Inc/BMI088_defs.h:
 ../Core/Inc/main.h:
@@ -63,3 +64,4 @@ Core/Src/bmi088.o: ../Core/Src/bmi088.c ../Core/Inc/BMI088.h \
 ../Core/Inc/BMI088.h:
 ../Core/Inc/imu_filters.h:
 ../Core/Inc/BME280.h:
+../Core/Inc/utils.h:

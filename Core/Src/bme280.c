@@ -12,6 +12,17 @@
 extern I2C_HandleTypeDef hi2c1;
 int32_t t_fine;
 
+BME280_Config bmeConfig;
+extern BME280_Digs digs;
+BME280_Hum_Digs HumDigs;
+
+extern float p_init, t_init;
+
+extern uint8_t Rec_Press[3];
+extern uint8_t Rec_Temp[3];
+extern float temperature;
+extern float pressure;
+extern float altitude;
 
 /* @brief BME280_Init Initialization of BME280
  *
@@ -33,7 +44,8 @@ uint8_t BME280_Init(BME280_Config *bme280Config) {
 		return error_status(status, "BME280_Reset_R");
 	}
 
-	temp = bme280Config->PressOversampling | bme280Config->TempOversampling | SLEEP_MODE;
+	temp = bme280Config->PressOversampling | bme280Config->TempOversampling
+			| SLEEP_MODE;
 
 	status = HAL_I2C_Mem_Write(&hi2c1, BME280ADDR, BME280_CTRL_Meas_R, 1, &temp,
 			1, 100);
@@ -62,7 +74,8 @@ uint8_t BME280_Init(BME280_Config *bme280Config) {
 		return error_status(status, "BME280_Config_R");
 	}
 
-	temp = bme280Config->PressOversampling | bme280Config->TempOversampling | bme280Config->powerMode;
+	temp = bme280Config->PressOversampling | bme280Config->TempOversampling
+			| bme280Config->powerMode;
 	status = HAL_I2C_Mem_Write(&hi2c1, BME280ADDR, BME280_CTRL_Meas_R, 1, &temp,
 			1, 100);
 	if (status != HAL_OK) {
@@ -80,6 +93,47 @@ uint8_t BME280_Init(BME280_Config *bme280Config) {
  *
  * @retval none
  * */
+
+uint8_t BME280_Sensor_Init(void) {
+
+	bmeConfig.tStandby = T_SB_0_5;
+	bmeConfig.powerMode = NORMAL_MODE;
+	bmeConfig.TempOversampling = OVERSAMPLING_T_2x;
+	bmeConfig.PressOversampling = OVERSAMPLING_P_8x;
+	bmeConfig.HumidOverSampling = OVERSAMPLING_H_2x;
+	bmeConfig.FilterCoeff = FILTER_8;
+
+	HAL_Delay(100);
+
+	if (BME280_Init(&bmeConfig) != 0) {
+		printf("BME280_Init not initialized!\n");
+		return -1;
+	}
+
+	if (BME280_GetDigs(&digs, &HumDigs) != 0) {
+		printf("BME280_GetDigs not initialized!\n");
+		return -1;
+	}
+
+	// İlk okuma, sensör hazır olana kadar bekle
+	while (1) {
+		if (0 == IsBME280ReadyToRead()) {
+
+			if (BME280_ReadTempVal(&digs, &t_init, Rec_Temp) != 0) {
+				printf("BME280_ReadTempVal not initialized!\n");
+				break;
+			}
+
+			if (BME280_ReadPressVal(&digs, &p_init, Rec_Press) != 0) {
+				printf("BME280_ReadTempVal not initialized!\n");
+				break;
+			}
+			break;
+		}
+	}
+
+	return 0; // başarılı
+}
 uint8_t BME280_GetDigs(BME280_Digs *digs, BME280_Hum_Digs *HumDigs) {
 	uint8_t theCalibData1[25] = { 0 }, theCalibData2[7] = { 0 };
 	HAL_StatusTypeDef status = HAL_ERROR;
