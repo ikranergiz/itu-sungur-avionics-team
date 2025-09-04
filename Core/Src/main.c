@@ -38,8 +38,8 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-#define SAMPLE_TIME_MS  1
-#define BUFFER_SIZE 80
+#define BME_SAMPLE_MS  1
+#define BMI_SAMPLE_MS  1
 
 /* USER CODE END PD */
 
@@ -52,8 +52,8 @@
 I2C_HandleTypeDef hi2c1;
 I2C_HandleTypeDef hi2c2;
 
+UART_HandleTypeDef huart4;
 UART_HandleTypeDef huart2;
-UART_HandleTypeDef huart3;
 UART_HandleTypeDef huart6;
 DMA_HandleTypeDef hdma_usart2_rx;
 
@@ -65,16 +65,12 @@ HAL_StatusTypeDef halDmaStatus = HAL_ERROR;
 HAL_StatusTypeDef statusRocket = HAL_ERROR;
 
 uint8_t rx_buffer[1];
-char tx_buffer[100];
 
 BME280_Digs digs;
-
 float p_init, t_init;
 
 uint8_t Rec_Press[3], Rec_Temp[3];
 float temperature, pressure, altitude;
-
-uint32_t timerUSB = 0;
 
 Accel_t a;
 Gyro_t g;
@@ -96,6 +92,15 @@ typedef union {
 	uint8_t array[4];
 } floatToChar;
 
+uint32_t timerIMU = 0;
+uint32_t timerBME = 0;
+
+typedef enum {
+	MODE_NORMAL = 0, MODE_TEST
+} SystemMode_t;
+
+SystemMode_t systemMode = MODE_NORMAL;
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -106,7 +111,7 @@ static void MX_I2C1_Init(void);
 static void MX_I2C2_Init(void);
 static void MX_USART2_UART_Init(void);
 static void MX_USART6_UART_Init(void);
-static void MX_USART3_UART_Init(void);
+static void MX_UART4_Init(void);
 /* USER CODE BEGIN PFP */
 void FillRocketDataArray(void);
 
@@ -150,10 +155,7 @@ int main(void) {
 	MX_I2C2_Init();
 	MX_USART2_UART_Init();
 	MX_USART6_UART_Init();
-	MX_USART3_UART_Init();
-	SIT_data.header = 0xAB;
-	SIT_data.footer1 = 0x0D;
-	SIT_data.footer2 = 0x0A;
+	MX_UART4_Init();
 	/* USER CODE BEGIN 2 */
 
 	if (BMI088_Sensor_Init() != 0) {
@@ -186,71 +188,49 @@ int main(void) {
 		/* USER CODE END WHILE */
 
 		/* USER CODE BEGIN 3 */
+		uint32_t now = HAL_GetTick();
 
-		if (0 == IsBME280ReadyToRead()) {
-			if (HAL_GetTick() - timerUSB >= (SAMPLE_TIME_MS)) {
+		if (now - timerIMU >= BMI_SAMPLE_MS) {
+			BMI088_Accel_ProcessRecData(&a);
+			BMI088_Gyro_ProcessRecData(&g);
+			MedianFilter();
 
-				if (BME280_ReadTempVal(&digs, &temperature, Rec_Temp) != 0) {
-					printf("BME280_ReadTempVal not initialized!\n");
-					break;
-				}
+			// Delta time hesaplama
+			float dt = (now - prevTime) / 1000.0f;
+			prevTime = now;
 
-				if (BME280_ReadPressVal(&digs, &pressure, Rec_Press) != 0) {
-					printf("BME280_ReadTempVal not initialized!\n");
-					break;
-				}
+			// Kalman filtresi
+			PredictionStep(&dt);
+			UpdateStep();
 
-				PressuretoAltitude(&t_init, &p_init, &altitude, &pressure);
+			pitch = kalman.theta_rad * 57.2958f;
 
-				SIT_data.altitude = altitude;
-				SIT_data.pressure = pressure / 100.0f;
-
-				BMI088_Accel_ProcessRecData(&a);
-				BMI088_Gyro_ProcessRecData(&g);
-				MedianFilter();
-
-				timePredict = HAL_GetTick();
-				dt = (timePredict - prevTime) / 1000.0f;
-				prevTime = timePredict;
-
-				PredictionStep(&dt);
-				UpdateStep();
-
-				pitch = kalman.theta_rad * 57.2958;
-
-				timerUSB = HAL_GetTick();
-				//printf("%f %f %f %f %f %f %f %f %f %f %f %f %f\r\n", altitude,
-				//gps.altit, gps.lat_d, gps.lat_m, gps.lon_d, gps.lon_m,
-				//a.x, a.y, a.z, g.x, g.y, g.z, theta);
-
-				FillRocketDataArray();
-				counter++;
-				if (counter % 2 == 0) {
-					statusRocket = HAL_UART_Transmit(&huart6, rocketData, 48, 10);
-				}
-
-
-				/*s =
-				 snprintf(tx_buffer, sizeof(tx_buffer),
-				 "$%.2f %.2f %.2f %.2f %.2f %.2f %.2f %.2f %.2f %.2f %.2f %.2f %.2f\n",
-				 altitude, a.accx, a.accy,
-				 a.accz, g.x, g.y,
-				 g.z, theta);
-
-
-				 if (s >= sizeof(tx_buffer)) {
-				 printf("ERROR! Buffer overflow\n");
-				 }
-
-				 if (HAL_UART_Transmit(&huart6, (uint8_t*) tx_buffer, s,
-				 1000) == HAL_OK) {
-				 HAL_GPIO_WritePin(GPIOD, GPIO_PIN_13, GPIO_PIN_RESET); // LED ON
-				 HAL_Delay(500);
-				 HAL_GPIO_WritePin(GPIOD, GPIO_PIN_13, GPIO_PIN_SET);
-				 }*/
-
-			}
+			timerIMU = now;
 		}
+
+
+		if (now - timerBME >= BME_SAMPLE_MS) {
+			if (0 == IsBME280ReadyToRead()) {
+				if (BME280_ReadPressVal(&digs, &pressure, Rec_Press) == 0) {
+					PressuretoAltitude(&t_init, &p_init, &altitude, &pressure);
+				}
+			}
+			timerBME = now;
+		}
+
+		FillRocketDataArray();
+		counter++;
+		if (counter % 2 == 0) {
+			statusRocket = HAL_UART_Transmit(&huart6, rocketData, 48, 10);
+		}
+
+		/*if (HAL_UART_Transmit(&huart6, (uint8_t*) tx_buffer, s,
+		 1000) == HAL_OK) {
+		 HAL_GPIO_WritePin(GPIOD, GPIO_PIN_13, GPIO_PIN_RESET); // LED ON
+		 HAL_Delay(500);
+		 HAL_GPIO_WritePin(GPIOD, GPIO_PIN_13, GPIO_PIN_SET);
+		 }*/
+
 	}/* USER CODE BEGIN 3 */
 
 	/* USER CODE END 3 */
@@ -364,6 +344,37 @@ static void MX_I2C2_Init(void) {
 }
 
 /**
+ * @brief UART4 Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_UART4_Init(void) {
+
+	/* USER CODE BEGIN UART4_Init 0 */
+
+	/* USER CODE END UART4_Init 0 */
+
+	/* USER CODE BEGIN UART4_Init 1 */
+
+	/* USER CODE END UART4_Init 1 */
+	huart4.Instance = UART4;
+	huart4.Init.BaudRate = 115200;
+	huart4.Init.WordLength = UART_WORDLENGTH_8B;
+	huart4.Init.StopBits = UART_STOPBITS_1;
+	huart4.Init.Parity = UART_PARITY_NONE;
+	huart4.Init.Mode = UART_MODE_TX_RX;
+	huart4.Init.HwFlowCtl = UART_HWCONTROL_NONE;
+	huart4.Init.OverSampling = UART_OVERSAMPLING_16;
+	if (HAL_UART_Init(&huart4) != HAL_OK) {
+		Error_Handler();
+	}
+	/* USER CODE BEGIN UART4_Init 2 */
+
+	/* USER CODE END UART4_Init 2 */
+
+}
+
+/**
  * @brief USART2 Initialization Function
  * @param None
  * @retval None
@@ -391,37 +402,6 @@ static void MX_USART2_UART_Init(void) {
 	/* USER CODE BEGIN USART2_Init 2 */
 
 	/* USER CODE END USART2_Init 2 */
-
-}
-
-/**
- * @brief USART3 Initialization Function
- * @param None
- * @retval None
- */
-static void MX_USART3_UART_Init(void) {
-
-	/* USER CODE BEGIN USART3_Init 0 */
-
-	/* USER CODE END USART3_Init 0 */
-
-	/* USER CODE BEGIN USART3_Init 1 */
-
-	/* USER CODE END USART3_Init 1 */
-	huart3.Instance = USART3;
-	huart3.Init.BaudRate = 115200;
-	huart3.Init.WordLength = UART_WORDLENGTH_8B;
-	huart3.Init.StopBits = UART_STOPBITS_1;
-	huart3.Init.Parity = UART_PARITY_NONE;
-	huart3.Init.Mode = UART_MODE_TX_RX;
-	huart3.Init.HwFlowCtl = UART_HWCONTROL_NONE;
-	huart3.Init.OverSampling = UART_OVERSAMPLING_16;
-	if (HAL_UART_Init(&huart3) != HAL_OK) {
-		Error_Handler();
-	}
-	/* USER CODE BEGIN USART3_Init 2 */
-
-	/* USER CODE END USART3_Init 2 */
 
 }
 
@@ -539,40 +519,40 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart) {
 			gpsCount = 0; // yeni mesaj için sıfırla
 		}
 
-		// Buffer’a veri ekle
+// Buffer’a veri ekle
 		if (gpsCount < GPS_BUFFER_SIZE - 1) {
 			gpsBuffer[gpsCount++] = gpsTemp;
 		}
 
-		// DMA tekrar başlat
+// DMA tekrar başlat
 		halDmaStatus = HAL_UART_Receive_DMA(&huart2, &gpsTemp, 1);
 	}
 }
 void FillRocketDataArray() {
 	floatToChar tempConv;
 
-	//tempConv.sayi = altitude;
+//tempConv.sayi = altitude;
 	tempConv.sayi = 123.4f;
 	rocketData[1] = tempConv.array[0];
 	rocketData[2] = tempConv.array[1];
 	rocketData[3] = tempConv.array[2];
 	rocketData[4] = tempConv.array[3];
 
-	//alt
+//alt
 	tempConv.sayi = (float) (rand() % 3000) / 10.0f;
 	rocketData[5] = tempConv.array[0];
 	rocketData[6] = tempConv.array[1];
 	rocketData[7] = tempConv.array[2];
 	rocketData[8] = tempConv.array[3];
 
-	//lat
+//lat
 	tempConv.sayi = (float) (rand() % 3000) / 10.0f;
 	rocketData[9] = tempConv.array[0];
 	rocketData[10] = tempConv.array[1];
 	rocketData[11] = tempConv.array[2];
 	rocketData[12] = tempConv.array[3];
 
-	//long
+//long
 	tempConv.sayi = (float) (rand() % 3000) / 10.0f;
 	rocketData[13] = tempConv.array[0];
 	rocketData[14] = tempConv.array[1];
