@@ -1,0 +1,5 @@
+../Core/Src/sit_sut.c:25:6:DoesTestStarted	16	static
+../Core/Src/sit_sut.c:42:6:IsStop	24	static
+../Core/Src/sit_sut.c:52:15:check_sum_hesapla	24	static
+../Core/Src/sit_sut.c:70:6:SITdataConverter	24	static
+../Core/Src/sit_sut.c:136:6:SUTdataConverter	24	static
