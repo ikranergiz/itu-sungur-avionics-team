@@ -3,6 +3,6 @@
 ../Core/Src/bme280.c:137:9:BME280_GetDigs	72	static
 ../Core/Src/bme280.c:187:9:BME280_ReadTempVal	64	static
 ../Core/Src/bme280.c:231:9:BME280_ReadPressVal	368	static
-../Core/Src/bme280.c:289:9:BME280_ReadHumidVal	56	static
-../Core/Src/bme280.c:327:9:IsBME280ReadyToRead	32	static
-../Core/Src/bme280.c:351:6:PressuretoAltitude	32	static
+../Core/Src/bme280.c:282:9:BME280_ReadHumidVal	56	static
+../Core/Src/bme280.c:320:9:IsBME280ReadyToRead	32	static
+../Core/Src/bme280.c:344:6:PressuretoAltitude	32	static

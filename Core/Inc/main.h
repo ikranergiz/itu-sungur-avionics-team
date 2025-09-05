@@ -38,6 +38,10 @@ extern "C" {
 #include "math.h"
 #include "stdlib.h"
 #include "stdio.h"
+typedef union {
+	float sayi;
+	unsigned char array[4];
+} FLOAT32_UINT8_DONUSTURUCU;
 
 /* USER CODE END Includes */
 

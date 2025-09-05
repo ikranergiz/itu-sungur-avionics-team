@@ -12,9 +12,9 @@
 extern I2C_HandleTypeDef hi2c1;
 int32_t t_fine;
 
-BME280_Config bmeConfig;
+extern BME280_Config bmeConfig;
 extern BME280_Digs digs;
-BME280_Hum_Digs HumDigs;
+extern BME280_Hum_Digs HumDigs;
 
 extern float p_init, t_init;
 
@@ -233,23 +233,16 @@ uint8_t BME280_ReadPressVal(BME280_Digs *digs, float *press, uint8_t *recPress) 
 	uint8_t temp[3] = { 0 };
 	HAL_StatusTypeDef status = HAL_ERROR;
 
-	if (recPress[0] == 0 && recPress[1] == 0 && recPress[2] == 0) {
-		//reads raw pressure data from sensor by bits and bit shifting
-		status = HAL_I2C_Mem_Read(&hi2c1, BME280ADDR, BME280_Press_R, 1, temp,
-				3, 200);
-		if (status != HAL_OK) {
-			return -1;
-		}
-		recPress[0] = temp[0];
-		recPress[1] = temp[1];
-		recPress[2] = temp[2];
+	//reads raw pressure data from sensor by bits and bit shifting
+	status = HAL_I2C_Mem_Read(&hi2c1, BME280ADDR, BME280_Press_R, 1, temp, 3,
+			200);
+	if (status != HAL_OK) {
+		return -1;
 	}
+	recPress[0] = temp[0];
+	recPress[1] = temp[1];
+	recPress[2] = temp[2];
 
-	else {
-		temp[0] = recPress[0];
-		temp[1] = recPress[1];
-		temp[2] = recPress[2];
-	}
 	rawPress = (temp[2] >> 4) | (temp[1] << 4) | (temp[0] << 12);
 	//*rawpre = rawPress;
 	//t_fine = 121423;

@@ -52,8 +52,8 @@
 I2C_HandleTypeDef hi2c1;
 I2C_HandleTypeDef hi2c2;
 
-UART_HandleTypeDef huart4;
 UART_HandleTypeDef huart2;
+UART_HandleTypeDef huart3;
 UART_HandleTypeDef huart6;
 DMA_HandleTypeDef hdma_usart2_rx;
 
@@ -66,7 +66,6 @@ HAL_StatusTypeDef statusRocket = HAL_ERROR;
 
 uint8_t rx_buffer[1];
 
-BME280_Digs digs;
 float p_init, t_init;
 
 uint8_t Rec_Press[3], Rec_Temp[3];
@@ -83,23 +82,28 @@ int counter = 0;
 uint8_t rocketData[48];
 
 HAL_UART_StateTypeDef UART_status;
-uint8_t start_command[5], dataPacket[36];
-TestFlag_t SITSUT_flag = STOP;
-TestData_t SIT_data;
+uint8_t start_command[5];
 
-typedef union {
-	float sayi;
-	uint8_t array[4];
-} floatToChar;
+uint8_t sitData[36];
+
+TestFlag_t testFlag = SIT_START;
+TestData_t SIT_data;
 
 uint32_t timerIMU = 0;
 uint32_t timerBME = 0;
+uint8_t cmd[5];
+
+float gpsAltit, gpsLat_d, gpsLon_d;
 
 typedef enum {
 	MODE_NORMAL = 0, MODE_TEST
 } SystemMode_t;
 
-SystemMode_t systemMode = MODE_NORMAL;
+SystemMode_t systemMode = MODE_TEST;
+
+BME280_Config bmeConfig;
+BME280_Digs digs;
+BME280_Hum_Digs HumDigs;
 
 /* USER CODE END PV */
 
@@ -111,9 +115,9 @@ static void MX_I2C1_Init(void);
 static void MX_I2C2_Init(void);
 static void MX_USART2_UART_Init(void);
 static void MX_USART6_UART_Init(void);
-static void MX_UART4_Init(void);
+static void MX_USART3_UART_Init(void);
 /* USER CODE BEGIN PFP */
-void FillRocketDataArray(void);
+void sendRocketData(void);
 
 /* USER CODE END PFP */
 
@@ -155,7 +159,7 @@ int main(void) {
 	MX_I2C2_Init();
 	MX_USART2_UART_Init();
 	MX_USART6_UART_Init();
-	MX_UART4_Init();
+	MX_USART3_UART_Init();
 	/* USER CODE BEGIN 2 */
 
 	if (BMI088_Sensor_Init() != 0) {
@@ -166,7 +170,7 @@ int main(void) {
 	KalmanInit();
 
 	if (BME280_Sensor_Init() != 0) {
-		printf("BME280 init error!\n");
+		printf("BMI088 init error!\n");
 		return -1;
 	}
 
@@ -188,6 +192,12 @@ int main(void) {
 		/* USER CODE END WHILE */
 
 		/* USER CODE BEGIN 3 */
+
+		// Burada UART veya başka bir yerden cmd dolduruluyor varsayalım
+		/*HAL_UART_Receive(&huart3, cmd, 5, 100);
+
+		 // Komutu çöz ve testFlag'i güncelle
+		 HandleTestCommand(&testFlag, cmd);*/
 		uint32_t now = HAL_GetTick();
 
 		if (now - timerIMU >= BMI_SAMPLE_MS) {
@@ -208,7 +218,6 @@ int main(void) {
 			timerIMU = now;
 		}
 
-
 		if (now - timerBME >= BME_SAMPLE_MS) {
 			if (0 == IsBME280ReadyToRead()) {
 				if (BME280_ReadPressVal(&digs, &pressure, Rec_Press) == 0) {
@@ -217,8 +226,28 @@ int main(void) {
 			}
 			timerBME = now;
 		}
+		if (systemMode == MODE_NORMAL) {
 
-		FillRocketDataArray();
+		} else if (systemMode == MODE_TEST) {
+			if (testFlag == SIT_START) {
+				// SIT testi başlat
+				HAL_GPIO_TogglePin(GPIOD, GPIO_PIN_12); // LED yak/söndür örneği
+				getSitData(&SIT_data, altitude, pressure, a, g);
+				SITdataConverter(&SIT_data, sitData);
+				HAL_UART_Transmit(&huart3, sitData, sizeof(sitData), 100);
+
+			} else if (testFlag == SUT_START) {
+				// SUT testi başlat
+				HAL_GPIO_TogglePin(GPIOD, GPIO_PIN_13);
+
+			} else if (testFlag == STOP) {
+				// Testi durdur
+				HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12, GPIO_PIN_RESET);
+				HAL_GPIO_WritePin(GPIOD, GPIO_PIN_13, GPIO_PIN_RESET);
+			}
+		}
+
+		sendRocketData();
 		counter++;
 		if (counter % 2 == 0) {
 			statusRocket = HAL_UART_Transmit(&huart6, rocketData, 48, 10);
@@ -344,37 +373,6 @@ static void MX_I2C2_Init(void) {
 }
 
 /**
- * @brief UART4 Initialization Function
- * @param None
- * @retval None
- */
-static void MX_UART4_Init(void) {
-
-	/* USER CODE BEGIN UART4_Init 0 */
-
-	/* USER CODE END UART4_Init 0 */
-
-	/* USER CODE BEGIN UART4_Init 1 */
-
-	/* USER CODE END UART4_Init 1 */
-	huart4.Instance = UART4;
-	huart4.Init.BaudRate = 115200;
-	huart4.Init.WordLength = UART_WORDLENGTH_8B;
-	huart4.Init.StopBits = UART_STOPBITS_1;
-	huart4.Init.Parity = UART_PARITY_NONE;
-	huart4.Init.Mode = UART_MODE_TX_RX;
-	huart4.Init.HwFlowCtl = UART_HWCONTROL_NONE;
-	huart4.Init.OverSampling = UART_OVERSAMPLING_16;
-	if (HAL_UART_Init(&huart4) != HAL_OK) {
-		Error_Handler();
-	}
-	/* USER CODE BEGIN UART4_Init 2 */
-
-	/* USER CODE END UART4_Init 2 */
-
-}
-
-/**
  * @brief USART2 Initialization Function
  * @param None
  * @retval None
@@ -402,6 +400,37 @@ static void MX_USART2_UART_Init(void) {
 	/* USER CODE BEGIN USART2_Init 2 */
 
 	/* USER CODE END USART2_Init 2 */
+
+}
+
+/**
+ * @brief USART3 Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_USART3_UART_Init(void) {
+
+	/* USER CODE BEGIN USART3_Init 0 */
+
+	/* USER CODE END USART3_Init 0 */
+
+	/* USER CODE BEGIN USART3_Init 1 */
+
+	/* USER CODE END USART3_Init 1 */
+	huart3.Instance = USART3;
+	huart3.Init.BaudRate = 115200;
+	huart3.Init.WordLength = UART_WORDLENGTH_8B;
+	huart3.Init.StopBits = UART_STOPBITS_1;
+	huart3.Init.Parity = UART_PARITY_NONE;
+	huart3.Init.Mode = UART_MODE_TX_RX;
+	huart3.Init.HwFlowCtl = UART_HWCONTROL_NONE;
+	huart3.Init.OverSampling = UART_OVERSAMPLING_16;
+	if (HAL_UART_Init(&huart3) != HAL_OK) {
+		Error_Handler();
+	}
+	/* USER CODE BEGIN USART3_Init 2 */
+
+	/* USER CODE END USART3_Init 2 */
 
 }
 
@@ -469,10 +498,10 @@ static void MX_GPIO_Init(void) {
 	__HAL_RCC_GPIOC_CLK_ENABLE();
 
 	/*Configure GPIO pin Output Level */
-	HAL_GPIO_WritePin(GPIOD, GPIO_PIN_13, GPIO_PIN_RESET);
+	HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12 | GPIO_PIN_13, GPIO_PIN_RESET);
 
-	/*Configure GPIO pin : PD13 */
-	GPIO_InitStruct.Pin = GPIO_PIN_13;
+	/*Configure GPIO pins : PD12 PD13 */
+	GPIO_InitStruct.Pin = GPIO_PIN_12 | GPIO_PIN_13;
 	GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
 	GPIO_InitStruct.Pull = GPIO_NOPULL;
 	GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
@@ -503,17 +532,8 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart) {
 
 				if (strstr(gpsBuffer, "$GPGGA") != NULL) {
 					sscanf(gpsBuffer, "$GPGGA,%*f,%f,%c,%f,%c,%*d,%*d,%*f,%f",
-							&lat, &lat_NS, &lon, &lon_EW, &GPS_altit);
+							&lat, &lat_NS, &lon, &lon_EW, &gpsAltit);
 
-					// Derece ve dakika hesapla
-					gps.lat_d = floor(lat / 100);
-					gps.lat_m = fmod(lat, 100);
-					gps.lon_d = floor(lon / 100);
-					gps.lon_m = fmod(lon, 100);
-
-					gps.lat_NS = lat_NS;
-					gps.lon_EW = lon_EW;
-					gps.altit = GPS_altit;
 				}
 			}
 			gpsCount = 0; // yeni mesaj için sıfırla
@@ -528,8 +548,8 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart) {
 		halDmaStatus = HAL_UART_Receive_DMA(&huart2, &gpsTemp, 1);
 	}
 }
-void FillRocketDataArray() {
-	floatToChar tempConv;
+void sendRocketData() {
+	FLOAT32_UINT8_DONUSTURUCU tempConv;
 
 //tempConv.sayi = altitude;
 	tempConv.sayi = 123.4f;
@@ -538,27 +558,27 @@ void FillRocketDataArray() {
 	rocketData[3] = tempConv.array[2];
 	rocketData[4] = tempConv.array[3];
 
-//alt
+//altitude gps
 	tempConv.sayi = (float) (rand() % 3000) / 10.0f;
 	rocketData[5] = tempConv.array[0];
 	rocketData[6] = tempConv.array[1];
 	rocketData[7] = tempConv.array[2];
 	rocketData[8] = tempConv.array[3];
 
-//lat
+//lat gps
 	tempConv.sayi = (float) (rand() % 3000) / 10.0f;
 	rocketData[9] = tempConv.array[0];
 	rocketData[10] = tempConv.array[1];
 	rocketData[11] = tempConv.array[2];
 	rocketData[12] = tempConv.array[3];
 
-//long
+//long gps
 	tempConv.sayi = (float) (rand() % 3000) / 10.0f;
 	rocketData[13] = tempConv.array[0];
 	rocketData[14] = tempConv.array[1];
 	rocketData[15] = tempConv.array[2];
 	rocketData[16] = tempConv.array[3];
-
+//gyro
 	tempConv.sayi = g.x;
 	rocketData[17] = tempConv.array[0];
 	rocketData[18] = tempConv.array[1];
@@ -576,7 +596,7 @@ void FillRocketDataArray() {
 	rocketData[26] = tempConv.array[1];
 	rocketData[27] = tempConv.array[2];
 	rocketData[28] = tempConv.array[3];
-
+//acc
 	tempConv.sayi = a.x;
 	rocketData[29] = tempConv.array[0];
 	rocketData[30] = tempConv.array[1];
@@ -594,14 +614,12 @@ void FillRocketDataArray() {
 	rocketData[38] = tempConv.array[1];
 	rocketData[39] = tempConv.array[2];
 	rocketData[40] = tempConv.array[3];
-
+//
 	tempConv.sayi = pitch;
 	rocketData[41] = tempConv.array[0];
 	rocketData[42] = tempConv.array[1];
 	rocketData[43] = tempConv.array[2];
 	rocketData[44] = tempConv.array[3];
-
-	rocketData[45] = check_sum_hesapla(rocketData);
 }
 
 /* USER CODE END 4 */

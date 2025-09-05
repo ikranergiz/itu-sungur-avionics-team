@@ -1,5 +1,6 @@
-../Core/Src/sit_sut.c:25:6:DoesTestStarted	8
-../Core/Src/sit_sut.c:42:6:IsStop	6
-../Core/Src/sit_sut.c:52:15:check_sum_hesapla	2
-../Core/Src/sit_sut.c:70:6:SITdataConverter	1
-../Core/Src/sit_sut.c:136:6:SUTdataConverter	1
+../Core/Src/sit_sut.c:25:6:HandleTestCommand	8
+../Core/Src/sit_sut.c:39:6:getSitData	1
+../Core/Src/sit_sut.c:54:6:IsStop	6
+../Core/Src/sit_sut.c:64:15:getCheckSum	2
+../Core/Src/sit_sut.c:82:6:SITdataConverter	1
+../Core/Src/sit_sut.c:148:6:SUTdataConverter	1

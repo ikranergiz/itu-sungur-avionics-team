@@ -29,35 +29,29 @@
 #define COMBUSTION_PREVENTION_TIME 5.0f
 #define THRESHOLD_ALTITUDE 85
 
-typedef union{
+typedef union {
 	float sayi_f32;
-	uint8_t   array[4];
+	uint8_t array[4];
 } float_uint8_converter;
 
+typedef enum {
+	SIT_START, SUT_START, STOP
+} TestFlag_t;
 
-typedef enum{
-	SIT_START,
-	SUT_START,
-	STOP
-}TestFlag_t;
+typedef struct {
 
-
-typedef struct{
-	uint8_t header;
 	float altitude;
 	float pressure;
-	uint8_t checksum;
-	uint8_t footer1;
-	uint8_t footer2;
+	Accel_t a;
+	Gyro_t g;
 
-}TestData_t;
+} TestData_t;
 
-
-void DoesTestStarted(TestFlag_t *test,uint8_t *cmd);
+void HandleTestCommand(TestFlag_t *test, uint8_t *cmd);
 void IsStop(TestFlag_t *flag);
-unsigned char check_sum_hesapla(uint8_t *veriPaketi);
-void SITdataConverter(TestData_t *convert, uint8_t* arr);
-void SUTdataConverter(TestData_t *convert, uint8_t* arr);
-
-
+unsigned char getCheckSum(uint8_t *data);
+void getSitData(TestData_t *testData, float altitude, float pressure,
+		Accel_t a, Gyro_t g);
+void SUTdataConverter(TestData_t *testData, uint8_t *arr);
+void SITdataConverter(TestData_t *testData, uint8_t *arr);
 #endif /* INC_SIT_SUT_H_ */

@@ -5,13 +5,13 @@
  *      Author: AYŞENUR
  */
 #include "sit_sut.h"
+#include <string.h>
 
 /*
-extern I2C_HandleTypeDef hi2c1;
-extern I2C_HandleTypeDef hi2c2;
-extern BME280_Digs digs;*/
-extern Accel_t a;
-extern Gyro_t g;
+ extern I2C_HandleTypeDef hi2c1;
+ extern I2C_HandleTypeDef hi2c2;
+ extern BME280_Digs digs;*/
+
 extern UART_HandleTypeDef huart4;
 
 //works properly, tested
@@ -22,15 +22,27 @@ extern UART_HandleTypeDef huart4;
  * @param cmd pointer to command
  *
  * */
-void DoesTestStarted(TestFlag_t *test,uint8_t *cmd){
-	if(cmd[0] == HEADER && cmd[3] == FOOTER1 && cmd[4] == FOOTER2){
-		if(cmd[1] == SIT_COMMAND && cmd[2] == SIT_CHECKSUM){
+void HandleTestCommand(TestFlag_t *test, uint8_t *cmd) {
+	if (cmd[0] == HEADER && cmd[3] == FOOTER1 && cmd[4] == FOOTER2) {
+		if (cmd[1] == SIT_COMMAND && cmd[2] == SIT_CHECKSUM) {
 			*test = SIT_START;
-		}
-		else if(cmd[1] == SUT_COMMAND && cmd[2] == SUT_CHECKSUM){
+		} else if (cmd[1] == SUT_COMMAND && cmd[2] == SUT_CHECKSUM) {
 			*test = SUT_START;
+		} else {
+			*test = STOP;  // Geçersiz komut → testi durdur
 		}
+	} else {
+		*test = STOP;      // Paket hatalı → testi durdur
 	}
+}
+
+void getSitData(TestData_t *testData, float altitude, float pressure, Accel_t a, Gyro_t g) {
+	printf("%f, %f, %f, %f\n", altitude, pressure, a.x, g.x);
+    testData->altitude = altitude;
+    testData->pressure = pressure;
+    testData->a = a;
+    testData->g = g;
+    printf("%f", testData->altitude);
 }
 
 //works properly, tested
@@ -39,24 +51,24 @@ void DoesTestStarted(TestFlag_t *test,uint8_t *cmd){
  * @param flag pointer to flag that keeps test situation
  *
  * */
-void IsStop(TestFlag_t *flag){
+void IsStop(TestFlag_t *flag) {
 	uint8_t arr[5];
 	HAL_UART_Receive(&huart4, arr, 5, 100);
-	if(HEADER ==  arr[0] && FOOTER1 == arr[3] && FOOTER2 == arr[4]
-			&& STOP_COMMAND == arr[1] && STOP_CEHCKSUM == arr[2]){
+	if (HEADER == arr[0] && FOOTER1 == arr[3] && FOOTER2 == arr[4]
+			&& STOP_COMMAND == arr[1] && STOP_CEHCKSUM == arr[2]) {
 		*flag = STOP;
 	}
 
 }
 
-unsigned char check_sum_hesapla(uint8_t *veriPaketi){
-    int check_sum = 0;
+unsigned char getCheckSum(uint8_t *data) {
+	int check_sum = 0;
 
-    for(int i = 1; i < 32; i++){
-        check_sum += veriPaketi[i];
-    }
+	for (int i = 1; i <= 32; i++) {
+		check_sum += data[i];
+	}
 
-    return (unsigned char) (check_sum % 256);
+	return (unsigned char) (check_sum % 256);
 }
 
 //works properly tested
@@ -67,62 +79,62 @@ unsigned char check_sum_hesapla(uint8_t *veriPaketi){
  *
  * @param arr pointer to array which will be send
  * */
-void SITdataConverter(TestData_t *convert, uint8_t* arr)
-{
+void SITdataConverter(TestData_t *testData, uint8_t *arr) {
 	float_uint8_converter temp;
 
-	arr[0] = convert->header;
-	temp.sayi_f32 = convert->altitude;
+	arr[0] = 0xAB;
+
+	temp.sayi_f32 = testData->altitude;
 	arr[1] = temp.array[3];
 	arr[2] = temp.array[2];
 	arr[3] = temp.array[1];
 	arr[4] = temp.array[0];
 
-	temp.sayi_f32 = convert->pressure;
+	temp.sayi_f32 = testData->pressure;
 	arr[5] = temp.array[3];
 	arr[6] = temp.array[2];
 	arr[7] = temp.array[1];
 	arr[8] = temp.array[0];
 
-	temp.sayi_f32 = a.x;
-	arr[9]  = temp.array[3];
+	temp.sayi_f32 = testData->a.x;
+	arr[9] = temp.array[3];
 	arr[10] = temp.array[2];
 	arr[11] = temp.array[1];
 	arr[12] = temp.array[0];
 
-	temp.sayi_f32 = a.y;
+	temp.sayi_f32 = testData->a.y;
 	arr[13] = temp.array[3];
 	arr[14] = temp.array[2];
 	arr[15] = temp.array[1];
 	arr[16] = temp.array[0];
 
-	temp.sayi_f32 = a.z;
+	temp.sayi_f32 =testData->a.z;
 	arr[17] = temp.array[3];
 	arr[18] = temp.array[2];
 	arr[19] = temp.array[1];
 	arr[20] = temp.array[0];
 
-	temp.sayi_f32 = g.x;
+	temp.sayi_f32 = testData->g.x;
 	arr[21] = temp.array[3];
 	arr[22] = temp.array[2];
 	arr[23] = temp.array[1];
 	arr[24] = temp.array[0];
 
-	temp.sayi_f32 = g.y;
+	temp.sayi_f32 = testData->g.y;
 	arr[25] = temp.array[3];
 	arr[26] = temp.array[2];
 	arr[27] = temp.array[1];
 	arr[28] = temp.array[0];
 
-	temp.sayi_f32 = g.z;
+	temp.sayi_f32 = testData->g.z;
 	arr[29] = temp.array[3];
 	arr[30] = temp.array[2];
 	arr[31] = temp.array[1];
 	arr[32] = temp.array[0];
 
-	arr[33] = convert->header;
-	arr[34] = convert->footer1;
-	arr[35] = convert->footer2;
+	arr[33] = getCheckSum(arr);
+	arr[34] = 0x0D;
+	arr[35] = 0x0A;
 
 }
 
@@ -133,60 +145,60 @@ void SITdataConverter(TestData_t *convert, uint8_t* arr)
  *
  * @param arr pointer to array which will be send
  * */
-void SUTdataConverter(TestData_t *convert, uint8_t* arr){
+void SUTdataConverter(TestData_t *testData, uint8_t *arr) {
 	float_uint8_converter temp;
 
-	//convert->header = arr[0];
+	arr[0] = 0xAB;
 
-	temp.array[0] = arr[3];
+	temp.array[0] = arr[1];
 	temp.array[1] = arr[2];
-	temp.array[2] = arr[1];
-	temp.array[3] = arr[0];
-	convert->altitude = temp.sayi_f32;
+	temp.array[2] = arr[3];
+	temp.array[3] = arr[4];
+	testData->altitude = temp.sayi_f32;
 
-	temp.array[0] = arr[4];
-	temp.array[1] = arr[5];
-	temp.array[2] = arr[6];
-	temp.array[3] = arr[7];
-	convert->pressure = temp.sayi_f32;
+	temp.array[0] = arr[5];
+	temp.array[1] = arr[6];
+	temp.array[2] = arr[7];
+	temp.array[3] = arr[8];
+	testData->pressure = temp.sayi_f32;
 
-	temp.array[0] = arr[8];
-	temp.array[1] = arr[9];
-	temp.array[2] = arr[10];
-	temp.array[3] = arr[11];
-	a.x = temp.sayi_f32;
+	temp.array[0] = arr[9];
+	temp.array[1] = arr[10];
+	temp.array[2] = arr[11];
+	temp.array[3] = arr[12];
+	testData->a.x = temp.sayi_f32;
 
-	temp.array[0] = arr[12];
-	temp.array[1] = arr[13];
-	temp.array[2] = arr[14];
-	temp.array[3] = arr[15];
-	a.y = temp.sayi_f32;
+	temp.array[0] = arr[13];
+	temp.array[1] = arr[14];
+	temp.array[2] = arr[15];
+	temp.array[3] = arr[16];
+	testData->a.y = temp.sayi_f32;
 
-	temp.array[0] = arr[16];
-	temp.array[1] = arr[17];
-	temp.array[2] = arr[18];
-	temp.array[3] = arr[19];
-	a.z = temp.sayi_f32;
+	temp.array[0] = arr[17];
+	temp.array[1] = arr[18];
+	temp.array[2] = arr[19];
+	temp.array[3] = arr[20];
+	testData->a.z = temp.sayi_f32;
 
-	temp.array[0] = arr[20];
-	temp.array[1] = arr[21];
-	temp.array[2] = arr[22];
-	temp.array[3] = arr[23];
-	g.x = temp.sayi_f32;
+	temp.array[0] = arr[21];
+	temp.array[1] = arr[22];
+	temp.array[2] = arr[23];
+	temp.array[3] = arr[24];
+	testData->g.x = temp.sayi_f32;
 
-	temp.array[0] = arr[24];
-	temp.array[1] = arr[25];
-	temp.array[2] = arr[26];
-	temp.array[3] = arr[27];
-	g.y = temp.sayi_f32;
+	temp.array[0] = arr[25];
+	temp.array[1] = arr[26];
+	temp.array[2] = arr[27];
+	temp.array[3] = arr[28];
+	testData->g.y = temp.sayi_f32;
 
-	temp.array[0] = arr[28];
-	temp.array[1] = arr[29];
-	temp.array[2] = arr[30];
-	temp.array[3] = arr[31];
-	g.z = temp.sayi_f32;
+	temp.array[0] = arr[29];
+	temp.array[1] = arr[30];
+	temp.array[2] = arr[31];
+	temp.array[3] = arr[32];
+	testData->g.z = temp.sayi_f32;
 
-	convert->checksum = arr[32];
-	convert->footer1 = arr[33];
-	convert->footer2 = arr[34];
+	arr[33] = getCheckSum(arr);
+	arr[34] = 0x0D;
+	arr[35] = 0x0A;
 }
