@@ -32,12 +32,16 @@ extern "C" {
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "BMI088.h"
-#include "IMUfilter.h"
+#include "imu_filters.h"
 #include "BME280.h"
 
 #include "math.h"
 #include "stdlib.h"
 #include "stdio.h"
+typedef union {
+	float sayi;
+	unsigned char array[4];
+} FLOAT32_UINT8_DONUSTURUCU;
 /* USER CODE END Includes */
 
 /* Exported types ------------------------------------------------------------*/
