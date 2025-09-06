@@ -86,7 +86,7 @@ uint8_t start_command[5];
 
 uint8_t sitData[36];
 
-TestFlag_t testFlag = SIT_START;
+TestFlag_t testFlag = STOP;
 TestData_t SIT_data;
 
 uint32_t timerIMU = 0;
@@ -194,10 +194,10 @@ int main(void) {
 		/* USER CODE BEGIN 3 */
 
 		// Burada UART veya başka bir yerden cmd dolduruluyor varsayalım
-		/*HAL_UART_Receive(&huart3, cmd, 5, 100);
+		HAL_UART_Receive(&huart3, cmd, 5, 100);
 
-		 // Komutu çöz ve testFlag'i güncelle
-		 HandleTestCommand(&testFlag, cmd);*/
+		// Komutu çöz ve testFlag'i güncelle
+		HandleTestCommand(&testFlag, cmd);
 		uint32_t now = HAL_GetTick();
 
 		if (now - timerIMU >= BMI_SAMPLE_MS) {
@@ -219,10 +219,10 @@ int main(void) {
 		}
 
 		if (now - timerBME >= BME_SAMPLE_MS) {
-			if (0 == IsBME280ReadyToRead()) {
-				if (BME280_ReadPressVal(&digs, &pressure, Rec_Press) == 0) {
-					PressuretoAltitude(&t_init, &p_init, &altitude, &pressure);
-				}
+
+			if (BME280_ReadPressVal(&digs, &pressure, Rec_Press) == 0) {
+				PressuretoAltitude(&t_init, &p_init, &altitude, &pressure);
+
 			}
 			timerBME = now;
 		}

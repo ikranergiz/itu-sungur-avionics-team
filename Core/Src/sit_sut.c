@@ -37,12 +37,16 @@ void HandleTestCommand(TestFlag_t *test, uint8_t *cmd) {
 }
 
 void getSitData(TestData_t *testData, float altitude, float pressure, Accel_t a, Gyro_t g) {
-	printf("%f, %f, %f, %f\n", altitude, pressure, a.x, g.x);
+
     testData->altitude = altitude;
-    testData->pressure = pressure;
-    testData->a = a;
-    testData->g = g;
-    printf("%f", testData->altitude);
+    testData->pressure = pressure / 100;
+    testData->a.x = a.x * 9.81;
+    testData->a.y = a.y * 9.81;
+    testData->a.z = a.z * 9.81;
+    testData->g.x = g.x;
+    testData->g.y = g.y;
+    testData->g.z = g.z;
+
 }
 
 //works properly, tested

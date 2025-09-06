@@ -1,6 +1,6 @@
 ../Core/Src/sit_sut.c:25:6:HandleTestCommand	16	static
-../Core/Src/sit_sut.c:39:6:getSitData	96	static
-../Core/Src/sit_sut.c:54:6:IsStop	24	static
-../Core/Src/sit_sut.c:64:15:getCheckSum	24	static
-../Core/Src/sit_sut.c:82:6:SITdataConverter	32	static
-../Core/Src/sit_sut.c:148:6:SUTdataConverter	32	static
+../Core/Src/sit_sut.c:39:6:getSitData	48	static
+../Core/Src/sit_sut.c:58:6:IsStop	24	static
+../Core/Src/sit_sut.c:68:15:getCheckSum	24	static
+../Core/Src/sit_sut.c:86:6:SITdataConverter	32	static
+../Core/Src/sit_sut.c:152:6:SUTdataConverter	32	static

@@ -108,9 +108,9 @@ HAL_StatusTypeDef BMI088_Accel_ProcessRecData(Accel_t *accel) {
 
 	/********function?*********/
 	//gets accel data in milig according to datasheet
-	accel->x = (float) rawAccelData[0] / 32768 * 1000 * powf(2, 4) * 1.5;
-	accel->y = (float) rawAccelData[1] / 32768 * 1000 * powf(2, 4) * 1.5;
-	accel->z = (float) rawAccelData[2] / 32768 * 1000 * powf(2, 4) * 1.5;
+	accel->y = (float) rawAccelData[0] / 32768 * 1000 * powf(2, 4) * 1.5;
+	accel->z = (float) rawAccelData[1] / 32768 * 1000 * powf(2, 4) * 1.5;
+	accel->x = (float) rawAccelData[2] / 32768 * 1000 * powf(2, 4) * 1.5;
 
 	//conversion of milig to m2ps
 	accel->x /= 1000;
@@ -142,9 +142,9 @@ HAL_StatusTypeDef BMI088_Gyro_ProcessRecData(Gyro_t *gyro) {
 	rawGyroData[2] = (recData[5] << 8) | recData[4];
 
 	//converts gyro data dps from LSB
-	gyro->x = rawGyroData[0] / (float) BMI088_GYRO_LSB;
-	gyro->y = rawGyroData[1] / (float) BMI088_GYRO_LSB;
-	gyro->z = rawGyroData[2] / (float) BMI088_GYRO_LSB;
+	gyro->y = rawGyroData[0] / (float) BMI088_GYRO_LSB;
+	gyro->z = rawGyroData[1] / (float) BMI088_GYRO_LSB;
+	gyro->x = rawGyroData[2] / (float) BMI088_GYRO_LSB;
 
 	gyro->x *= M_PI / 180.0f;
 	gyro->y *= M_PI / 180.0f;
